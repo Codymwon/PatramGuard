@@ -10,6 +10,10 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from patramguard.archive import RunArchiver, sha256_file
 from patramguard.contracts import BBox
 from patramguard.data import project_pixel_only
