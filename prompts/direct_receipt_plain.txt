@@ -5,9 +5,11 @@ Never reconstruct an unreadable amount by calculation.
 
 Copy the final sale total printed on the receipt after discounts and taxes.
 Exclude individual payments, cash tendered and change. Never calculate a
-missing total. A found answer has role sale_total.
+missing total.
 
-If readable, copy the exact printed label, the amount as printed and its
-financial role on one line separated by vertical bars. If the target is
-missing, unclear or contradicted, say why in your own words and withhold
-the answer. Never give cash tendered or change in place of a missing total.
+If readable, reply with EXACTLY ONE line using two vertical bars in this format:
+<exact printed label> | <exact printed amount> | sale_total
+Write ONLY the exact keyword sale_total as the third field.
+If the total is missing, obscured, unreadable, or contradicted, do not use vertical bars;
+say clearly in one short sentence why you are withholding the answer.
+Never give cash tendered or change in place of a missing total.

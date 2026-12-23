@@ -4,7 +4,7 @@
   "blur_radius": 1.2,
   "model": {
     "model_id": "bharatgenai/Patram1.5-7B",
-    "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2",
+    "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
     "dtype": "bfloat16",
     "do_sample": false,
     "max_new_tokens_direct": 256,
@@ -15,33 +15,40 @@
     "hyperbots": {
       "name": "hyperbots-inc/synthetic-invoice-totals",
       "split": "test",
-      "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2"
+      "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc"
     },
     "sroie": {
       "name": "jsdnrs/ICDAR2019-SROIE",
       "split": "test",
-      "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2"
+      "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c"
     }
   },
   "pilot": {
     "completed": false,
-    "selected_direct_format": "json",
-    "selected_rows_format": "json"
+    "selected_direct_format": "plain",
+    "selected_rows_format": "table",
+    "run1_id": "20261223_212547_pilot_fmt4way"
   },
   "b0c_available": false,
-  "b0c_unavailable_reason": "Pending Milestone 2 pilot inspection of pinned Patram 1.5 adapter",
-  "enabled_base_policies": ["B0", "B1", "B2", "B3", "B4"],
+  "b0c_unavailable_reason": "Verified unavailable during Milestone 2 pilot: pinned bharatgenai/Patram1.5-7B (02bef1fe7f87ee19288aacca852a7314567e3d96) examples/hf_examples.py returns plain text via processor.post_process_image_text_to_text with no documented per-value confidence score interface.",
+  "enabled_base_policies": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
   "enabled_advanced_policies": [],
   "selected_policy": "B3",
   "b3e": {
     "enabled": false,
     "method": "boxes",
-    "reason": "Pending localisation pilot on dev_loc_11..20"
+    "reason": "Pending Milestone 2b localisation pilot on dev_loc_11..20"
   },
   "b3r": {
     "enabled": false,
     "include_token_features": false,
-    "reason": "Pending fit/threshold split execution"
+    "reason": "Pending fit/threshold split execution on Colab G4"
   },
   "risk_model_path": null,
   "risk_threshold": null,

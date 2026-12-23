@@ -128,19 +128,86 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
     return metrics_payload, 0
 
 
-def _run_pilot_suite(cfg: dict[str, Any], out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, Any], int]:
+def _compare_ordered_rows(
+    pred_rows: Sequence[Any],
+    gold_rows: Sequence[Any],
+) -> dict[str, Any]:
+    """Compare ordered Pass B transcript rows against synthetic dev ground truth."""
+    from patramguard.money import parse_money
+    from patramguard.roles import classify_label
+
+    dropped = 0
+    lost_signs = 0
+    exact_matches = 0
+    used_pred: set[int] = set()
+
+    for gr in gold_rows:
+        g_role = classify_label(gr.label).role
+        g_pm = None if gr.obscured else parse_money(gr.value_text)
+        g_neg = bool(g_pm and g_pm.is_explicitly_negative)
+        found_idx = None
+        for idx, pr in enumerate(pred_rows):
+            if idx in used_pred:
+                continue
+            p_role = classify_label(pr.label).role
+            if p_role != g_role:
+                continue
+            if gr.obscured:
+                if not pr.legible or pr.value_text is None:
+                    found_idx = idx
+                    exact_matches += 1
+                    break
+            else:
+                p_pm = parse_money(pr.value_text) if (pr.legible and pr.value_text) else None
+                if p_pm and g_pm and p_pm.magnitude == g_pm.magnitude:
+                    found_idx = idx
+                    if g_neg and not p_pm.is_explicitly_negative:
+                        lost_signs += 1
+                    else:
+                        exact_matches += 1
+                    break
+        if found_idx is not None:
+            used_pred.add(found_idx)
+        else:
+            dropped += 1
+
+    invented = max(0, len(pred_rows) - len(used_pred))
+    exact_seq = (
+        dropped == 0
+        and invented == 0
+        and lost_signs == 0
+        and exact_matches == len(gold_rows)
+    )
+    return {
+        "exact_row_matches": exact_matches,
+        "exact_sequence_match": exact_seq,
+        "dropped_rows": dropped,
+        "invented_rows": invented,
+        "lost_signs": lost_signs,
+    }
+
+
+def _run_pilot_suite(
+    cfg: dict[str, Any],
+    out_dir: Path,
+    archiver: RunArchiver,
+    reader: Any | None = None,
+) -> tuple[dict[str, Any], int]:
     """Run 4-way output-format pilot on 10 development-only pages (40 Patram calls)."""
     from patramguard.readers.patram import PatramConfig, PatramReader
+    from patramguard.verify import decide
 
     revision = os.environ.get("PATRAM_REVISION") or cfg.get("model", {}).get("revision", "")
     model_id = cfg.get("model", {}).get("model_id", "bharatgenai/Patram1.5-7B")
     pilot_specs = [s for s in generate_dev_and_pilot_specs() if s.metadata.get("in_format_pilot")]
     assert len(pilot_specs) == 10
 
-    reader_json = PatramReader(PatramConfig(model_id=model_id, revision=revision, direct_format="json", rows_format="json"))
-    # Reuse the single loaded model/processor across format variants to save VRAM & time!
+    if reader is None:
+        reader = PatramReader(PatramConfig(model_id=model_id, revision=revision, direct_format="plain", rows_format="table"))
     results_a: dict[str, list[dict[str, Any]]] = {"plain": [], "json": []}
     results_b: dict[str, list[dict[str, Any]]] = {"table": [], "json": []}
+    parsed_a_cache: dict[tuple[str, str], Any] = {}
+    parsed_b_cache: dict[tuple[str, str], Any] = {}
 
     for spec in pilot_specs:
         img, _ = render_invoice(spec)
@@ -152,23 +219,33 @@ def _run_pilot_suite(cfg: dict[str, Any], out_dir: Path, archiver: RunArchiver) 
         }
 
         for fmt_a in ("plain", "json"):
-            reader_json.config.direct_format = fmt_a  # type: ignore[assignment]
-            raw = reader_json.direct(pix.image, "invoice_payable")
-            cm = reader_json.last_call_metrics
+            reader.config.direct_format = fmt_a  # type: ignore[assignment]
+            raw = reader.direct(pix.image, "invoice_payable")
             parsed = parse_direct_response(raw, "invoice_payable", fmt=fmt_a)  # type: ignore[arg-type]
-            from patramguard.verify import decide
-
+            lp_mean, lp_min = (None, None)
+            if parsed.state == "found" and parsed.value_text:
+                lp_mean, lp_min = reader.align_last_direct_substring(parsed.value_text)
+            cm = reader.last_call_metrics
+            parsed_a_cache[(spec.case_id, fmt_a)] = parsed
             dec = decide("invoice_payable", parsed, None, "B0")
             ok, cause = is_decision_correct(dec.to_public_dict(), ref, strict_role=True)
             rec = {
                 "case_id": spec.case_id,
+                "expected_action": spec.expected_action,
+                "expected_amount": spec.amount_or_null,
                 "format": fmt_a,
+                "raw_output": raw,
                 "status": dec.status,
+                "predicted_amount": dec.answer.amount if dec.answer else None,
+                "predicted_role": dec.answer.role if dec.answer else None,
                 "correct": ok,
                 "cause": cause,
                 "parse_error": parsed.parse_error,
                 "latency_sec": cm.latency_sec if cm else None,
                 "output_tokens": cm.output_tokens if cm else None,
+                "token_scores_available": cm.token_scores_available if cm else False,
+                "aligned_amount_logprob_mean": lp_mean,
+                "aligned_amount_logprob_min": lp_min,
                 "confidence": parsed.confidence,
                 "reason": parsed.reason,
             }
@@ -176,18 +253,32 @@ def _run_pilot_suite(cfg: dict[str, Any], out_dir: Path, archiver: RunArchiver) 
             archiver.append_local_trace("pilot_raw_a.jsonl", {"case_id": spec.case_id, "format": fmt_a, "raw": raw, "parsed": parsed.model_dump()})
 
         for fmt_b in ("table", "json"):
-            reader_json.config.rows_format = fmt_b  # type: ignore[assignment]
-            raw_b = reader_json.rows(pix.image, "invoice_payable")
-            cm_b = reader_json.last_call_metrics
+            reader.config.rows_format = fmt_b  # type: ignore[assignment]
+            raw_b = reader.rows(pix.image, "invoice_payable")
+            cm_b = reader.last_call_metrics
             parsed_b = parse_rows_response(raw_b, fmt=fmt_b)  # type: ignore[arg-type]
+            parsed_b_cache[(spec.case_id, fmt_b)] = parsed_b
             expected_n = len(spec.summary_rows)
+            row_cmp = (
+                _compare_ordered_rows(parsed_b.rows, spec.summary_rows)
+                if parsed_b.parse_error is None
+                else {
+                    "exact_row_matches": 0,
+                    "exact_sequence_match": False,
+                    "dropped_rows": expected_n,
+                    "invented_rows": 0,
+                    "lost_signs": 0,
+                }
+            )
             rec_b = {
                 "case_id": spec.case_id,
                 "format": fmt_b,
+                "raw_output": raw_b,
                 "parse_error": parsed_b.parse_error,
                 "n_rows_pred": len(parsed_b.rows),
                 "n_rows_gold": expected_n,
                 "row_count_match": (parsed_b.parse_error is None and len(parsed_b.rows) == expected_n),
+                **row_cmp,
                 "latency_sec": cm_b.latency_sec if cm_b else None,
                 "output_tokens": cm_b.output_tokens if cm_b else None,
             }
@@ -201,15 +292,38 @@ def _run_pilot_suite(cfg: dict[str, Any], out_dir: Path, archiver: RunArchiver) 
         pref_plain = 1 if (lst and lst[0]["format"] == "plain") else 0
         return (correct, -wrong_app, -parse_err, pref_plain)
 
-    def _score_b(lst: list[dict[str, Any]]) -> tuple[int, int, int, int]:
-        exact_cnt = sum(1 for x in lst if x["row_count_match"])
+    def _score_b(lst: list[dict[str, Any]]) -> tuple[int, int, int, int, int]:
+        exact_seq = sum(1 for x in lst if x["exact_sequence_match"])
+        exact_rows = sum(int(x["exact_row_matches"]) for x in lst)
         parse_err = sum(1 for x in lst if x["parse_error"] is not None)
-        spurious = sum(max(0, x["n_rows_pred"] - x["n_rows_gold"]) for x in lst if x["parse_error"] is None)
+        invented = sum(int(x["invented_rows"]) for x in lst)
         pref_table = 1 if (lst and lst[0]["format"] == "table") else 0
-        return (exact_cnt, -parse_err, -spurious, pref_table)
+        return (exact_seq, exact_rows, -parse_err, -invented, pref_table)
 
     winner_a = "plain" if _score_a(results_a["plain"]) >= _score_a(results_a["json"]) else "json"
     winner_b = "table" if _score_b(results_b["table"]) >= _score_b(results_b["json"]) else "json"
+
+    # End-to-end B3 dev diagnostic using winning (winner_a, winner_b)
+    b3_diag: list[dict[str, Any]] = []
+    for spec in pilot_specs:
+        d_win = parsed_a_cache[(spec.case_id, winner_a)]
+        r_win = parsed_b_cache[(spec.case_id, winner_b)]
+        dec_b3 = decide("invoice_payable", d_win, r_win, "B3")
+        ref = {"expected_action": spec.expected_action, "expected_role": spec.expected_role, "amount_or_null": spec.amount_or_null}
+        ok3, cause3 = is_decision_correct(dec_b3.to_public_dict(), ref, strict_role=True)
+        b3_diag.append(
+            {
+                "case_id": spec.case_id,
+                "expected_action": spec.expected_action,
+                "expected_amount": spec.amount_or_null,
+                "b3_status": dec_b3.status,
+                "b3_reason": dec_b3.reason_code,
+                "b3_amount": dec_b3.answer.amount if dec_b3.answer else None,
+                "b3_correct": ok3,
+                "b3_cause": cause3,
+                "equation": dec_b3.checks.equation,
+            }
+        )
 
     pilot_out = {
         "model_id": model_id,
@@ -218,12 +332,15 @@ def _run_pilot_suite(cfg: dict[str, Any], out_dir: Path, archiver: RunArchiver) 
         "total_calls": 40,
         "selected_direct_format": winner_a,
         "selected_rows_format": winner_b,
-        "b0c_confidence_available": any(
-            x.get("confidence") is not None for lst in results_a.values() for x in lst
+        "b0c_confidence_available": False,
+        "b0c_unavailable_reason": cfg.get("b0c_unavailable_reason"),
+        "token_logprob_alignment_count": sum(
+            1 for x in results_a[winner_a] if x.get("aligned_amount_logprob_mean") is not None
         ),
-        "prompt_hashes": reader_json._prompt_hashes,
+        "prompt_hashes": reader._prompt_hashes,
         "direct_results": results_a,
         "rows_results": results_b,
+        "b3_dev_diagnostic": b3_diag,
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     p_path = out_dir / "pilot_results.json"

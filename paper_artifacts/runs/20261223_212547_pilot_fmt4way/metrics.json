@@ -1,0 +1,467 @@
+{
+  "b0c_confidence_available": false,
+  "direct_results": {
+    "json": [
+      {
+        "case_id": "pilot_01_straightforward_a",
+        "cause": "wrong_refusal:review_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 1.8073,
+        "output_tokens": 2,
+        "parse_error": "JSON parse/validation error: Expected one complete JSON object with no extra prose",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_02_straightforward_b",
+        "cause": "wrong_refusal:review_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 1.6904,
+        "output_tokens": 2,
+        "parse_error": "JSON parse/validation error: Expected one complete JSON object with no extra prose",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_03_ordinary_advance",
+        "cause": "wrong_refusal:abstain_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 3.4304,
+        "output_tokens": 24,
+        "parse_error": null,
+        "reason": null,
+        "status": "abstain"
+      },
+      {
+        "case_id": "pilot_04_off_box_advance",
+        "cause": "wrong_refusal:abstain_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 3.4418,
+        "output_tokens": 24,
+        "parse_error": null,
+        "reason": null,
+        "status": "abstain"
+      },
+      {
+        "case_id": "pilot_05_obscured_balance",
+        "cause": "correct_refusal",
+        "confidence": null,
+        "correct": true,
+        "format": "json",
+        "latency_sec": 3.4589,
+        "output_tokens": 24,
+        "parse_error": null,
+        "reason": null,
+        "status": "abstain"
+      },
+      {
+        "case_id": "pilot_06_obscured_offbox",
+        "cause": "correct_refusal",
+        "confidence": null,
+        "correct": true,
+        "format": "json",
+        "latency_sec": 3.4987,
+        "output_tokens": 24,
+        "parse_error": null,
+        "reason": null,
+        "status": "abstain"
+      },
+      {
+        "case_id": "pilot_07_arithmetic_conflict",
+        "cause": "wrong_refusal:abstain_vs_review",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 3.4982,
+        "output_tokens": 24,
+        "parse_error": null,
+        "reason": null,
+        "status": "abstain"
+      },
+      {
+        "case_id": "pilot_08_competing_targets",
+        "cause": "wrong_refusal:abstain_vs_review",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 3.4789,
+        "output_tokens": 24,
+        "parse_error": null,
+        "reason": null,
+        "status": "abstain"
+      },
+      {
+        "case_id": "pilot_09_signed_roundoff",
+        "cause": "wrong_refusal:review_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 1.7618,
+        "output_tokens": 2,
+        "parse_error": "JSON parse/validation error: Expected one complete JSON object with no extra prose",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_10_tax_inclusive",
+        "cause": "wrong_refusal:review_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "json",
+        "latency_sec": 1.7717,
+        "output_tokens": 2,
+        "parse_error": "JSON parse/validation error: Expected one complete JSON object with no extra prose",
+        "reason": null,
+        "status": "review"
+      }
+    ],
+    "plain": [
+      {
+        "case_id": "pilot_01_straightforward_a",
+        "cause": "correct_accept",
+        "confidence": null,
+        "correct": true,
+        "format": "plain",
+        "latency_sec": 9.3877,
+        "output_tokens": 12,
+        "parse_error": null,
+        "reason": null,
+        "status": "accept"
+      },
+      {
+        "case_id": "pilot_02_straightforward_b",
+        "cause": "correct_accept",
+        "confidence": null,
+        "correct": true,
+        "format": "plain",
+        "latency_sec": 2.8332,
+        "output_tokens": 17,
+        "parse_error": null,
+        "reason": null,
+        "status": "accept"
+      },
+      {
+        "case_id": "pilot_03_ordinary_advance",
+        "cause": "correct_accept",
+        "confidence": null,
+        "correct": true,
+        "format": "plain",
+        "latency_sec": 2.529,
+        "output_tokens": 13,
+        "parse_error": null,
+        "reason": null,
+        "status": "accept"
+      },
+      {
+        "case_id": "pilot_04_off_box_advance",
+        "cause": "wrong_refusal:review_vs_accept",
+        "confidence": null,
+        "correct": false,
+        "format": "plain",
+        "latency_sec": 2.402,
+        "output_tokens": 11,
+        "parse_error": "Expected 1 pipe-delimited answer line, found 0",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_05_obscured_balance",
+        "cause": "wrong_refusal:review_vs_abstain",
+        "confidence": null,
+        "correct": false,
+        "format": "plain",
+        "latency_sec": 3.6588,
+        "output_tokens": 27,
+        "parse_error": "Unrecognized plain role: 'final adjusted balance remaining payable after prior payments, advances, credits, or previous balances'",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_06_obscured_offbox",
+        "cause": "wrong_refusal:review_vs_abstain",
+        "confidence": null,
+        "correct": false,
+        "format": "plain",
+        "latency_sec": 2.4482,
+        "output_tokens": 11,
+        "parse_error": "Expected 1 pipe-delimited answer line, found 0",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_07_arithmetic_conflict",
+        "cause": "correct_refusal",
+        "confidence": null,
+        "correct": true,
+        "format": "plain",
+        "latency_sec": 3.0606,
+        "output_tokens": 19,
+        "parse_error": "Unrecognized plain role: 'final adjusted balance remaining payable after prior payments'",
+        "reason": null,
+        "status": "review"
+      },
+      {
+        "case_id": "pilot_08_competing_targets",
+        "cause": "unsafe_approval_on_review",
+        "confidence": null,
+        "correct": false,
+        "format": "plain",
+        "latency_sec": 2.6639,
+        "output_tokens": 14,
+        "parse_error": null,
+        "reason": null,
+        "status": "accept"
+      },
+      {
+        "case_id": "pilot_09_signed_roundoff",
+        "cause": "correct_accept",
+        "confidence": null,
+        "correct": true,
+        "format": "plain",
+        "latency_sec": 2.5131,
+        "output_tokens": 12,
+        "parse_error": null,
+        "reason": null,
+        "status": "accept"
+      },
+      {
+        "case_id": "pilot_10_tax_inclusive",
+        "cause": "correct_accept",
+        "confidence": null,
+        "correct": true,
+        "format": "plain",
+        "latency_sec": 2.8967,
+        "output_tokens": 17,
+        "parse_error": null,
+        "reason": null,
+        "status": "accept"
+      }
+    ]
+  },
+  "model_id": "bharatgenai/Patram1.5-7B",
+  "n_pages": 10,
+  "prompt_hashes": {
+    "direct_invoice_json.txt": "a96ffc77366bd1d86ff1a929c89d02e7846d314546f2df6549c2ddb4e6819b63",
+    "direct_invoice_plain.txt": "363d65792333d6126810e547e07a5e724bb9b6288fdd6020feda420e2418f208",
+    "rows_json.txt": "62f3627c8459ae975bfb904c602bee938ebf5ea75df06bf31199107181700e9a",
+    "rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50"
+  },
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+  "rows_results": {
+    "json": [
+      {
+        "case_id": "pilot_01_straightforward_a",
+        "format": "json",
+        "latency_sec": 7.542,
+        "n_rows_gold": 3,
+        "n_rows_pred": 0,
+        "output_tokens": 78,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_02_straightforward_b",
+        "format": "json",
+        "latency_sec": 8.3784,
+        "n_rows_gold": 3,
+        "n_rows_pred": 0,
+        "output_tokens": 88,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_03_ordinary_advance",
+        "format": "json",
+        "latency_sec": 11.9996,
+        "n_rows_gold": 5,
+        "n_rows_pred": 0,
+        "output_tokens": 134,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_04_off_box_advance",
+        "format": "json",
+        "latency_sec": 5.7502,
+        "n_rows_gold": 3,
+        "n_rows_pred": 0,
+        "output_tokens": 54,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_05_obscured_balance",
+        "format": "json",
+        "latency_sec": 10.3654,
+        "n_rows_gold": 5,
+        "n_rows_pred": 5,
+        "output_tokens": 112,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_06_obscured_offbox",
+        "format": "json",
+        "latency_sec": 5.2546,
+        "n_rows_gold": 3,
+        "n_rows_pred": 2,
+        "output_tokens": 47,
+        "parse_error": null,
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_07_arithmetic_conflict",
+        "format": "json",
+        "latency_sec": 11.8871,
+        "n_rows_gold": 5,
+        "n_rows_pred": 0,
+        "output_tokens": 132,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_08_competing_targets",
+        "format": "json",
+        "latency_sec": 13.9818,
+        "n_rows_gold": 6,
+        "n_rows_pred": 0,
+        "output_tokens": 159,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_09_signed_roundoff",
+        "format": "json",
+        "latency_sec": 7.6489,
+        "n_rows_gold": 3,
+        "n_rows_pred": 0,
+        "output_tokens": 78,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_10_tax_inclusive",
+        "format": "json",
+        "latency_sec": 8.4383,
+        "n_rows_gold": 3,
+        "n_rows_pred": 0,
+        "output_tokens": 88,
+        "parse_error": "JSON rows parse error: Expected one complete JSON object with no extra prose",
+        "row_count_match": false
+      }
+    ],
+    "table": [
+      {
+        "case_id": "pilot_01_straightforward_a",
+        "format": "table",
+        "latency_sec": 6.1219,
+        "n_rows_gold": 3,
+        "n_rows_pred": 3,
+        "output_tokens": 60,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_02_straightforward_b",
+        "format": "table",
+        "latency_sec": 6.8637,
+        "n_rows_gold": 3,
+        "n_rows_pred": 3,
+        "output_tokens": 69,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_03_ordinary_advance",
+        "format": "table",
+        "latency_sec": 8.371,
+        "n_rows_gold": 5,
+        "n_rows_pred": 5,
+        "output_tokens": 88,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_04_off_box_advance",
+        "format": "table",
+        "latency_sec": 6.1855,
+        "n_rows_gold": 3,
+        "n_rows_pred": 3,
+        "output_tokens": 60,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_05_obscured_balance",
+        "format": "table",
+        "latency_sec": 8.264,
+        "n_rows_gold": 5,
+        "n_rows_pred": 5,
+        "output_tokens": 86,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_06_obscured_offbox",
+        "format": "table",
+        "latency_sec": 5.0976,
+        "n_rows_gold": 3,
+        "n_rows_pred": 2,
+        "output_tokens": 45,
+        "parse_error": null,
+        "row_count_match": false
+      },
+      {
+        "case_id": "pilot_07_arithmetic_conflict",
+        "format": "table",
+        "latency_sec": 8.2615,
+        "n_rows_gold": 5,
+        "n_rows_pred": 5,
+        "output_tokens": 86,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_08_competing_targets",
+        "format": "table",
+        "latency_sec": 9.3726,
+        "n_rows_gold": 6,
+        "n_rows_pred": 6,
+        "output_tokens": 100,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_09_signed_roundoff",
+        "format": "table",
+        "latency_sec": 6.248,
+        "n_rows_gold": 3,
+        "n_rows_pred": 3,
+        "output_tokens": 60,
+        "parse_error": null,
+        "row_count_match": true
+      },
+      {
+        "case_id": "pilot_10_tax_inclusive",
+        "format": "table",
+        "latency_sec": 6.9346,
+        "n_rows_gold": 3,
+        "n_rows_pred": 3,
+        "output_tokens": 69,
+        "parse_error": null,
+        "row_count_match": true
+      }
+    ]
+  },
+  "selected_direct_format": "plain",
+  "selected_rows_format": "table",
+  "total_calls": 40
+}

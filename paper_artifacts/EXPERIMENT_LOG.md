@@ -23,3 +23,15 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
 - **Command:** `/home/aadith/Hackathon Projects/PatramGuard/patramguard/photos.py prepare --out work/phone_pack`
 - **Note:** Prepared 30-sheet physical print pack
 
+## 20261223_212547_pilot_fmt4way
+- **Timestamp (UTC):** 2026-12-23T21:25:47.504747+00:00 → 2026-12-23T21:31:13.699930+00:00 (326.1952s)
+- **Stage / Reader / Status:** `pilot` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA L4 (`sm_89`, 22.03 GB total, **16.43 GB peak allocated / 16.87 GB reserved**, `torch 2.14.1+cu130`, `transformers 4.57.6`) (colab)
+- **Pinned SHAs:** Patram `02bef1fe7f87ee19288aacca852a7314567e3d96`, Hyperbots `bc8c4904063f27b4853d1b72fab98e939760a1cc`, SROIE `bffe40c26759f3376ec2b3ae9031dbba54cd587c`
+- **Command:** `evaluate.py --config config/dev.json --suite pilot --reader patram --out results/pilot`
+- **Key Findings:**
+  - **Pass B (`table` vs `json`):** OCR 3.0 Markdown `table` achieved **0/10 parse errors and 9/10 exact row-count matches** (5.1–9.4s/page, 45–100 tokens) vs `json` **8/10 parse errors**.
+  - **Pass A (`plain` vs `json`):** `plain` achieved 5/5 correct accepts on clean/roundoff/tax-inclusive/advance bills (2.4–3.7s/page), exposed 2 prose-role outputs (`pilot_05`, `pilot_07`) and 2 pipe/refusal mismatches (`pilot_04`, `pilot_06`). `json` copied the literal `"state":"missing"` prompt example on 6/10 pages (24 tokens) and emitted 2-token non-JSON on 4/10 pages.
+  - **B0C Confidence Check:** Verified `unavailable` from pinned `examples/hf_examples.py` (text-only `post_process_image_text_to_text`, no documented per-value confidence score).
+  - **Next Action:** Align `PatramReader` 100% to `examples/hf_examples.py`, fix prompt wording on dev set only, and run Format Pilot v2 + Localisation Pilot (`dev_loc_11..20`).
+

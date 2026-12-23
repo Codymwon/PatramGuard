@@ -1,0 +1,1 @@
+evaluate.py --config config/dev.json --suite pilot --reader patram --out results/pilot

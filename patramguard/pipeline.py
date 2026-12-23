@@ -90,6 +90,8 @@ def run_base_reads(
         direct_read = parse_direct_response(raw_a, task, fmt=direct_format)
 
     token_stats: dict[str, Any] = {}
+    if direct_read.state == "found" and direct_read.value_text and hasattr(reader, "align_last_direct_substring"):
+        reader.align_last_direct_substring(direct_read.value_text)
     last_cm = getattr(reader, "last_call_metrics", None)
     if last_cm is not None:
         token_stats["direct"] = {

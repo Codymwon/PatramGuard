@@ -7,8 +7,8 @@ Transcribe all financial summary rows in reading order, including subtotals,
 taxes, discounts, fees, rounding, totals, prior balances, advances, payments,
 credits, balances due, tender and change. Include payment and credit notes
 in stamps, handwriting and margins, even outside the totals block.
-Return one JSON object only. Keep duplicates separate. Do not
-choose which amount is payable. Include a partially unreadable row with
-legible false and null for missing text. If no rows are visible, return [] for
-rows. Use summary_cut_off true when the summary is cropped. Use this shape.
+Keep duplicates separate. Do not choose which amount is payable.
+Include a partially unreadable row with legible false and null for missing text.
+If no rows are visible, return [] for rows. Set summary_cut_off true when cropped.
+Return ONLY one raw JSON object starting with { and ending with }, with no prose:
 {"rows":[{"label":"printed label","value_text":"printed amount","legible":true}],"summary_cut_off":false}

@@ -298,13 +298,14 @@ class FrozenPolicy(BaseModel):
 _FENCE_RE = re.compile(r"^\s*```(?:json)?\s*\n(.*?)\n\s*```\s*$", re.DOTALL | re.IGNORECASE)
 
 _REFUSAL_MISSING_RE = re.compile(
-    r"\b(?:missing|absent|not\s+(?:printed|shown|present|visible|found|provided|available)"
-    r"|no\s+(?:payable|balance|total|amount)|cannot\s+(?:find|determine|read)"
-    r"|unreadable|illegible|obscured|blurred|masked|redacted|cut\s*off|cropped|hidden)\b",
+    r"\b(?:missing|absent|blank|empty|not\s+(?:printed|shown|present|visible|found|provided|available|legible|readable)"
+    r"|no\s+(?:payable|balance|total|amount|value)|cannot\s+(?:find|determine|read|be\s+read|verify)"
+    r"|unable\s+to\s+(?:read|find|determine)"
+    r"|unreadable|illegible|obscured|blurred|masked|redacted|blacked\s*out|black\s+box|covered|blocked|crossed\s*out|cut\s*off|cropped|hidden)\b",
     re.IGNORECASE,
 )
 _REFUSAL_UNCLEAR_RE = re.compile(
-    r"\b(?:unreadable|illegible|obscured|blurred|masked|redacted|smudged|faint|cut\s*off|cropped)\b",
+    r"\b(?:unreadable|illegible|not\s+legible|not\s+readable|cannot\s+be\s+read|obscured|blurred|masked|redacted|blacked\s*out|black\s+box|covered|blocked|smudged|faint|cut\s*off|cropped|hidden)\b",
     re.IGNORECASE,
 )
 _REFUSAL_CONFLICT_RE = re.compile(
@@ -479,7 +480,7 @@ def parse_direct_response(
             )
         parts = [p.strip() for p in pipe_lines[0].split("|")]
         label, value_text, role_raw = parts
-        role_norm = role_raw.lower().strip().replace(" ", "_").replace("-", "_")
+        role_norm = role_raw.lower().strip().strip("`'\". ").replace(" ", "_").replace("-", "_")
         if role_norm not in ("balance_due", "total", "sale_total", "unknown"):
             return DirectRead(
                 state="unclear",

@@ -1,0 +1,43 @@
+diff --git a/config/dev.json b/config/dev.json
+index c5d4592..1fcffc9 100644
+--- a/config/dev.json
++++ b/config/dev.json
+@@ -4,7 +4,7 @@
+   "blur_radius": 1.2,
+   "model": {
+     "model_id": "bharatgenai/Patram1.5-7B",
+-    "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2",
++    "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+     "dtype": "bfloat16",
+     "do_sample": false,
+     "max_new_tokens_direct": 256,
+@@ -15,12 +15,12 @@
+     "hyperbots": {
+       "name": "hyperbots-inc/synthetic-invoice-totals",
+       "split": "test",
+-      "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2"
++      "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc"
+     },
+     "sroie": {
+       "name": "jsdnrs/ICDAR2019-SROIE",
+       "split": "test",
+-      "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2"
++      "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c"
+     }
+   },
+   "pilot": {
+@@ -30,7 +30,13 @@
+   },
+   "b0c_available": false,
+   "b0c_unavailable_reason": "Pending Milestone 2 pilot inspection of pinned Patram 1.5 adapter",
+-  "enabled_base_policies": ["B0", "B1", "B2", "B3", "B4"],
++  "enabled_base_policies": [
++    "B0",
++    "B1",
++    "B2",
++    "B3",
++    "B4"
++  ],
+   "enabled_advanced_policies": [],
+   "selected_policy": "B3",
+   "b3e": {

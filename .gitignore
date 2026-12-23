@@ -31,6 +31,7 @@ models/
 
 # Large generated scratch / working outputs
 work/
+Cresults/
 tmp/
 *.tmp
 .DS_Store

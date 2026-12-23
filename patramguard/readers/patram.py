@@ -1,11 +1,11 @@
-"""Real bharatgenai/Patram1.5-7B reader adapter (lazy GPU imports; never imported on CPU path)."""
+"""Real bharatgenai/Patram1.5-7B reader adapter aligned to official examples/hf_examples.py."""
 
 from __future__ import annotations
 
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from PIL.Image import Image
@@ -35,8 +35,8 @@ class CallMetrics:
 class PatramConfig:
     model_id: str = MODEL_ID_DEFAULT
     revision: str = ""
-    direct_format: DirectFormat = "json"
-    rows_format: RowsFormat = "json"
+    direct_format: DirectFormat = "plain"
+    rows_format: RowsFormat = "table"
     max_new_tokens_direct: int = 256
     max_new_tokens_rows: int = 1024
     max_new_tokens_probe: int = 512
@@ -46,7 +46,11 @@ class PatramConfig:
 
 
 class PatramReader:
-    """Single-process frozen BF16 Patram 1.5-7B reader enforcing strict pixel-only allowlist."""
+    """Single-process frozen BF16 Patram 1.5-7B reader enforcing strict pixel-only allowlist.
+
+    Follows BharatGen's official examples/hf_examples.py (pinned rev 02bef1fe...) for
+    chat templating, image packing, greedy decoding, and post-processing.
+    """
 
     reader_kind = "patram"
 
@@ -87,6 +91,31 @@ class PatramReader:
         self.last_call_metrics: CallMetrics | None = None
         self.all_call_metrics: list[CallMetrics] = []
         self._prompt_hashes: dict[str, str] = {}
+        self._last_gen_token_ids: list[int] | None = None
+        self._last_gen_token_lps: list[float] | None = None
+        self._last_decoded_text: str | None = None
+
+    def align_last_direct_substring(self, target_substring: str | None) -> tuple[float | None, float | None]:
+        """Align parsed amount substring against the last Pass A generation's token logprobs."""
+        if (
+            not target_substring
+            or not self._last_gen_token_ids
+            or not self._last_gen_token_lps
+            or not self._last_decoded_text
+        ):
+            return None, None
+        tokenizer = getattr(self.processor, "tokenizer", self.processor)
+        lp_mean, lp_min = align_substring_logprobs(
+            tokenizer,
+            self._last_gen_token_ids,
+            self._last_gen_token_lps,
+            self._last_decoded_text,
+            target_substring,
+        )
+        if self.last_call_metrics is not None and self.last_call_metrics.stage == "direct":
+            self.last_call_metrics.aligned_amount_logprob_mean = lp_mean
+            self.last_call_metrics.aligned_amount_logprob_min = lp_min
+        return lp_mean, lp_min
 
     def _run_prompt(
         self,
@@ -96,29 +125,33 @@ class PatramReader:
         stage: str,
         max_new_tokens: int,
         collect_scores: bool = False,
-        target_substring: str | None = None,
     ) -> str:
         torch = self._torch
         clean_img = sanitize_pil_image(image, max_side=self.config.max_image_side)
+
+        # Official examples/hf_examples.py message format:
+        # media = [{"type": "image"}], content = media + [{"type": "text", "text": prompt}]
         messages = [
             {
                 "role": "user",
                 "content": [
-                    {"type": "image", "image": clean_img},
+                    {"type": "image"},
                     {"type": "text", "text": prompt_text},
                 ],
             }
         ]
-        # Follow official Hugging Face chat template pattern for Patram 1.5
-        if hasattr(self.processor, "apply_chat_template"):
-            text_prompt = self.processor.apply_chat_template(
+        tokenizer = getattr(self.processor, "tokenizer", self.processor)
+        if hasattr(tokenizer, "apply_chat_template"):
+            text_prompt = tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True
             )
         else:
-            text_prompt = prompt_text
+            text_prompt = self.processor.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
 
         inputs = self.processor(
-            text=[text_prompt],
+            text=text_prompt,
             images=[clean_img],
             return_tensors="pt",
         )
@@ -142,29 +175,28 @@ class PatramReader:
         output_len = int(gen_ids.shape[-1])
         truncated = output_len >= max_new_tokens
 
-        tokenizer = getattr(self.processor, "tokenizer", self.processor)
-        decoded = tokenizer.batch_decode(gen_ids, skip_special_tokens=True)[0].strip()
+        # Official examples/hf_examples.py post-processing
+        if hasattr(self.processor, "post_process_image_text_to_text"):
+            decoded = self.processor.post_process_image_text_to_text(gen_ids)[0].strip()
+        else:
+            decoded = tokenizer.batch_decode(gen_ids, skip_special_tokens=True)[0].strip()
 
-        lp_mean: float | None = None
-        lp_min: float | None = None
         scores_ok = False
+        self._last_gen_token_ids = None
+        self._last_gen_token_lps = None
+        self._last_decoded_text = decoded
         if collect_scores and self.config.collect_token_scores and getattr(outputs, "scores", None):
             try:
                 t_scores = self.model.compute_transition_scores(
                     sequences, outputs.scores, normalize_logits=True
                 )
-                token_lps = [float(x) for x in t_scores[0].detach().cpu().tolist()]
-                token_ids = [int(x) for x in gen_ids[0].detach().cpu().tolist()]
+                self._last_gen_token_lps = [float(x) for x in t_scores[0].detach().cpu().tolist()]
+                self._last_gen_token_ids = [int(x) for x in gen_ids[0].detach().cpu().tolist()]
                 scores_ok = True
-                if target_substring:
-                    lp_mean, lp_min = align_substring_logprobs(
-                        tokenizer, token_ids, token_lps, decoded, target_substring
-                    )
             except Exception:
                 scores_ok = False
 
         peak_gb = round(torch.cuda.max_memory_allocated(0) / (1024**3), 4)
-        # Release temporary activation tensors cleanly (important for 24GB L4)
         del inputs, outputs
         torch.cuda.empty_cache()
 
@@ -174,8 +206,8 @@ class PatramReader:
             input_tokens=input_len,
             output_tokens=output_len,
             truncated=truncated,
-            aligned_amount_logprob_mean=lp_mean,
-            aligned_amount_logprob_min=lp_min,
+            aligned_amount_logprob_mean=None,
+            aligned_amount_logprob_min=None,
             token_scores_available=scores_ok,
             peak_vram_allocated_gb=peak_gb,
         )
@@ -241,7 +273,6 @@ def align_substring_logprobs(
     """Align exact printed amount substring to generated token logprobs (unique match only; T38)."""
     if not target_substring or not token_ids or len(token_ids) != len(token_logprobs):
         return None, None
-    # Reject ambiguous repeated unalignable occurrences
     first_idx = full_text.find(target_substring)
     if first_idx < 0:
         return None, None

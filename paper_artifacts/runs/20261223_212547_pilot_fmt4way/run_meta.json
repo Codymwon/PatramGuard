@@ -1,0 +1,77 @@
+{
+  "code_provenance": {
+    "command": "evaluate.py --config config/dev.json --suite pilot --reader patram --out results/pilot",
+    "config": {
+      "path": "config/dev.json",
+      "sha256": "b7387c31ec79c94aa93ee925e32991d6c733a7d2f17dcfc4253fef2f9c1f0555"
+    },
+    "git_commit": "1051c74c3288aa70bab0c6eb5e91561394d1111a",
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 326.1952,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-23T21:31:13.699930+00:00",
+  "hardware": {
+    "compute_capability": "8.9",
+    "cuda_version": "13.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA L4",
+    "packages": {
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "streamlit": "1.69.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.6"
+    },
+    "peak_vram_allocated_gb": 16.4319,
+    "peak_vram_reserved_gb": 16.8711,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "runtime_host": "colab",
+    "vram_total_gb": 22.034
+  },
+  "model_data_provenance": {},
+  "note": "4-way prompt format pilot on 10 development pages (40 Patram calls)",
+  "output_manifest": [
+    {
+      "bytes": 13901,
+      "path": "artifacts/pilot_results.json",
+      "sha256": "bbd50ea98536192c6b79b108f6724c6d9e644aac298d002fe5ddb818d1ae839e"
+    },
+    {
+      "bytes": 87,
+      "path": "command.txt",
+      "sha256": "058b81a09002f9dd2438ed75f4b2b4c7f46ae37db4b3045aea901233942ce5fd"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1267,
+      "path": "git_diff.patch",
+      "sha256": "aae24776cbbf66c30c39d1454b71c89667e1824db0081ae50e510840f3a9aced"
+    },
+    {
+      "bytes": 13901,
+      "path": "metrics.json",
+      "sha256": "cd2bbc2423691dd37f077203a3471f2dcafe3f731876033b61eb80c7ec608dad"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261223_212547_pilot_fmt4way",
+  "run_status": "complete",
+  "scientific_status": "dev",
+  "stage": "pilot",
+  "started_at_utc": "2026-12-23T21:25:47.504747+00:00"
+}
