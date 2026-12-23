@@ -153,6 +153,153 @@ def run_base_reads(
     )
 
 
+def run_base_reads_batch(
+    images: Sequence[Image],
+    tasks: Sequence[Task],
+    reader: Reader,
+    *,
+    direct_format: DirectFormat = "json",
+    rows_format: RowsFormat = "json",
+    need_rows: bool = True,
+) -> list[BaseReadTrace]:
+    """Run Pass A (and optionally Pass B) in isolated batches across independent images.
+
+    Pass A and Pass B remain strictly separate calls with zero cross-pass state.
+    When `len(images) <= 1` or the reader does not implement `direct_batch`/`rows_batch`,
+    delegates transparently to `run_base_reads`.
+    """
+    if len(images) != len(tasks):
+        raise ValueError(f"images ({len(images)}) and tasks ({len(tasks)}) must have the same length.")
+    n = len(images)
+    if n == 0:
+        return []
+    if n == 1 or not (hasattr(reader, "direct_batch") and hasattr(reader, "rows_batch")):
+        return [
+            run_base_reads(
+                img,
+                task,
+                reader,
+                direct_format=direct_format,
+                rows_format=rows_format,
+                need_rows=need_rows,
+            )
+            for img, task in zip(images, tasks)
+        ]
+
+    clean_imgs = [sanitize_pil_image(img) for img in images]
+    img_hashes = [image_sha256(img) for img in clean_imgs]
+
+    # Group indices by task while preserving original order in the output list
+    by_task: dict[Task, list[int]] = {}
+    for idx, t in enumerate(tasks):
+        by_task.setdefault(t, []).append(idx)
+
+    traces: list[BaseReadTrace | None] = [None] * n
+    for task, idxs in by_task.items():
+        if len(idxs) == 1:
+            i0 = idxs[0]
+            traces[i0] = run_base_reads(
+                clean_imgs[i0],
+                task,
+                reader,
+                direct_format=direct_format,
+                rows_format=rows_format,
+                need_rows=need_rows,
+            )
+            continue
+
+        group_imgs = [clean_imgs[i] for i in idxs]
+        try:
+            a_items = reader.direct_batch(group_imgs, task)  # type: ignore[attr-defined]
+            b_items = reader.rows_batch(group_imgs, task) if need_rows else [None] * len(idxs)  # type: ignore[attr-defined]
+            if len(a_items) != len(idxs) or len(b_items) != len(idxs):
+                raise RuntimeError("Batch reader returned mismatched item count.")
+        except Exception:
+            # Safe fallback: run each item via the standard single-image retry path
+            for i in idxs:
+                traces[i] = run_base_reads(
+                    clean_imgs[i],
+                    task,
+                    reader,
+                    direct_format=direct_format,
+                    rows_format=rows_format,
+                    need_rows=need_rows,
+                )
+            continue
+
+        for pos, orig_idx in enumerate(idxs):
+            item_a = a_items[pos]
+            raw_a = str(item_a.text)
+            cm_a = item_a.metrics
+            lat_a = float(cm_a.latency_sec)
+            direct_read = parse_direct_response(raw_a, task, fmt=direct_format)
+
+            if (
+                direct_read.state == "found"
+                and direct_read.value_text
+                and hasattr(reader, "align_item_substring")
+            ):
+                reader.align_item_substring(item_a, direct_read.value_text)  # type: ignore[attr-defined]
+
+            batch_sz = int(getattr(cm_a, "batch_size", len(idxs)))
+            token_stats: dict[str, Any] = {
+                "batch_size": batch_sz,
+                "latency_mode": "batch_amortized" if batch_sz > 1 else "single_request",
+                "direct": {
+                    "input_tokens": cm_a.input_tokens,
+                    "output_tokens": cm_a.output_tokens,
+                    "truncated": cm_a.truncated,
+                    "aligned_amount_logprob_mean": cm_a.aligned_amount_logprob_mean,
+                    "aligned_amount_logprob_min": cm_a.aligned_amount_logprob_min,
+                    "token_scores_available": cm_a.token_scores_available,
+                },
+            }
+
+            raw_b: str | None = None
+            lat_b = 0.0
+            row_read: RowRead | None = None
+            raw_calls = 1
+            if need_rows:
+                item_b = b_items[pos]
+                assert item_b is not None
+                raw_b = str(item_b.text)
+                cm_b = item_b.metrics
+                lat_b = float(cm_b.latency_sec)
+                row_read = parse_rows_response(raw_b, fmt=rows_format)
+                raw_calls += 1
+                token_stats["rows"] = {
+                    "input_tokens": cm_b.input_tokens,
+                    "output_tokens": cm_b.output_tokens,
+                    "truncated": cm_b.truncated,
+                }
+
+            trace_hash = sha256_json(
+                {
+                    "image_hash": img_hashes[orig_idx],
+                    "task": task,
+                    "direct": direct_read.model_dump(),
+                    "rows": row_read.model_dump() if row_read is not None else None,
+                }
+            )
+            traces[orig_idx] = BaseReadTrace(
+                image_hash=img_hashes[orig_idx],
+                task=task,
+                trace_hash=trace_hash,
+                direct_raw=raw_a,
+                rows_raw=raw_b,
+                direct=direct_read,
+                rows=row_read,
+                latency_direct_sec=lat_a,
+                latency_rows_sec=lat_b,
+                retries_direct=0,
+                retries_rows=0,
+                raw_calls=raw_calls,
+                token_stats=token_stats,
+            )
+
+    return [t for t in traces if t is not None]
+
+
 def evaluate_policies_for_image(
     image: Image,
     task: Task,

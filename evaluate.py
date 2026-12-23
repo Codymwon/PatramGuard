@@ -32,7 +32,7 @@ from patramguard.metrics import (
     write_csv_rows,
 )
 from patramguard.photos import score_photo_retake_workflow, validate_photos_manifest
-from patramguard.pipeline import evaluate_policies_for_image
+from patramguard.pipeline import evaluate_policies_for_image, run_base_reads_batch
 from patramguard.readers.fixture import FixtureReader, build_default_smoke_fixtures
 from patramguard.readers.image_io import image_sha256, load_sanitized_image
 from patramguard.risk import RiskModelArtifact, compute_sharpness, sweep_risk_curve
@@ -479,7 +479,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--reader", default="patram", choices=["patram", "fixture"])
     parser.add_argument("--out", required=True, help="Output directory")
     parser.add_argument("--fresh", action="store_true", help="Ignore caches and refuse to overwrite completed output dir")
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=1,
+        help="Images per isolated Pass A / Pass B batch (default: 1; use same value for final and repro)",
+    )
     args = parser.parse_args(argv)
+    if args.batch_size < 1:
+        print("Error: --batch-size must be >= 1.", file=sys.stderr)
+        return 2
 
     out_dir = Path(args.out)
     if args.fresh and ((out_dir / "run_manifest.json").exists() or (out_dir / "audit.json").exists()):
@@ -577,72 +586,102 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         audit_records: list[dict[str, Any]] = []
         cap_effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
-        total_audit = len(split_data["cases"])
-        for idx, c in enumerate(split_data["cases"]):
-            rng = random.Random(int(c["case_seed"]))
-            conflict_kind = "none"
-            if c["variant"] == "conflict":
-                conflict_kind = "competing" if (idx % 3 == 0) else "arithmetic"
-            cap_eff = cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none"
-            items, rows_spec, exp_act, vis, exp_role, amt_null, reason = _make_base_invoice_rows(
-                rng,
-                c["case_type"],
-                idx,
-                emphasize_wrong=(c["variant"] == "emphasis"),
-                hide_target=(c["variant"] == "missing_evidence"),
-                conflict_kind=conflict_kind,  # type: ignore[arg-type]
-            )
-            inv_spec = InvoiceSpec(
-                case_id=c["case_id"],
-                base_id=c["base_id"],
-                layout_id=c["layout_id"],
-                supplier_name=f"Audit Supplier {idx + 1:03d}",
-                supplier_city="India",
-                supplier_gstin="29AAACA1111A1Z5",
-                buyer_name="Audit Buyer",
-                invoice_no=f"AUD/{idx + 1:04d}",
-                invoice_date="25 Dec 2026",
-                items=items,
-                summary_rows=rows_spec,
-                case_type=c["case_type"],
-                variant=c["variant"],
-                expected_action=exp_act,
-                visible_target=vis,
-                expected_role=exp_role,
-                amount_or_null=amt_null,
-                audit_reason=reason,
-                capture_effect=cap_eff,  # type: ignore[arg-type]
-            )
-            img, _ = render_invoice(inv_spec)
-            pix = project_pixel_only({"image": img}, "invoice_payable")
-            decs, trace, _, _ = evaluate_policies_for_image(
-                pix.image,
-                pix.task,
+        audit_cases = split_data["cases"]
+        total_audit = len(audit_cases)
+        eff_batch = max(1, int(args.batch_size))
+        need_rows_audit = sel_pol not in ("B0", "B0C")
+        last_logged = 0
+        for start in range(0, total_audit, eff_batch):
+            chunk = [(idx, audit_cases[idx]) for idx in range(start, min(start + eff_batch, total_audit))]
+            pixes = []
+            refs = []
+            for idx, c in chunk:
+                rng = random.Random(int(c["case_seed"]))
+                conflict_kind = "none"
+                if c["variant"] == "conflict":
+                    conflict_kind = "competing" if (idx % 3 == 0) else "arithmetic"
+                cap_eff = cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none"
+                items, rows_spec, exp_act, vis, exp_role, amt_null, reason = _make_base_invoice_rows(
+                    rng,
+                    c["case_type"],
+                    idx,
+                    emphasize_wrong=(c["variant"] == "emphasis"),
+                    hide_target=(c["variant"] == "missing_evidence"),
+                    conflict_kind=conflict_kind,  # type: ignore[arg-type]
+                )
+                inv_spec = InvoiceSpec(
+                    case_id=c["case_id"],
+                    base_id=c["base_id"],
+                    layout_id=c["layout_id"],
+                    supplier_name=f"Audit Supplier {idx + 1:03d}",
+                    supplier_city="India",
+                    supplier_gstin="29AAACA1111A1Z5",
+                    buyer_name="Audit Buyer",
+                    invoice_no=f"AUD/{idx + 1:04d}",
+                    invoice_date="25 Dec 2026",
+                    items=items,
+                    summary_rows=rows_spec,
+                    case_type=c["case_type"],
+                    variant=c["variant"],
+                    expected_action=exp_act,
+                    visible_target=vis,
+                    expected_role=exp_role,
+                    amount_or_null=amt_null,
+                    audit_reason=reason,
+                    capture_effect=cap_eff,  # type: ignore[arg-type]
+                )
+                img, _ = render_invoice(inv_spec)
+                pixes.append(project_pixel_only({"image": img}, "invoice_payable"))
+                refs.append({"expected_action": exp_act, "expected_role": exp_role, "amount_or_null": amt_null})
+
+            traces = run_base_reads_batch(
+                [p.image for p in pixes],
+                ["invoice_payable"] * len(chunk),
                 reader,
-                [sel_pol],
                 direct_format=direct_fmt,
                 rows_format=rows_fmt,
-                evidence_spec=ev_spec,
-                risk_scorer=risk_art,
-                risk_threshold=cfg.get("risk_threshold"),
-                policy_hash=cfg.get("policy_hash", "frozen"),
+                need_rows=need_rows_audit,
             )
-            dec = decs[sel_pol].to_public_dict()
-            ref = {"expected_action": exp_act, "expected_role": exp_role, "amount_or_null": amt_null}
-            ok, _ = is_decision_correct(dec, ref, strict_role=True)
-            audit_records.append(
-                {
-                    "case_id": c["case_id"],
-                    "base_id": c["base_id"],
-                    "status": dec["status"],
-                    "correct": ok,
-                }
-            )
-            archiver.append_local_trace("audit_traces.jsonl", {"case_id": c["case_id"], "decision": dec, "lat_a": trace.latency_direct_sec, "lat_b": trace.latency_rows_sec})
-            if (idx + 1) % 25 == 0 or (idx + 1) == total_audit:
+            for (_, c), pix, ref, trace in zip(chunk, pixes, refs, traces):
+                decs, _, _, _ = evaluate_policies_for_image(
+                    pix.image,
+                    pix.task,
+                    reader,
+                    [sel_pol],
+                    direct_format=direct_fmt,
+                    rows_format=rows_fmt,
+                    evidence_spec=ev_spec,
+                    risk_scorer=risk_art,
+                    risk_threshold=cfg.get("risk_threshold"),
+                    policy_hash=cfg.get("policy_hash", "frozen"),
+                    existing_trace=trace,
+                )
+                dec = decs[sel_pol].to_public_dict()
+                ok, _ = is_decision_correct(dec, ref, strict_role=True)
+                audit_records.append(
+                    {
+                        "case_id": c["case_id"],
+                        "base_id": c["base_id"],
+                        "status": dec["status"],
+                        "correct": ok,
+                    }
+                )
+                archiver.append_local_trace(
+                    "audit_traces.jsonl",
+                    {
+                        "case_id": c["case_id"],
+                        "decision": dec,
+                        "lat_a": trace.latency_direct_sec,
+                        "lat_b": trace.latency_rows_sec,
+                        "batch_size": trace.token_stats.get("batch_size", 1),
+                    },
+                )
+            done_n = len(audit_records)
+            if (done_n - last_logged) >= 25 or done_n == total_audit:
+                last_logged = done_n
                 c_so_far = sum(1 for r in audit_records if r["status"] == "accept" and r["correct"])
                 w_so_far = sum(1 for r in audit_records if r["status"] == "accept" and not r["correct"])
-                print(f"  [audit] {idx + 1}/{total_audit} done (C={c_so_far}, W={w_so_far})", flush=True)
+                print(f"  [audit] {done_n}/{total_audit} done (bs={eff_batch}, C={c_so_far}, W={w_so_far})", flush=True)
 
         audit_summary = evaluate_locked_audit(
             selected_policy=sel_pol,
@@ -661,7 +700,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             run_status="complete",
             metrics=audit_summary,
             config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
-            note=f"Locked 500-invoice independent audit on single policy {sel_pol}",
+            cost_latency={
+                "batch_size": eff_batch,
+                "latency_accounting": "batch_amortized" if eff_batch > 1 else "single_request",
+            },
+            note=f"Locked 500-invoice independent audit on single policy {sel_pol} (batch_size={eff_batch})",
             log_milestone=True,
             inspect_torch=True,
         )
@@ -715,74 +758,92 @@ def main(argv: Sequence[str] | None = None) -> int:
         b3_risk_points: list[tuple[float, float, int]] = []
         strict = sname != "receipts"
 
-        print(f"[evaluate] Starting suite={sname} (N={len(cases)}, policies={pols_for_suite})", flush=True)
-        for idx_c, rec in enumerate(cases, start=1):
-            pix = project_pixel_only({"image": rec["image"]}, rec["task"])
-            decs, trace, ev_res, risk_res = evaluate_policies_for_image(
-                pix.image,
-                pix.task,
+        eff_batch = max(1, int(args.batch_size))
+        need_rows_suite = any(p not in ("B0", "B0C") for p in pols_for_suite)
+        print(f"[evaluate] Starting suite={sname} (N={len(cases)}, bs={eff_batch}, policies={pols_for_suite})", flush=True)
+        done_c = 0
+        last_logged_c = 0
+        for start in range(0, len(cases), eff_batch):
+            chunk_recs = cases[start : start + eff_batch]
+            pixes = [project_pixel_only({"image": rec["image"]}, rec["task"]) for rec in chunk_recs]
+            traces = run_base_reads_batch(
+                [p.image for p in pixes],
+                [p.task for p in pixes],
                 reader,
-                pols_for_suite,
                 direct_format=direct_fmt,
                 rows_format=rows_fmt,
-                b0c_available=bool(cfg.get("b0c_available", False)),
-                evidence_spec=ev_spec if sname != "receipts" else None,
-                risk_scorer=risk_art if sname != "receipts" else None,
-                risk_threshold=cfg.get("risk_threshold"),
-                policy_hash=cfg.get("policy_hash", "dev"),
+                need_rows=need_rows_suite,
             )
-            total_raw_calls += trace.raw_calls + (ev_res.raw_calls if ev_res else 0)
-            archiver.append_local_trace(
-                f"raw_{sname}.jsonl",
-                {
-                    "case_id": rec["case_id"],
-                    "direct_raw": trace.direct_raw,
-                    "rows_raw": trace.rows_raw,
-                    "lat_a": trace.latency_direct_sec,
-                    "lat_b": trace.latency_rows_sec,
-                    "token_stats": trace.token_stats,
-                },
-            )
-            if ev_res is not None:
-                ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"], **ev_res.model_dump()})
-
-            # Collect B3R risk-curve & sharpness-baseline data on B3-accepted invoices
-            if sname != "receipts" and "B3" in decs and decs["B3"].status == "accept":
-                ok_b3, _ = is_decision_correct(decs["B3"].to_public_dict(), rec["reference"], strict_role=True)
-                sharp = compute_sharpness(pix.image)
-                rscore = (
-                    float(risk_res.risk_score)
-                    if (risk_res is not None and risk_res.available and risk_res.risk_score is not None)
-                    else None
+            for rec, pix, trace in zip(chunk_recs, pixes, traces):
+                decs, trace, ev_res, risk_res = evaluate_policies_for_image(
+                    pix.image,
+                    pix.task,
+                    reader,
+                    pols_for_suite,
+                    direct_format=direct_fmt,
+                    rows_format=rows_fmt,
+                    b0c_available=bool(cfg.get("b0c_available", False)),
+                    evidence_spec=ev_spec if sname != "receipts" else None,
+                    risk_scorer=risk_art if sname != "receipts" else None,
+                    risk_threshold=cfg.get("risk_threshold"),
+                    policy_hash=cfg.get("policy_hash", "dev"),
+                    existing_trace=trace,
                 )
-                if rscore is not None:
-                    b3_risk_points.append((rscore, -sharp, 0 if ok_b3 else 1))
-
-            for p in pols_for_suite:
-                d_dict = decs[p].to_public_dict()
-                st_calls = (1 if p in ("B0", "B0C") else 2) + decs[p].extra_calls
-                st_lat = (
-                    trace.latency_direct_sec
-                    if p in ("B0", "B0C")
-                    else (trace.latency_direct_sec + trace.latency_rows_sec + (sum(ev_res.stage_timings_sec.values()) if (ev_res and decs[p].extra_calls > 0) else 0.0))
-                )
-                recs_by_pol[p].append(
+                total_raw_calls += trace.raw_calls + (ev_res.raw_calls if ev_res else 0)
+                archiver.append_local_trace(
+                    f"raw_{sname}.jsonl",
                     {
-                        "suite": sname,
                         "case_id": rec["case_id"],
-                        "source_id": rec.get("source_id", rec["case_id"]),
-                        "base_id": rec.get("base_id"),
-                        "policy": p,
-                        "decision": d_dict,
-                        "reference": rec["reference"],
-                        "standalone_calls": st_calls,
-                        "standalone_latency_sec": st_lat,
-                    }
+                        "direct_raw": trace.direct_raw,
+                        "rows_raw": trace.rows_raw,
+                        "lat_a": trace.latency_direct_sec,
+                        "lat_b": trace.latency_rows_sec,
+                        "token_stats": trace.token_stats,
+                    },
                 )
-                all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"], **d_dict})
+                if ev_res is not None:
+                    ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"], **ev_res.model_dump()})
 
-            if idx_c % 20 == 0 or idx_c == len(cases):
-                print(f"  [{sname}] {idx_c}/{len(cases)} done (raw_calls={total_raw_calls})", flush=True)
+                # Collect B3R risk-curve & sharpness-baseline data on B3-accepted invoices
+                if sname != "receipts" and "B3" in decs and decs["B3"].status == "accept":
+                    ok_b3, _ = is_decision_correct(decs["B3"].to_public_dict(), rec["reference"], strict_role=True)
+                    sharp = compute_sharpness(pix.image)
+                    rscore = (
+                        float(risk_res.risk_score)
+                        if (risk_res is not None and risk_res.available and risk_res.risk_score is not None)
+                        else None
+                    )
+                    if rscore is not None:
+                        b3_risk_points.append((rscore, -sharp, 0 if ok_b3 else 1))
+
+                for p in pols_for_suite:
+                    d_dict = decs[p].to_public_dict()
+                    st_calls = (1 if p in ("B0", "B0C") else 2) + decs[p].extra_calls
+                    st_lat = (
+                        trace.latency_direct_sec
+                        if p in ("B0", "B0C")
+                        else (trace.latency_direct_sec + trace.latency_rows_sec + (sum(ev_res.stage_timings_sec.values()) if (ev_res and decs[p].extra_calls > 0) else 0.0))
+                    )
+                    recs_by_pol[p].append(
+                        {
+                            "suite": sname,
+                            "case_id": rec["case_id"],
+                            "source_id": rec.get("source_id", rec["case_id"]),
+                            "base_id": rec.get("base_id"),
+                            "policy": p,
+                            "decision": d_dict,
+                            "reference": rec["reference"],
+                            "standalone_calls": st_calls,
+                            "standalone_latency_sec": st_lat,
+                        }
+                    )
+                    all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"], **d_dict})
+
+                done_c += 1
+
+            if (done_c - last_logged_c) >= 20 or done_c == len(cases):
+                last_logged_c = done_c
+                print(f"  [{sname}] {done_c}/{len(cases)} done (bs={eff_batch}, raw_calls={total_raw_calls})", flush=True)
 
         saved_suite_records[sname] = recs_by_pol
         suite_scores = {p: score_policy_records(recs_by_pol[p], strict_role=strict) for p in pols_for_suite}
@@ -899,6 +960,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "target_suites": target_suites,
         "config_sha256": sha256_file(cfg_path),
         "total_raw_calls": total_raw_calls,
+        "batch_size": int(args.batch_size),
+        "latency_accounting": "batch_amortized" if int(args.batch_size) > 1 else "single_request",
         "suite_metas": suite_metas,
     }
     (out_dir / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -912,14 +975,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         metrics=all_metrics,
         config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
         model_info={"model": cfg.get("model"), "datasets": cfg.get("datasets"), "suite_metas": suite_metas},
-        cost_latency={"total_raw_calls": total_raw_calls, "n_suites": len(target_suites)},
+        cost_latency={
+            "total_raw_calls": total_raw_calls,
+            "n_suites": len(target_suites),
+            "batch_size": int(args.batch_size),
+            "latency_accounting": "batch_amortized" if int(args.batch_size) > 1 else "single_request",
+        },
         policies={
             "enabled_base": base_policies,
             "enabled_advanced": ext_policies,
             "b0c_available": bool(cfg.get("b0c_available", False)),
             "b3e_enabled": bool(cfg.get("b3e", {}).get("enabled", False)),
         },
-        note=f"Completed Patram evaluation for suite={args.suite} (raw_calls={total_raw_calls})",
+        note=f"Completed Patram evaluation for suite={args.suite} (raw_calls={total_raw_calls}, batch_size={args.batch_size})",
         log_milestone=True,
         inspect_torch=True,
     )

@@ -31,7 +31,7 @@ from patramguard.archive import RunArchiver, sha256_file, sha256_json
 from patramguard.data import project_pixel_only
 from patramguard.freeze import freeze_config
 from patramguard.metrics import is_decision_correct, score_policy_records
-from patramguard.pipeline import run_base_reads
+from patramguard.pipeline import run_base_reads_batch
 from patramguard.prompts import all_prompt_hashes
 from patramguard.readers.patram import PatramConfig, PatramReader
 from patramguard.risk import (
@@ -123,6 +123,8 @@ def _run_checkpointed_split(
     cfg: dict[str, Any],
     reader: PatramReader,
     ckpt_dir: Path,
+    *,
+    batch_size: int = 1,
 ) -> list[dict[str, Any]]:
     manifest_path = Path(cfg["manifests"][split_name])
     split_data = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -152,64 +154,72 @@ def _run_checkpointed_split(
                 completed[rec["case_id"]] = rec
         print(f"[{split_name}] Resumed {len(completed)}/{len(cases)} matching checkpointed cases from {ckpt_file}", flush=True)
 
+    pending = [(idx, c) for idx, c in enumerate(cases) if c["case_id"] not in completed]
+    eff_batch = max(1, int(batch_size))
     t_start = time.perf_counter()
     new_done = 0
-    for idx, c in enumerate(cases):
-        cid = c["case_id"]
-        if cid in completed:
-            continue
-        img, ref = _render_split_case(c, idx)
-        pix = project_pixel_only({"image": img}, "invoice_payable")
-        trace = run_base_reads(
-            pix.image,
-            "invoice_payable",
+    last_printed = 0
+    for start in range(0, len(pending), eff_batch):
+        chunk = pending[start : start + eff_batch]
+        rendered = [_render_split_case(c, idx) for idx, c in chunk]
+        pixes = [project_pixel_only({"image": img}, "invoice_payable") for img, _ in rendered]
+        traces = run_base_reads_batch(
+            [p.image for p in pixes],
+            ["invoice_payable"] * len(chunk),
             reader,
             direct_format=direct_fmt,
             rows_format=rows_fmt,
             need_rows=True,
         )
-        b3 = decide("invoice_payable", trace.direct, trace.rows, "B3").model_copy(
-            update={"trace_hash": trace.trace_hash}
-        )
-        ok_b3, cause_b3 = is_decision_correct(b3.to_public_dict(), ref, strict_role=True)
-        is_wrong = 1 if (b3.status == "accept" and not ok_b3) else 0
-        feats_tok = (
-            extract_risk_features(
-                pix.image,
-                trace.direct,
-                trace.rows,
-                b3,
-                token_stats=trace.token_stats,
-                include_token_features=True,
-            )
-            if b3.status == "accept"
-            else {}
-        )
-        rec = {
-            "run_sig": run_sig,
-            "split": split_name,
-            "case_id": cid,
-            "base_id": c["base_id"],
-            "b3_status": b3.status,
-            "b3_reason": b3.reason_code,
-            "b3_correct": ok_b3,
-            "b3_cause": cause_b3,
-            "is_wrong": is_wrong,
-            "sharpness": compute_sharpness(pix.image),
-            "features": feats_tok,
-            "decision_b3": b3.to_public_dict(),
-            "reference": ref,
-            "lat_a": trace.latency_direct_sec,
-            "lat_b": trace.latency_rows_sec,
-            "standalone_calls": 2,
-            "standalone_latency_sec": trace.latency_direct_sec + trace.latency_rows_sec,
-        }
-        with ckpt_file.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, default=str) + "\n")
-        completed[cid] = rec
-        new_done += 1
 
-        if new_done % 25 == 0 or len(completed) == len(cases):
+        with ckpt_file.open("a", encoding="utf-8") as f:
+            for (idx, c), (_, ref), pix, trace in zip(chunk, rendered, pixes, traces):
+                cid = c["case_id"]
+                b3 = decide("invoice_payable", trace.direct, trace.rows, "B3").model_copy(
+                    update={"trace_hash": trace.trace_hash}
+                )
+                ok_b3, cause_b3 = is_decision_correct(b3.to_public_dict(), ref, strict_role=True)
+                is_wrong = 1 if (b3.status == "accept" and not ok_b3) else 0
+                feats_tok = (
+                    extract_risk_features(
+                        pix.image,
+                        trace.direct,
+                        trace.rows,
+                        b3,
+                        token_stats=trace.token_stats,
+                        include_token_features=True,
+                    )
+                    if b3.status == "accept"
+                    else {}
+                )
+                actual_bs = int(trace.token_stats.get("batch_size", 1))
+                rec = {
+                    "run_sig": run_sig,
+                    "split": split_name,
+                    "case_id": cid,
+                    "base_id": c["base_id"],
+                    "b3_status": b3.status,
+                    "b3_reason": b3.reason_code,
+                    "b3_correct": ok_b3,
+                    "b3_cause": cause_b3,
+                    "is_wrong": is_wrong,
+                    "sharpness": compute_sharpness(pix.image),
+                    "features": feats_tok,
+                    "decision_b3": b3.to_public_dict(),
+                    "reference": ref,
+                    "lat_a": trace.latency_direct_sec,
+                    "lat_b": trace.latency_rows_sec,
+                    "standalone_calls": 2,
+                    "standalone_latency_sec": round(trace.latency_direct_sec + trace.latency_rows_sec, 4),
+                    "inference_batch_size": actual_bs,
+                    "latency_mode": trace.token_stats.get("latency_mode", "batch_amortized" if actual_bs > 1 else "single_request"),
+                }
+                f.write(json.dumps(rec, default=str) + "\n")
+                completed[cid] = rec
+                new_done += 1
+
+        if (new_done - last_printed) >= 25 or len(completed) == len(cases):
+            last_printed = new_done
             elapsed = time.perf_counter() - t_start
             rate = elapsed / max(1, new_done)
             rem = (len(cases) - len(completed)) * rate
@@ -219,8 +229,8 @@ def _run_checkpointed_split(
             r_cnt = sum(1 for x in vals if x["b3_status"] == "review")
             u_cnt = sum(1 for x in vals if x["b3_status"] == "abstain")
             print(
-                f"  [{split_name}] {len(completed)}/{len(cases)} | B3 C={c_cnt} W={w_cnt} R={r_cnt} U={u_cnt} | "
-                f"{rate:.1f}s/img | ETA ~{rem/60:.1f}m",
+                f"  [{split_name}] {len(completed)}/{len(cases)} (bs={eff_batch}) | B3 C={c_cnt} W={w_cnt} R={r_cnt} U={u_cnt} | "
+                f"{rate:.2f}s/img | ETA ~{rem/60:.1f}m",
                 flush=True,
             )
 
@@ -242,7 +252,7 @@ def _zip_bundle(zip_path: Path, paths: Sequence[Path], drive_root: Path | None) 
     print(f"Bundle ready: {zip_path}", flush=True)
 
 
-def run_stage_splits(cfg_path: Path, drive_root: Path | None) -> int:
+def run_stage_splits(cfg_path: Path, drive_root: Path | None, *, batch_size: int = 1) -> int:
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     ckpt_dir = (drive_root / "checkpoints") if drive_root else Path("work/checkpoints")
 
@@ -256,9 +266,9 @@ def run_stage_splits(cfg_path: Path, drive_root: Path | None) -> int:
     )
 
     # 1. Run fit (1,200), threshold (400), compare (200)
-    fit_rows = _run_checkpointed_split("fit", cfg, reader, ckpt_dir)
-    thr_rows = _run_checkpointed_split("threshold", cfg, reader, ckpt_dir)
-    cmp_rows = _run_checkpointed_split("compare", cfg, reader, ckpt_dir)
+    fit_rows = _run_checkpointed_split("fit", cfg, reader, ckpt_dir, batch_size=batch_size)
+    thr_rows = _run_checkpointed_split("threshold", cfg, reader, ckpt_dir, batch_size=batch_size)
+    cmp_rows = _run_checkpointed_split("compare", cfg, reader, ckpt_dir, batch_size=batch_size)
 
     # 2. Fit B3R (both with token logprobs and non-token ablation for paper!)
     fit_acc = [r for r in fit_rows if r["b3_status"] == "accept"]
@@ -398,14 +408,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--frozen-config", default="config/frozen.json")
     parser.add_argument("--mark-audited", action="store_true", help="Confirm manifests audited before freeze")
     parser.add_argument("--photos-status", choices=["pending", "audited"], default=None)
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=1,
+        help="Images per isolated Pass A / Pass B batch (use 8 on A100-80GB/G4 after running verify_batch_parity.py)",
+    )
     args = parser.parse_args(argv)
+    if args.batch_size < 1:
+        raise ValueError("--batch-size must be >= 1")
 
     drive_root = _setup_colab_env()
     cfg_path = Path(args.config)
     frozen_path = Path(args.frozen_config)
 
     if args.stage == "splits":
-        return run_stage_splits(cfg_path, drive_root)
+        return run_stage_splits(cfg_path, drive_root, batch_size=args.batch_size)
 
     if args.stage == "freeze":
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
@@ -420,7 +438,19 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.stage == "all":
         rc = subprocess.call(
-            [sys.executable, "evaluate.py", "--config", str(frozen_path), "--suite", "all", "--fresh", "--out", "results/final"]
+            [
+                sys.executable,
+                "evaluate.py",
+                "--config",
+                str(frozen_path),
+                "--suite",
+                "all",
+                "--fresh",
+                "--batch-size",
+                str(args.batch_size),
+                "--out",
+                "results/final",
+            ]
         )
         _zip_bundle(
             Path("return_bundle_g4_final.zip"),
@@ -431,7 +461,19 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.stage == "audit":
         rc = subprocess.call(
-            [sys.executable, "evaluate.py", "--config", str(frozen_path), "--suite", "audit", "--fresh", "--out", "results/audit"]
+            [
+                sys.executable,
+                "evaluate.py",
+                "--config",
+                str(frozen_path),
+                "--suite",
+                "audit",
+                "--fresh",
+                "--batch-size",
+                str(args.batch_size),
+                "--out",
+                "results/audit",
+            ]
         )
         _zip_bundle(
             Path("return_bundle_g4_audit.zip"),
@@ -442,7 +484,19 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.stage == "repro":
         rc = subprocess.call(
-            [sys.executable, "evaluate.py", "--config", str(frozen_path), "--suite", "all", "--fresh", "--out", "results/repro"]
+            [
+                sys.executable,
+                "evaluate.py",
+                "--config",
+                str(frozen_path),
+                "--suite",
+                "all",
+                "--fresh",
+                "--batch-size",
+                str(args.batch_size),
+                "--out",
+                "results/repro",
+            ]
         )
         # Automatic case-by-case diff between results/final and results/repro
         final_dec = Path("results/final/decisions.jsonl")
