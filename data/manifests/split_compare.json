@@ -1,0 +1,1814 @@
+{
+  "split": "compare",
+  "seed": 24422026,
+  "count": 200,
+  "layouts": [
+    "cmp_layout_01",
+    "cmp_layout_02",
+    "cmp_layout_03",
+    "cmp_layout_04"
+  ],
+  "cases": [
+    {
+      "case_id": "compare_0001",
+      "base_id": "compare_base_0001",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422026
+    },
+    {
+      "case_id": "compare_0002",
+      "base_id": "compare_base_0002",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422027
+    },
+    {
+      "case_id": "compare_0003",
+      "base_id": "compare_base_0003",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422028
+    },
+    {
+      "case_id": "compare_0004",
+      "base_id": "compare_base_0004",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422029
+    },
+    {
+      "case_id": "compare_0005",
+      "base_id": "compare_base_0005",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422030
+    },
+    {
+      "case_id": "compare_0006",
+      "base_id": "compare_base_0006",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422031
+    },
+    {
+      "case_id": "compare_0007",
+      "base_id": "compare_base_0007",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422032
+    },
+    {
+      "case_id": "compare_0008",
+      "base_id": "compare_base_0008",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24422033
+    },
+    {
+      "case_id": "compare_0009",
+      "base_id": "compare_base_0009",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24422034
+    },
+    {
+      "case_id": "compare_0010",
+      "base_id": "compare_base_0010",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422035
+    },
+    {
+      "case_id": "compare_0011",
+      "base_id": "compare_base_0011",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422036
+    },
+    {
+      "case_id": "compare_0012",
+      "base_id": "compare_base_0012",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422037
+    },
+    {
+      "case_id": "compare_0013",
+      "base_id": "compare_base_0013",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422038
+    },
+    {
+      "case_id": "compare_0014",
+      "base_id": "compare_base_0014",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422039
+    },
+    {
+      "case_id": "compare_0015",
+      "base_id": "compare_base_0015",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24422040
+    },
+    {
+      "case_id": "compare_0016",
+      "base_id": "compare_base_0016",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422041
+    },
+    {
+      "case_id": "compare_0017",
+      "base_id": "compare_base_0017",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422042
+    },
+    {
+      "case_id": "compare_0018",
+      "base_id": "compare_base_0018",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24422043
+    },
+    {
+      "case_id": "compare_0019",
+      "base_id": "compare_base_0019",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422044
+    },
+    {
+      "case_id": "compare_0020",
+      "base_id": "compare_base_0020",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422045
+    },
+    {
+      "case_id": "compare_0021",
+      "base_id": "compare_base_0021",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422046
+    },
+    {
+      "case_id": "compare_0022",
+      "base_id": "compare_base_0022",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422047
+    },
+    {
+      "case_id": "compare_0023",
+      "base_id": "compare_base_0023",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24422048
+    },
+    {
+      "case_id": "compare_0024",
+      "base_id": "compare_base_0024",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422049
+    },
+    {
+      "case_id": "compare_0025",
+      "base_id": "compare_base_0025",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24422050
+    },
+    {
+      "case_id": "compare_0026",
+      "base_id": "compare_base_0026",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422051
+    },
+    {
+      "case_id": "compare_0027",
+      "base_id": "compare_base_0027",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422052
+    },
+    {
+      "case_id": "compare_0028",
+      "base_id": "compare_base_0028",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422053
+    },
+    {
+      "case_id": "compare_0029",
+      "base_id": "compare_base_0029",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422054
+    },
+    {
+      "case_id": "compare_0030",
+      "base_id": "compare_base_0030",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422055
+    },
+    {
+      "case_id": "compare_0031",
+      "base_id": "compare_base_0031",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422056
+    },
+    {
+      "case_id": "compare_0032",
+      "base_id": "compare_base_0032",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422057
+    },
+    {
+      "case_id": "compare_0033",
+      "base_id": "compare_base_0033",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24422058
+    },
+    {
+      "case_id": "compare_0034",
+      "base_id": "compare_base_0034",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422059
+    },
+    {
+      "case_id": "compare_0035",
+      "base_id": "compare_base_0035",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422060
+    },
+    {
+      "case_id": "compare_0036",
+      "base_id": "compare_base_0036",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422061
+    },
+    {
+      "case_id": "compare_0037",
+      "base_id": "compare_base_0037",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422062
+    },
+    {
+      "case_id": "compare_0038",
+      "base_id": "compare_base_0038",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422063
+    },
+    {
+      "case_id": "compare_0039",
+      "base_id": "compare_base_0039",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24422064
+    },
+    {
+      "case_id": "compare_0040",
+      "base_id": "compare_base_0040",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422065
+    },
+    {
+      "case_id": "compare_0041",
+      "base_id": "compare_base_0041",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422066
+    },
+    {
+      "case_id": "compare_0042",
+      "base_id": "compare_base_0042",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422067
+    },
+    {
+      "case_id": "compare_0043",
+      "base_id": "compare_base_0043",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422068
+    },
+    {
+      "case_id": "compare_0044",
+      "base_id": "compare_base_0044",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24422069
+    },
+    {
+      "case_id": "compare_0045",
+      "base_id": "compare_base_0045",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422070
+    },
+    {
+      "case_id": "compare_0046",
+      "base_id": "compare_base_0046",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422071
+    },
+    {
+      "case_id": "compare_0047",
+      "base_id": "compare_base_0047",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422072
+    },
+    {
+      "case_id": "compare_0048",
+      "base_id": "compare_base_0048",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422073
+    },
+    {
+      "case_id": "compare_0049",
+      "base_id": "compare_base_0049",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422074
+    },
+    {
+      "case_id": "compare_0050",
+      "base_id": "compare_base_0050",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422075
+    },
+    {
+      "case_id": "compare_0051",
+      "base_id": "compare_base_0051",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422076
+    },
+    {
+      "case_id": "compare_0052",
+      "base_id": "compare_base_0052",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422077
+    },
+    {
+      "case_id": "compare_0053",
+      "base_id": "compare_base_0053",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422078
+    },
+    {
+      "case_id": "compare_0054",
+      "base_id": "compare_base_0054",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422079
+    },
+    {
+      "case_id": "compare_0055",
+      "base_id": "compare_base_0055",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422080
+    },
+    {
+      "case_id": "compare_0056",
+      "base_id": "compare_base_0056",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422081
+    },
+    {
+      "case_id": "compare_0057",
+      "base_id": "compare_base_0057",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422082
+    },
+    {
+      "case_id": "compare_0058",
+      "base_id": "compare_base_0058",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422083
+    },
+    {
+      "case_id": "compare_0059",
+      "base_id": "compare_base_0059",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24422084
+    },
+    {
+      "case_id": "compare_0060",
+      "base_id": "compare_base_0060",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422085
+    },
+    {
+      "case_id": "compare_0061",
+      "base_id": "compare_base_0061",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422086
+    },
+    {
+      "case_id": "compare_0062",
+      "base_id": "compare_base_0062",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422087
+    },
+    {
+      "case_id": "compare_0063",
+      "base_id": "compare_base_0063",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24422088
+    },
+    {
+      "case_id": "compare_0064",
+      "base_id": "compare_base_0064",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422089
+    },
+    {
+      "case_id": "compare_0065",
+      "base_id": "compare_base_0065",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422090
+    },
+    {
+      "case_id": "compare_0066",
+      "base_id": "compare_base_0066",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422091
+    },
+    {
+      "case_id": "compare_0067",
+      "base_id": "compare_base_0067",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422092
+    },
+    {
+      "case_id": "compare_0068",
+      "base_id": "compare_base_0068",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24422093
+    },
+    {
+      "case_id": "compare_0069",
+      "base_id": "compare_base_0069",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422094
+    },
+    {
+      "case_id": "compare_0070",
+      "base_id": "compare_base_0070",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24422095
+    },
+    {
+      "case_id": "compare_0071",
+      "base_id": "compare_base_0071",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422096
+    },
+    {
+      "case_id": "compare_0072",
+      "base_id": "compare_base_0072",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422097
+    },
+    {
+      "case_id": "compare_0073",
+      "base_id": "compare_base_0073",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422098
+    },
+    {
+      "case_id": "compare_0074",
+      "base_id": "compare_base_0074",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422099
+    },
+    {
+      "case_id": "compare_0075",
+      "base_id": "compare_base_0075",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24422100
+    },
+    {
+      "case_id": "compare_0076",
+      "base_id": "compare_base_0076",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422101
+    },
+    {
+      "case_id": "compare_0077",
+      "base_id": "compare_base_0077",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422102
+    },
+    {
+      "case_id": "compare_0078",
+      "base_id": "compare_base_0078",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422103
+    },
+    {
+      "case_id": "compare_0079",
+      "base_id": "compare_base_0079",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422104
+    },
+    {
+      "case_id": "compare_0080",
+      "base_id": "compare_base_0080",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24422105
+    },
+    {
+      "case_id": "compare_0081",
+      "base_id": "compare_base_0081",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422106
+    },
+    {
+      "case_id": "compare_0082",
+      "base_id": "compare_base_0082",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422107
+    },
+    {
+      "case_id": "compare_0083",
+      "base_id": "compare_base_0083",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422108
+    },
+    {
+      "case_id": "compare_0084",
+      "base_id": "compare_base_0084",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422109
+    },
+    {
+      "case_id": "compare_0085",
+      "base_id": "compare_base_0085",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422110
+    },
+    {
+      "case_id": "compare_0086",
+      "base_id": "compare_base_0086",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422111
+    },
+    {
+      "case_id": "compare_0087",
+      "base_id": "compare_base_0087",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422112
+    },
+    {
+      "case_id": "compare_0088",
+      "base_id": "compare_base_0088",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24422113
+    },
+    {
+      "case_id": "compare_0089",
+      "base_id": "compare_base_0089",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422114
+    },
+    {
+      "case_id": "compare_0090",
+      "base_id": "compare_base_0090",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422115
+    },
+    {
+      "case_id": "compare_0091",
+      "base_id": "compare_base_0091",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24422116
+    },
+    {
+      "case_id": "compare_0092",
+      "base_id": "compare_base_0092",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422117
+    },
+    {
+      "case_id": "compare_0093",
+      "base_id": "compare_base_0093",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24422118
+    },
+    {
+      "case_id": "compare_0094",
+      "base_id": "compare_base_0094",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422119
+    },
+    {
+      "case_id": "compare_0095",
+      "base_id": "compare_base_0095",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24422120
+    },
+    {
+      "case_id": "compare_0096",
+      "base_id": "compare_base_0096",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422121
+    },
+    {
+      "case_id": "compare_0097",
+      "base_id": "compare_base_0097",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422122
+    },
+    {
+      "case_id": "compare_0098",
+      "base_id": "compare_base_0098",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422123
+    },
+    {
+      "case_id": "compare_0099",
+      "base_id": "compare_base_0099",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24422124
+    },
+    {
+      "case_id": "compare_0100",
+      "base_id": "compare_base_0100",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422125
+    },
+    {
+      "case_id": "compare_0101",
+      "base_id": "compare_base_0101",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422126
+    },
+    {
+      "case_id": "compare_0102",
+      "base_id": "compare_base_0102",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422127
+    },
+    {
+      "case_id": "compare_0103",
+      "base_id": "compare_base_0103",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422128
+    },
+    {
+      "case_id": "compare_0104",
+      "base_id": "compare_base_0104",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24422129
+    },
+    {
+      "case_id": "compare_0105",
+      "base_id": "compare_base_0105",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24422130
+    },
+    {
+      "case_id": "compare_0106",
+      "base_id": "compare_base_0106",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422131
+    },
+    {
+      "case_id": "compare_0107",
+      "base_id": "compare_base_0107",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422132
+    },
+    {
+      "case_id": "compare_0108",
+      "base_id": "compare_base_0108",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422133
+    },
+    {
+      "case_id": "compare_0109",
+      "base_id": "compare_base_0109",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24422134
+    },
+    {
+      "case_id": "compare_0110",
+      "base_id": "compare_base_0110",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422135
+    },
+    {
+      "case_id": "compare_0111",
+      "base_id": "compare_base_0111",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422136
+    },
+    {
+      "case_id": "compare_0112",
+      "base_id": "compare_base_0112",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24422137
+    },
+    {
+      "case_id": "compare_0113",
+      "base_id": "compare_base_0113",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24422138
+    },
+    {
+      "case_id": "compare_0114",
+      "base_id": "compare_base_0114",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422139
+    },
+    {
+      "case_id": "compare_0115",
+      "base_id": "compare_base_0115",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422140
+    },
+    {
+      "case_id": "compare_0116",
+      "base_id": "compare_base_0116",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422141
+    },
+    {
+      "case_id": "compare_0117",
+      "base_id": "compare_base_0117",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422142
+    },
+    {
+      "case_id": "compare_0118",
+      "base_id": "compare_base_0118",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24422143
+    },
+    {
+      "case_id": "compare_0119",
+      "base_id": "compare_base_0119",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422144
+    },
+    {
+      "case_id": "compare_0120",
+      "base_id": "compare_base_0120",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24422145
+    },
+    {
+      "case_id": "compare_0121",
+      "base_id": "compare_base_0121",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422146
+    },
+    {
+      "case_id": "compare_0122",
+      "base_id": "compare_base_0122",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422147
+    },
+    {
+      "case_id": "compare_0123",
+      "base_id": "compare_base_0123",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422148
+    },
+    {
+      "case_id": "compare_0124",
+      "base_id": "compare_base_0124",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422149
+    },
+    {
+      "case_id": "compare_0125",
+      "base_id": "compare_base_0125",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422150
+    },
+    {
+      "case_id": "compare_0126",
+      "base_id": "compare_base_0126",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422151
+    },
+    {
+      "case_id": "compare_0127",
+      "base_id": "compare_base_0127",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422152
+    },
+    {
+      "case_id": "compare_0128",
+      "base_id": "compare_base_0128",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422153
+    },
+    {
+      "case_id": "compare_0129",
+      "base_id": "compare_base_0129",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24422154
+    },
+    {
+      "case_id": "compare_0130",
+      "base_id": "compare_base_0130",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24422155
+    },
+    {
+      "case_id": "compare_0131",
+      "base_id": "compare_base_0131",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422156
+    },
+    {
+      "case_id": "compare_0132",
+      "base_id": "compare_base_0132",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422157
+    },
+    {
+      "case_id": "compare_0133",
+      "base_id": "compare_base_0133",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422158
+    },
+    {
+      "case_id": "compare_0134",
+      "base_id": "compare_base_0134",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24422159
+    },
+    {
+      "case_id": "compare_0135",
+      "base_id": "compare_base_0135",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422160
+    },
+    {
+      "case_id": "compare_0136",
+      "base_id": "compare_base_0136",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422161
+    },
+    {
+      "case_id": "compare_0137",
+      "base_id": "compare_base_0137",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422162
+    },
+    {
+      "case_id": "compare_0138",
+      "base_id": "compare_base_0138",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422163
+    },
+    {
+      "case_id": "compare_0139",
+      "base_id": "compare_base_0139",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422164
+    },
+    {
+      "case_id": "compare_0140",
+      "base_id": "compare_base_0140",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24422165
+    },
+    {
+      "case_id": "compare_0141",
+      "base_id": "compare_base_0141",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422166
+    },
+    {
+      "case_id": "compare_0142",
+      "base_id": "compare_base_0142",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422167
+    },
+    {
+      "case_id": "compare_0143",
+      "base_id": "compare_base_0143",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422168
+    },
+    {
+      "case_id": "compare_0144",
+      "base_id": "compare_base_0144",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24422169
+    },
+    {
+      "case_id": "compare_0145",
+      "base_id": "compare_base_0145",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422170
+    },
+    {
+      "case_id": "compare_0146",
+      "base_id": "compare_base_0146",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422171
+    },
+    {
+      "case_id": "compare_0147",
+      "base_id": "compare_base_0147",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24422172
+    },
+    {
+      "case_id": "compare_0148",
+      "base_id": "compare_base_0148",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422173
+    },
+    {
+      "case_id": "compare_0149",
+      "base_id": "compare_base_0149",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422174
+    },
+    {
+      "case_id": "compare_0150",
+      "base_id": "compare_base_0150",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422175
+    },
+    {
+      "case_id": "compare_0151",
+      "base_id": "compare_base_0151",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422176
+    },
+    {
+      "case_id": "compare_0152",
+      "base_id": "compare_base_0152",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422177
+    },
+    {
+      "case_id": "compare_0153",
+      "base_id": "compare_base_0153",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24422178
+    },
+    {
+      "case_id": "compare_0154",
+      "base_id": "compare_base_0154",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422179
+    },
+    {
+      "case_id": "compare_0155",
+      "base_id": "compare_base_0155",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24422180
+    },
+    {
+      "case_id": "compare_0156",
+      "base_id": "compare_base_0156",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422181
+    },
+    {
+      "case_id": "compare_0157",
+      "base_id": "compare_base_0157",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422182
+    },
+    {
+      "case_id": "compare_0158",
+      "base_id": "compare_base_0158",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24422183
+    },
+    {
+      "case_id": "compare_0159",
+      "base_id": "compare_base_0159",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24422184
+    },
+    {
+      "case_id": "compare_0160",
+      "base_id": "compare_base_0160",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422185
+    },
+    {
+      "case_id": "compare_0161",
+      "base_id": "compare_base_0161",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24422186
+    },
+    {
+      "case_id": "compare_0162",
+      "base_id": "compare_base_0162",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422187
+    },
+    {
+      "case_id": "compare_0163",
+      "base_id": "compare_base_0163",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24422188
+    },
+    {
+      "case_id": "compare_0164",
+      "base_id": "compare_base_0164",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422189
+    },
+    {
+      "case_id": "compare_0165",
+      "base_id": "compare_base_0165",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422190
+    },
+    {
+      "case_id": "compare_0166",
+      "base_id": "compare_base_0166",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422191
+    },
+    {
+      "case_id": "compare_0167",
+      "base_id": "compare_base_0167",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24422192
+    },
+    {
+      "case_id": "compare_0168",
+      "base_id": "compare_base_0168",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24422193
+    },
+    {
+      "case_id": "compare_0169",
+      "base_id": "compare_base_0169",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422194
+    },
+    {
+      "case_id": "compare_0170",
+      "base_id": "compare_base_0170",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422195
+    },
+    {
+      "case_id": "compare_0171",
+      "base_id": "compare_base_0171",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24422196
+    },
+    {
+      "case_id": "compare_0172",
+      "base_id": "compare_base_0172",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24422197
+    },
+    {
+      "case_id": "compare_0173",
+      "base_id": "compare_base_0173",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24422198
+    },
+    {
+      "case_id": "compare_0174",
+      "base_id": "compare_base_0174",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422199
+    },
+    {
+      "case_id": "compare_0175",
+      "base_id": "compare_base_0175",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422200
+    },
+    {
+      "case_id": "compare_0176",
+      "base_id": "compare_base_0176",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422201
+    },
+    {
+      "case_id": "compare_0177",
+      "base_id": "compare_base_0177",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24422202
+    },
+    {
+      "case_id": "compare_0178",
+      "base_id": "compare_base_0178",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422203
+    },
+    {
+      "case_id": "compare_0179",
+      "base_id": "compare_base_0179",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422204
+    },
+    {
+      "case_id": "compare_0180",
+      "base_id": "compare_base_0180",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422205
+    },
+    {
+      "case_id": "compare_0181",
+      "base_id": "compare_base_0181",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422206
+    },
+    {
+      "case_id": "compare_0182",
+      "base_id": "compare_base_0182",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422207
+    },
+    {
+      "case_id": "compare_0183",
+      "base_id": "compare_base_0183",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24422208
+    },
+    {
+      "case_id": "compare_0184",
+      "base_id": "compare_base_0184",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24422209
+    },
+    {
+      "case_id": "compare_0185",
+      "base_id": "compare_base_0185",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24422210
+    },
+    {
+      "case_id": "compare_0186",
+      "base_id": "compare_base_0186",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422211
+    },
+    {
+      "case_id": "compare_0187",
+      "base_id": "compare_base_0187",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24422212
+    },
+    {
+      "case_id": "compare_0188",
+      "base_id": "compare_base_0188",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24422213
+    },
+    {
+      "case_id": "compare_0189",
+      "base_id": "compare_base_0189",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24422214
+    },
+    {
+      "case_id": "compare_0190",
+      "base_id": "compare_base_0190",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24422215
+    },
+    {
+      "case_id": "compare_0191",
+      "base_id": "compare_base_0191",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422216
+    },
+    {
+      "case_id": "compare_0192",
+      "base_id": "compare_base_0192",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422217
+    },
+    {
+      "case_id": "compare_0193",
+      "base_id": "compare_base_0193",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24422218
+    },
+    {
+      "case_id": "compare_0194",
+      "base_id": "compare_base_0194",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422219
+    },
+    {
+      "case_id": "compare_0195",
+      "base_id": "compare_base_0195",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24422220
+    },
+    {
+      "case_id": "compare_0196",
+      "base_id": "compare_base_0196",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24422221
+    },
+    {
+      "case_id": "compare_0197",
+      "base_id": "compare_base_0197",
+      "layout_id": "cmp_layout_01",
+      "split": "compare",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24422222
+    },
+    {
+      "case_id": "compare_0198",
+      "base_id": "compare_base_0198",
+      "layout_id": "cmp_layout_02",
+      "split": "compare",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24422223
+    },
+    {
+      "case_id": "compare_0199",
+      "base_id": "compare_base_0199",
+      "layout_id": "cmp_layout_03",
+      "split": "compare",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24422224
+    },
+    {
+      "case_id": "compare_0200",
+      "base_id": "compare_base_0200",
+      "layout_id": "cmp_layout_04",
+      "split": "compare",
+      "case_type": "off_box_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24422225
+    }
+  ],
+  "manifest_hash": "8b249c1bfbb5b5be462bb7702f7da9cee75662adb4d55397689b099755a51992"
+}

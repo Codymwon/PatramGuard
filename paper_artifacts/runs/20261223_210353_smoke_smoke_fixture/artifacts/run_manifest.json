@@ -1,0 +1,25 @@
+{
+  "suite": "smoke",
+  "reader": "fixture",
+  "run_id": "20261223_210353_smoke_smoke_fixture",
+  "expected_cases": 5,
+  "actual_cases": 5,
+  "policies": [
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "plots": {
+    "tradeoff": {
+      "png": "results/smoke/tradeoff.png",
+      "pdf": "results/smoke/tradeoff.pdf",
+      "csv": "results/smoke/tradeoff.csv"
+    },
+    "risk_coverage": {
+      "png": "results/smoke/risk_coverage.png",
+      "pdf": "results/smoke/risk_coverage.pdf",
+      "csv": "results/smoke/risk_coverage.csv"
+    }
+  }
+}

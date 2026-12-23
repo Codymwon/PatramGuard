@@ -1,0 +1,61 @@
+{
+  "frozen": false,
+  "seed": 24122026,
+  "blur_radius": 1.2,
+  "model": {
+    "model_id": "bharatgenai/Patram1.5-7B",
+    "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_new_tokens_direct": 256,
+    "max_new_tokens_rows": 1024,
+    "max_image_side": 1600
+  },
+  "datasets": {
+    "hyperbots": {
+      "name": "hyperbots-inc/synthetic-invoice-totals",
+      "split": "test",
+      "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2"
+    },
+    "sroie": {
+      "name": "jsdnrs/ICDAR2019-SROIE",
+      "split": "test",
+      "revision": "UNRESOLVED_PIN_DURING_MILESTONE_2"
+    }
+  },
+  "pilot": {
+    "completed": false,
+    "selected_direct_format": "json",
+    "selected_rows_format": "json"
+  },
+  "b0c_available": false,
+  "b0c_unavailable_reason": "Pending Milestone 2 pilot inspection of pinned Patram 1.5 adapter",
+  "enabled_base_policies": ["B0", "B1", "B2", "B3", "B4"],
+  "enabled_advanced_policies": [],
+  "selected_policy": "B3",
+  "b3e": {
+    "enabled": false,
+    "method": "boxes",
+    "reason": "Pending localisation pilot on dev_loc_11..20"
+  },
+  "b3r": {
+    "enabled": false,
+    "include_token_features": false,
+    "reason": "Pending fit/threshold split execution"
+  },
+  "risk_model_path": null,
+  "risk_threshold": null,
+  "manifests_audited": false,
+  "manifests": {
+    "roles": "data/manifests/roles.json",
+    "photos": "data/manifests/photos.json",
+    "fit": "data/manifests/split_fit.json",
+    "threshold": "data/manifests/split_threshold.json",
+    "compare": "data/manifests/split_compare.json",
+    "audit": "data/manifests/split_audit.json"
+  },
+  "photos": {
+    "status": "pending",
+    "note": "30-sheet print pack prepared; awaiting physical printing, marking, phone capture, EXIF sanitisation, and human audit."
+  }
+}

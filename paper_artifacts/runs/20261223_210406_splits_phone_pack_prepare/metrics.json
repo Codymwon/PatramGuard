@@ -1,0 +1,9 @@
+{
+  "answer_key_path": "work/phone_pack/answer_key.json",
+  "instructions_path": "work/phone_pack/SHOT_LIST_AND_INSTRUCTIONS.md",
+  "manifest_path": "data/manifests/photos.json",
+  "n_sheets": 30,
+  "pdf_path": "work/phone_pack/PatramGuard_30_Sheets_PRINT_ME.pdf",
+  "sheets_dir": "work/phone_pack/sheets",
+  "status": "prepared"
+}

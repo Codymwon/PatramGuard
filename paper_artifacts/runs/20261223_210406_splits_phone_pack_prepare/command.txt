@@ -1,0 +1,1 @@
+/home/aadith/Hackathon Projects/PatramGuard/patramguard/photos.py prepare --out work/phone_pack

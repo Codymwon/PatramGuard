@@ -1,0 +1,1 @@
+evaluate.py --suite smoke --reader fixture --out results/smoke

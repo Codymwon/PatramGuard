@@ -1,0 +1,64 @@
+{
+  "code_provenance": {
+    "command": "/home/aadith/Hackathon Projects/PatramGuard/patramguard/photos.py prepare --out work/phone_pack",
+    "config": {},
+    "git_commit": null,
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 4.1586,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-23T21:04:10.313894+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": "620.85.02",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {},
+  "note": "Prepared 30-sheet physical print pack",
+  "output_manifest": [
+    {
+      "bytes": 96,
+      "path": "command.txt",
+      "sha256": "4323c4c4844a9f9529422cf5bd4a16a8c90096109dbeaf3cbbba0adbec50e48c"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 332,
+      "path": "metrics.json",
+      "sha256": "b6c9b06659a05bc4dd26e57c86933d21d326ebd5bbbf665ab698450e666da157"
+    }
+  ],
+  "reader": "fixture",
+  "run_id": "20261223_210406_splits_phone_pack_prepare",
+  "run_status": "complete",
+  "scientific_status": "dev",
+  "stage": "splits",
+  "started_at_utc": "2026-12-23T21:04:06.155344+00:00"
+}

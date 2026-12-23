@@ -1,0 +1,124 @@
+{
+  "code_provenance": {
+    "command": "evaluate.py --suite smoke --reader fixture --out results/smoke",
+    "config": {},
+    "git_commit": null,
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 4.0977,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-23T21:03:58.055171+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": "620.85.02",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {},
+  "note": "Offline T01\u2013T05 smoke evaluation (fixture mode: 3 accept, 1 review, 1 abstain on B3)",
+  "output_manifest": [
+    {
+      "bytes": 11328,
+      "path": "artifacts/decisions.jsonl",
+      "sha256": "8e78f53ce38a34253b9705cd894111a9d706c0078f897bfac36e4446f50faabf"
+    },
+    {
+      "bytes": 481,
+      "path": "artifacts/failures.csv",
+      "sha256": "614255a687b317c75f38ef991d729d71c18f9f85c2f6dd697bd7253eb31628ac"
+    },
+    {
+      "bytes": 6657,
+      "path": "artifacts/metrics.json",
+      "sha256": "19c3533b65be7ee1b62b685ac5e096abd96643e2b8254f52dcabc7c3897c55e8"
+    },
+    {
+      "bytes": 66,
+      "path": "artifacts/paired_transitions.csv",
+      "sha256": "140966f4a87165391f01c091f1b433f252fafffb06e95398b646ccfb1ef75bd9"
+    },
+    {
+      "bytes": 667,
+      "path": "artifacts/policy_delta.csv",
+      "sha256": "081538f4df009b03180ef5ad19ae88d75493ebc8967cd7f9fc1536fd637e275d"
+    },
+    {
+      "bytes": 667,
+      "path": "artifacts/risk_coverage.csv",
+      "sha256": "081538f4df009b03180ef5ad19ae88d75493ebc8967cd7f9fc1536fd637e275d"
+    },
+    {
+      "bytes": 16157,
+      "path": "artifacts/risk_coverage.pdf",
+      "sha256": "ff4e07d3eaac1379708d748c1ae976c159e96dfece0264e6c5725b6c8c2f13dd"
+    },
+    {
+      "bytes": 73319,
+      "path": "artifacts/risk_coverage.png",
+      "sha256": "b96c85aefe8d0e891702f11043b061c5bc96f63c029713c7c59de840ad8ff1d6"
+    },
+    {
+      "bytes": 544,
+      "path": "artifacts/run_manifest.json",
+      "sha256": "a26e052b5f71002054285bdb75a26e830f1ee80d3a86235b984b244c878b499a"
+    },
+    {
+      "bytes": 667,
+      "path": "artifacts/tradeoff.csv",
+      "sha256": "081538f4df009b03180ef5ad19ae88d75493ebc8967cd7f9fc1536fd637e275d"
+    },
+    {
+      "bytes": 15637,
+      "path": "artifacts/tradeoff.pdf",
+      "sha256": "f141170abb2c3cab282ad4c3ebe18e86a1b2ca300ce5523196e445a82ba52832"
+    },
+    {
+      "bytes": 77137,
+      "path": "artifacts/tradeoff.png",
+      "sha256": "84d9ae88d4b2b43ee159b2707933376f092c580b3bb84fd28ec9bc0dabdeac5a"
+    },
+    {
+      "bytes": 63,
+      "path": "command.txt",
+      "sha256": "927998f18b380070d0bebad071149a3a288c14950aebd1e55e18de472d1058e4"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6657,
+      "path": "metrics.json",
+      "sha256": "93a744738c4c4d03fe34f77f096fafb9d02d71511fee683ee3771439a567c495"
+    }
+  ],
+  "reader": "fixture",
+  "run_id": "20261223_210353_smoke_smoke_fixture",
+  "run_status": "complete",
+  "scientific_status": "dev",
+  "stage": "smoke",
+  "started_at_utc": "2026-12-23T21:03:53.957453+00:00"
+}

@@ -1,0 +1,4 @@
+suite,transition,count
+smoke,C->C,3
+smoke,W->R,1
+smoke,A->A,1

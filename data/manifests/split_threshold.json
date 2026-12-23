@@ -1,0 +1,3614 @@
+{
+  "split": "threshold",
+  "seed": 24322026,
+  "count": 400,
+  "layouts": [
+    "thr_layout_01",
+    "thr_layout_02",
+    "thr_layout_03",
+    "thr_layout_04"
+  ],
+  "cases": [
+    {
+      "case_id": "threshold_0001",
+      "base_id": "threshold_base_0001",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322026
+    },
+    {
+      "case_id": "threshold_0002",
+      "base_id": "threshold_base_0002",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322027
+    },
+    {
+      "case_id": "threshold_0003",
+      "base_id": "threshold_base_0003",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322028
+    },
+    {
+      "case_id": "threshold_0004",
+      "base_id": "threshold_base_0004",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322029
+    },
+    {
+      "case_id": "threshold_0005",
+      "base_id": "threshold_base_0005",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322030
+    },
+    {
+      "case_id": "threshold_0006",
+      "base_id": "threshold_base_0006",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322031
+    },
+    {
+      "case_id": "threshold_0007",
+      "base_id": "threshold_base_0007",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322032
+    },
+    {
+      "case_id": "threshold_0008",
+      "base_id": "threshold_base_0008",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322033
+    },
+    {
+      "case_id": "threshold_0009",
+      "base_id": "threshold_base_0009",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322034
+    },
+    {
+      "case_id": "threshold_0010",
+      "base_id": "threshold_base_0010",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322035
+    },
+    {
+      "case_id": "threshold_0011",
+      "base_id": "threshold_base_0011",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322036
+    },
+    {
+      "case_id": "threshold_0012",
+      "base_id": "threshold_base_0012",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322037
+    },
+    {
+      "case_id": "threshold_0013",
+      "base_id": "threshold_base_0013",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322038
+    },
+    {
+      "case_id": "threshold_0014",
+      "base_id": "threshold_base_0014",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322039
+    },
+    {
+      "case_id": "threshold_0015",
+      "base_id": "threshold_base_0015",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322040
+    },
+    {
+      "case_id": "threshold_0016",
+      "base_id": "threshold_base_0016",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322041
+    },
+    {
+      "case_id": "threshold_0017",
+      "base_id": "threshold_base_0017",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322042
+    },
+    {
+      "case_id": "threshold_0018",
+      "base_id": "threshold_base_0018",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322043
+    },
+    {
+      "case_id": "threshold_0019",
+      "base_id": "threshold_base_0019",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322044
+    },
+    {
+      "case_id": "threshold_0020",
+      "base_id": "threshold_base_0020",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322045
+    },
+    {
+      "case_id": "threshold_0021",
+      "base_id": "threshold_base_0021",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322046
+    },
+    {
+      "case_id": "threshold_0022",
+      "base_id": "threshold_base_0022",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322047
+    },
+    {
+      "case_id": "threshold_0023",
+      "base_id": "threshold_base_0023",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322048
+    },
+    {
+      "case_id": "threshold_0024",
+      "base_id": "threshold_base_0024",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322049
+    },
+    {
+      "case_id": "threshold_0025",
+      "base_id": "threshold_base_0025",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322050
+    },
+    {
+      "case_id": "threshold_0026",
+      "base_id": "threshold_base_0026",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322051
+    },
+    {
+      "case_id": "threshold_0027",
+      "base_id": "threshold_base_0027",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322052
+    },
+    {
+      "case_id": "threshold_0028",
+      "base_id": "threshold_base_0028",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322053
+    },
+    {
+      "case_id": "threshold_0029",
+      "base_id": "threshold_base_0029",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322054
+    },
+    {
+      "case_id": "threshold_0030",
+      "base_id": "threshold_base_0030",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322055
+    },
+    {
+      "case_id": "threshold_0031",
+      "base_id": "threshold_base_0031",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322056
+    },
+    {
+      "case_id": "threshold_0032",
+      "base_id": "threshold_base_0032",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322057
+    },
+    {
+      "case_id": "threshold_0033",
+      "base_id": "threshold_base_0033",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322058
+    },
+    {
+      "case_id": "threshold_0034",
+      "base_id": "threshold_base_0034",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322059
+    },
+    {
+      "case_id": "threshold_0035",
+      "base_id": "threshold_base_0035",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322060
+    },
+    {
+      "case_id": "threshold_0036",
+      "base_id": "threshold_base_0036",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322061
+    },
+    {
+      "case_id": "threshold_0037",
+      "base_id": "threshold_base_0037",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322062
+    },
+    {
+      "case_id": "threshold_0038",
+      "base_id": "threshold_base_0038",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322063
+    },
+    {
+      "case_id": "threshold_0039",
+      "base_id": "threshold_base_0039",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322064
+    },
+    {
+      "case_id": "threshold_0040",
+      "base_id": "threshold_base_0040",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322065
+    },
+    {
+      "case_id": "threshold_0041",
+      "base_id": "threshold_base_0041",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322066
+    },
+    {
+      "case_id": "threshold_0042",
+      "base_id": "threshold_base_0042",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322067
+    },
+    {
+      "case_id": "threshold_0043",
+      "base_id": "threshold_base_0043",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322068
+    },
+    {
+      "case_id": "threshold_0044",
+      "base_id": "threshold_base_0044",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322069
+    },
+    {
+      "case_id": "threshold_0045",
+      "base_id": "threshold_base_0045",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322070
+    },
+    {
+      "case_id": "threshold_0046",
+      "base_id": "threshold_base_0046",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322071
+    },
+    {
+      "case_id": "threshold_0047",
+      "base_id": "threshold_base_0047",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322072
+    },
+    {
+      "case_id": "threshold_0048",
+      "base_id": "threshold_base_0048",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322073
+    },
+    {
+      "case_id": "threshold_0049",
+      "base_id": "threshold_base_0049",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322074
+    },
+    {
+      "case_id": "threshold_0050",
+      "base_id": "threshold_base_0050",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322075
+    },
+    {
+      "case_id": "threshold_0051",
+      "base_id": "threshold_base_0051",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322076
+    },
+    {
+      "case_id": "threshold_0052",
+      "base_id": "threshold_base_0052",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322077
+    },
+    {
+      "case_id": "threshold_0053",
+      "base_id": "threshold_base_0053",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322078
+    },
+    {
+      "case_id": "threshold_0054",
+      "base_id": "threshold_base_0054",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322079
+    },
+    {
+      "case_id": "threshold_0055",
+      "base_id": "threshold_base_0055",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322080
+    },
+    {
+      "case_id": "threshold_0056",
+      "base_id": "threshold_base_0056",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322081
+    },
+    {
+      "case_id": "threshold_0057",
+      "base_id": "threshold_base_0057",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322082
+    },
+    {
+      "case_id": "threshold_0058",
+      "base_id": "threshold_base_0058",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322083
+    },
+    {
+      "case_id": "threshold_0059",
+      "base_id": "threshold_base_0059",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322084
+    },
+    {
+      "case_id": "threshold_0060",
+      "base_id": "threshold_base_0060",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322085
+    },
+    {
+      "case_id": "threshold_0061",
+      "base_id": "threshold_base_0061",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322086
+    },
+    {
+      "case_id": "threshold_0062",
+      "base_id": "threshold_base_0062",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322087
+    },
+    {
+      "case_id": "threshold_0063",
+      "base_id": "threshold_base_0063",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322088
+    },
+    {
+      "case_id": "threshold_0064",
+      "base_id": "threshold_base_0064",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322089
+    },
+    {
+      "case_id": "threshold_0065",
+      "base_id": "threshold_base_0065",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322090
+    },
+    {
+      "case_id": "threshold_0066",
+      "base_id": "threshold_base_0066",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322091
+    },
+    {
+      "case_id": "threshold_0067",
+      "base_id": "threshold_base_0067",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322092
+    },
+    {
+      "case_id": "threshold_0068",
+      "base_id": "threshold_base_0068",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322093
+    },
+    {
+      "case_id": "threshold_0069",
+      "base_id": "threshold_base_0069",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322094
+    },
+    {
+      "case_id": "threshold_0070",
+      "base_id": "threshold_base_0070",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322095
+    },
+    {
+      "case_id": "threshold_0071",
+      "base_id": "threshold_base_0071",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322096
+    },
+    {
+      "case_id": "threshold_0072",
+      "base_id": "threshold_base_0072",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322097
+    },
+    {
+      "case_id": "threshold_0073",
+      "base_id": "threshold_base_0073",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322098
+    },
+    {
+      "case_id": "threshold_0074",
+      "base_id": "threshold_base_0074",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322099
+    },
+    {
+      "case_id": "threshold_0075",
+      "base_id": "threshold_base_0075",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322100
+    },
+    {
+      "case_id": "threshold_0076",
+      "base_id": "threshold_base_0076",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322101
+    },
+    {
+      "case_id": "threshold_0077",
+      "base_id": "threshold_base_0077",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322102
+    },
+    {
+      "case_id": "threshold_0078",
+      "base_id": "threshold_base_0078",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322103
+    },
+    {
+      "case_id": "threshold_0079",
+      "base_id": "threshold_base_0079",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322104
+    },
+    {
+      "case_id": "threshold_0080",
+      "base_id": "threshold_base_0080",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322105
+    },
+    {
+      "case_id": "threshold_0081",
+      "base_id": "threshold_base_0081",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322106
+    },
+    {
+      "case_id": "threshold_0082",
+      "base_id": "threshold_base_0082",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322107
+    },
+    {
+      "case_id": "threshold_0083",
+      "base_id": "threshold_base_0083",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322108
+    },
+    {
+      "case_id": "threshold_0084",
+      "base_id": "threshold_base_0084",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322109
+    },
+    {
+      "case_id": "threshold_0085",
+      "base_id": "threshold_base_0085",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322110
+    },
+    {
+      "case_id": "threshold_0086",
+      "base_id": "threshold_base_0086",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322111
+    },
+    {
+      "case_id": "threshold_0087",
+      "base_id": "threshold_base_0087",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322112
+    },
+    {
+      "case_id": "threshold_0088",
+      "base_id": "threshold_base_0088",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322113
+    },
+    {
+      "case_id": "threshold_0089",
+      "base_id": "threshold_base_0089",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322114
+    },
+    {
+      "case_id": "threshold_0090",
+      "base_id": "threshold_base_0090",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322115
+    },
+    {
+      "case_id": "threshold_0091",
+      "base_id": "threshold_base_0091",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322116
+    },
+    {
+      "case_id": "threshold_0092",
+      "base_id": "threshold_base_0092",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322117
+    },
+    {
+      "case_id": "threshold_0093",
+      "base_id": "threshold_base_0093",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322118
+    },
+    {
+      "case_id": "threshold_0094",
+      "base_id": "threshold_base_0094",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322119
+    },
+    {
+      "case_id": "threshold_0095",
+      "base_id": "threshold_base_0095",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322120
+    },
+    {
+      "case_id": "threshold_0096",
+      "base_id": "threshold_base_0096",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322121
+    },
+    {
+      "case_id": "threshold_0097",
+      "base_id": "threshold_base_0097",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322122
+    },
+    {
+      "case_id": "threshold_0098",
+      "base_id": "threshold_base_0098",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322123
+    },
+    {
+      "case_id": "threshold_0099",
+      "base_id": "threshold_base_0099",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322124
+    },
+    {
+      "case_id": "threshold_0100",
+      "base_id": "threshold_base_0100",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322125
+    },
+    {
+      "case_id": "threshold_0101",
+      "base_id": "threshold_base_0101",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322126
+    },
+    {
+      "case_id": "threshold_0102",
+      "base_id": "threshold_base_0102",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322127
+    },
+    {
+      "case_id": "threshold_0103",
+      "base_id": "threshold_base_0103",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322128
+    },
+    {
+      "case_id": "threshold_0104",
+      "base_id": "threshold_base_0104",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322129
+    },
+    {
+      "case_id": "threshold_0105",
+      "base_id": "threshold_base_0105",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322130
+    },
+    {
+      "case_id": "threshold_0106",
+      "base_id": "threshold_base_0106",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322131
+    },
+    {
+      "case_id": "threshold_0107",
+      "base_id": "threshold_base_0107",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322132
+    },
+    {
+      "case_id": "threshold_0108",
+      "base_id": "threshold_base_0108",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322133
+    },
+    {
+      "case_id": "threshold_0109",
+      "base_id": "threshold_base_0109",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322134
+    },
+    {
+      "case_id": "threshold_0110",
+      "base_id": "threshold_base_0110",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322135
+    },
+    {
+      "case_id": "threshold_0111",
+      "base_id": "threshold_base_0111",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322136
+    },
+    {
+      "case_id": "threshold_0112",
+      "base_id": "threshold_base_0112",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322137
+    },
+    {
+      "case_id": "threshold_0113",
+      "base_id": "threshold_base_0113",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322138
+    },
+    {
+      "case_id": "threshold_0114",
+      "base_id": "threshold_base_0114",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322139
+    },
+    {
+      "case_id": "threshold_0115",
+      "base_id": "threshold_base_0115",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322140
+    },
+    {
+      "case_id": "threshold_0116",
+      "base_id": "threshold_base_0116",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322141
+    },
+    {
+      "case_id": "threshold_0117",
+      "base_id": "threshold_base_0117",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322142
+    },
+    {
+      "case_id": "threshold_0118",
+      "base_id": "threshold_base_0118",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322143
+    },
+    {
+      "case_id": "threshold_0119",
+      "base_id": "threshold_base_0119",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322144
+    },
+    {
+      "case_id": "threshold_0120",
+      "base_id": "threshold_base_0120",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322145
+    },
+    {
+      "case_id": "threshold_0121",
+      "base_id": "threshold_base_0121",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322146
+    },
+    {
+      "case_id": "threshold_0122",
+      "base_id": "threshold_base_0122",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322147
+    },
+    {
+      "case_id": "threshold_0123",
+      "base_id": "threshold_base_0123",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322148
+    },
+    {
+      "case_id": "threshold_0124",
+      "base_id": "threshold_base_0124",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322149
+    },
+    {
+      "case_id": "threshold_0125",
+      "base_id": "threshold_base_0125",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322150
+    },
+    {
+      "case_id": "threshold_0126",
+      "base_id": "threshold_base_0126",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322151
+    },
+    {
+      "case_id": "threshold_0127",
+      "base_id": "threshold_base_0127",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322152
+    },
+    {
+      "case_id": "threshold_0128",
+      "base_id": "threshold_base_0128",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322153
+    },
+    {
+      "case_id": "threshold_0129",
+      "base_id": "threshold_base_0129",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322154
+    },
+    {
+      "case_id": "threshold_0130",
+      "base_id": "threshold_base_0130",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322155
+    },
+    {
+      "case_id": "threshold_0131",
+      "base_id": "threshold_base_0131",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322156
+    },
+    {
+      "case_id": "threshold_0132",
+      "base_id": "threshold_base_0132",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322157
+    },
+    {
+      "case_id": "threshold_0133",
+      "base_id": "threshold_base_0133",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322158
+    },
+    {
+      "case_id": "threshold_0134",
+      "base_id": "threshold_base_0134",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322159
+    },
+    {
+      "case_id": "threshold_0135",
+      "base_id": "threshold_base_0135",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322160
+    },
+    {
+      "case_id": "threshold_0136",
+      "base_id": "threshold_base_0136",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322161
+    },
+    {
+      "case_id": "threshold_0137",
+      "base_id": "threshold_base_0137",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322162
+    },
+    {
+      "case_id": "threshold_0138",
+      "base_id": "threshold_base_0138",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322163
+    },
+    {
+      "case_id": "threshold_0139",
+      "base_id": "threshold_base_0139",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322164
+    },
+    {
+      "case_id": "threshold_0140",
+      "base_id": "threshold_base_0140",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322165
+    },
+    {
+      "case_id": "threshold_0141",
+      "base_id": "threshold_base_0141",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322166
+    },
+    {
+      "case_id": "threshold_0142",
+      "base_id": "threshold_base_0142",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322167
+    },
+    {
+      "case_id": "threshold_0143",
+      "base_id": "threshold_base_0143",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322168
+    },
+    {
+      "case_id": "threshold_0144",
+      "base_id": "threshold_base_0144",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322169
+    },
+    {
+      "case_id": "threshold_0145",
+      "base_id": "threshold_base_0145",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322170
+    },
+    {
+      "case_id": "threshold_0146",
+      "base_id": "threshold_base_0146",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322171
+    },
+    {
+      "case_id": "threshold_0147",
+      "base_id": "threshold_base_0147",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322172
+    },
+    {
+      "case_id": "threshold_0148",
+      "base_id": "threshold_base_0148",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322173
+    },
+    {
+      "case_id": "threshold_0149",
+      "base_id": "threshold_base_0149",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322174
+    },
+    {
+      "case_id": "threshold_0150",
+      "base_id": "threshold_base_0150",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322175
+    },
+    {
+      "case_id": "threshold_0151",
+      "base_id": "threshold_base_0151",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322176
+    },
+    {
+      "case_id": "threshold_0152",
+      "base_id": "threshold_base_0152",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322177
+    },
+    {
+      "case_id": "threshold_0153",
+      "base_id": "threshold_base_0153",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322178
+    },
+    {
+      "case_id": "threshold_0154",
+      "base_id": "threshold_base_0154",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322179
+    },
+    {
+      "case_id": "threshold_0155",
+      "base_id": "threshold_base_0155",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322180
+    },
+    {
+      "case_id": "threshold_0156",
+      "base_id": "threshold_base_0156",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322181
+    },
+    {
+      "case_id": "threshold_0157",
+      "base_id": "threshold_base_0157",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322182
+    },
+    {
+      "case_id": "threshold_0158",
+      "base_id": "threshold_base_0158",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322183
+    },
+    {
+      "case_id": "threshold_0159",
+      "base_id": "threshold_base_0159",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322184
+    },
+    {
+      "case_id": "threshold_0160",
+      "base_id": "threshold_base_0160",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322185
+    },
+    {
+      "case_id": "threshold_0161",
+      "base_id": "threshold_base_0161",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322186
+    },
+    {
+      "case_id": "threshold_0162",
+      "base_id": "threshold_base_0162",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322187
+    },
+    {
+      "case_id": "threshold_0163",
+      "base_id": "threshold_base_0163",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322188
+    },
+    {
+      "case_id": "threshold_0164",
+      "base_id": "threshold_base_0164",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322189
+    },
+    {
+      "case_id": "threshold_0165",
+      "base_id": "threshold_base_0165",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322190
+    },
+    {
+      "case_id": "threshold_0166",
+      "base_id": "threshold_base_0166",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322191
+    },
+    {
+      "case_id": "threshold_0167",
+      "base_id": "threshold_base_0167",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322192
+    },
+    {
+      "case_id": "threshold_0168",
+      "base_id": "threshold_base_0168",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322193
+    },
+    {
+      "case_id": "threshold_0169",
+      "base_id": "threshold_base_0169",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322194
+    },
+    {
+      "case_id": "threshold_0170",
+      "base_id": "threshold_base_0170",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322195
+    },
+    {
+      "case_id": "threshold_0171",
+      "base_id": "threshold_base_0171",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322196
+    },
+    {
+      "case_id": "threshold_0172",
+      "base_id": "threshold_base_0172",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322197
+    },
+    {
+      "case_id": "threshold_0173",
+      "base_id": "threshold_base_0173",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322198
+    },
+    {
+      "case_id": "threshold_0174",
+      "base_id": "threshold_base_0174",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322199
+    },
+    {
+      "case_id": "threshold_0175",
+      "base_id": "threshold_base_0175",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322200
+    },
+    {
+      "case_id": "threshold_0176",
+      "base_id": "threshold_base_0176",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322201
+    },
+    {
+      "case_id": "threshold_0177",
+      "base_id": "threshold_base_0177",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322202
+    },
+    {
+      "case_id": "threshold_0178",
+      "base_id": "threshold_base_0178",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322203
+    },
+    {
+      "case_id": "threshold_0179",
+      "base_id": "threshold_base_0179",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322204
+    },
+    {
+      "case_id": "threshold_0180",
+      "base_id": "threshold_base_0180",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322205
+    },
+    {
+      "case_id": "threshold_0181",
+      "base_id": "threshold_base_0181",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322206
+    },
+    {
+      "case_id": "threshold_0182",
+      "base_id": "threshold_base_0182",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322207
+    },
+    {
+      "case_id": "threshold_0183",
+      "base_id": "threshold_base_0183",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322208
+    },
+    {
+      "case_id": "threshold_0184",
+      "base_id": "threshold_base_0184",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322209
+    },
+    {
+      "case_id": "threshold_0185",
+      "base_id": "threshold_base_0185",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322210
+    },
+    {
+      "case_id": "threshold_0186",
+      "base_id": "threshold_base_0186",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322211
+    },
+    {
+      "case_id": "threshold_0187",
+      "base_id": "threshold_base_0187",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322212
+    },
+    {
+      "case_id": "threshold_0188",
+      "base_id": "threshold_base_0188",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322213
+    },
+    {
+      "case_id": "threshold_0189",
+      "base_id": "threshold_base_0189",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322214
+    },
+    {
+      "case_id": "threshold_0190",
+      "base_id": "threshold_base_0190",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322215
+    },
+    {
+      "case_id": "threshold_0191",
+      "base_id": "threshold_base_0191",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322216
+    },
+    {
+      "case_id": "threshold_0192",
+      "base_id": "threshold_base_0192",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322217
+    },
+    {
+      "case_id": "threshold_0193",
+      "base_id": "threshold_base_0193",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322218
+    },
+    {
+      "case_id": "threshold_0194",
+      "base_id": "threshold_base_0194",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322219
+    },
+    {
+      "case_id": "threshold_0195",
+      "base_id": "threshold_base_0195",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322220
+    },
+    {
+      "case_id": "threshold_0196",
+      "base_id": "threshold_base_0196",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322221
+    },
+    {
+      "case_id": "threshold_0197",
+      "base_id": "threshold_base_0197",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322222
+    },
+    {
+      "case_id": "threshold_0198",
+      "base_id": "threshold_base_0198",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322223
+    },
+    {
+      "case_id": "threshold_0199",
+      "base_id": "threshold_base_0199",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322224
+    },
+    {
+      "case_id": "threshold_0200",
+      "base_id": "threshold_base_0200",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322225
+    },
+    {
+      "case_id": "threshold_0201",
+      "base_id": "threshold_base_0201",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322226
+    },
+    {
+      "case_id": "threshold_0202",
+      "base_id": "threshold_base_0202",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322227
+    },
+    {
+      "case_id": "threshold_0203",
+      "base_id": "threshold_base_0203",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322228
+    },
+    {
+      "case_id": "threshold_0204",
+      "base_id": "threshold_base_0204",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322229
+    },
+    {
+      "case_id": "threshold_0205",
+      "base_id": "threshold_base_0205",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322230
+    },
+    {
+      "case_id": "threshold_0206",
+      "base_id": "threshold_base_0206",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322231
+    },
+    {
+      "case_id": "threshold_0207",
+      "base_id": "threshold_base_0207",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322232
+    },
+    {
+      "case_id": "threshold_0208",
+      "base_id": "threshold_base_0208",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322233
+    },
+    {
+      "case_id": "threshold_0209",
+      "base_id": "threshold_base_0209",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322234
+    },
+    {
+      "case_id": "threshold_0210",
+      "base_id": "threshold_base_0210",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322235
+    },
+    {
+      "case_id": "threshold_0211",
+      "base_id": "threshold_base_0211",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322236
+    },
+    {
+      "case_id": "threshold_0212",
+      "base_id": "threshold_base_0212",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322237
+    },
+    {
+      "case_id": "threshold_0213",
+      "base_id": "threshold_base_0213",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322238
+    },
+    {
+      "case_id": "threshold_0214",
+      "base_id": "threshold_base_0214",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322239
+    },
+    {
+      "case_id": "threshold_0215",
+      "base_id": "threshold_base_0215",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322240
+    },
+    {
+      "case_id": "threshold_0216",
+      "base_id": "threshold_base_0216",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322241
+    },
+    {
+      "case_id": "threshold_0217",
+      "base_id": "threshold_base_0217",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322242
+    },
+    {
+      "case_id": "threshold_0218",
+      "base_id": "threshold_base_0218",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322243
+    },
+    {
+      "case_id": "threshold_0219",
+      "base_id": "threshold_base_0219",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322244
+    },
+    {
+      "case_id": "threshold_0220",
+      "base_id": "threshold_base_0220",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322245
+    },
+    {
+      "case_id": "threshold_0221",
+      "base_id": "threshold_base_0221",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322246
+    },
+    {
+      "case_id": "threshold_0222",
+      "base_id": "threshold_base_0222",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322247
+    },
+    {
+      "case_id": "threshold_0223",
+      "base_id": "threshold_base_0223",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322248
+    },
+    {
+      "case_id": "threshold_0224",
+      "base_id": "threshold_base_0224",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322249
+    },
+    {
+      "case_id": "threshold_0225",
+      "base_id": "threshold_base_0225",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322250
+    },
+    {
+      "case_id": "threshold_0226",
+      "base_id": "threshold_base_0226",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322251
+    },
+    {
+      "case_id": "threshold_0227",
+      "base_id": "threshold_base_0227",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322252
+    },
+    {
+      "case_id": "threshold_0228",
+      "base_id": "threshold_base_0228",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322253
+    },
+    {
+      "case_id": "threshold_0229",
+      "base_id": "threshold_base_0229",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322254
+    },
+    {
+      "case_id": "threshold_0230",
+      "base_id": "threshold_base_0230",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322255
+    },
+    {
+      "case_id": "threshold_0231",
+      "base_id": "threshold_base_0231",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322256
+    },
+    {
+      "case_id": "threshold_0232",
+      "base_id": "threshold_base_0232",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322257
+    },
+    {
+      "case_id": "threshold_0233",
+      "base_id": "threshold_base_0233",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322258
+    },
+    {
+      "case_id": "threshold_0234",
+      "base_id": "threshold_base_0234",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322259
+    },
+    {
+      "case_id": "threshold_0235",
+      "base_id": "threshold_base_0235",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322260
+    },
+    {
+      "case_id": "threshold_0236",
+      "base_id": "threshold_base_0236",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322261
+    },
+    {
+      "case_id": "threshold_0237",
+      "base_id": "threshold_base_0237",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322262
+    },
+    {
+      "case_id": "threshold_0238",
+      "base_id": "threshold_base_0238",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322263
+    },
+    {
+      "case_id": "threshold_0239",
+      "base_id": "threshold_base_0239",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322264
+    },
+    {
+      "case_id": "threshold_0240",
+      "base_id": "threshold_base_0240",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322265
+    },
+    {
+      "case_id": "threshold_0241",
+      "base_id": "threshold_base_0241",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322266
+    },
+    {
+      "case_id": "threshold_0242",
+      "base_id": "threshold_base_0242",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322267
+    },
+    {
+      "case_id": "threshold_0243",
+      "base_id": "threshold_base_0243",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322268
+    },
+    {
+      "case_id": "threshold_0244",
+      "base_id": "threshold_base_0244",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322269
+    },
+    {
+      "case_id": "threshold_0245",
+      "base_id": "threshold_base_0245",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322270
+    },
+    {
+      "case_id": "threshold_0246",
+      "base_id": "threshold_base_0246",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "conflict",
+      "case_seed": 24322271
+    },
+    {
+      "case_id": "threshold_0247",
+      "base_id": "threshold_base_0247",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322272
+    },
+    {
+      "case_id": "threshold_0248",
+      "base_id": "threshold_base_0248",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322273
+    },
+    {
+      "case_id": "threshold_0249",
+      "base_id": "threshold_base_0249",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322274
+    },
+    {
+      "case_id": "threshold_0250",
+      "base_id": "threshold_base_0250",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322275
+    },
+    {
+      "case_id": "threshold_0251",
+      "base_id": "threshold_base_0251",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322276
+    },
+    {
+      "case_id": "threshold_0252",
+      "base_id": "threshold_base_0252",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322277
+    },
+    {
+      "case_id": "threshold_0253",
+      "base_id": "threshold_base_0253",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322278
+    },
+    {
+      "case_id": "threshold_0254",
+      "base_id": "threshold_base_0254",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322279
+    },
+    {
+      "case_id": "threshold_0255",
+      "base_id": "threshold_base_0255",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322280
+    },
+    {
+      "case_id": "threshold_0256",
+      "base_id": "threshold_base_0256",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322281
+    },
+    {
+      "case_id": "threshold_0257",
+      "base_id": "threshold_base_0257",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322282
+    },
+    {
+      "case_id": "threshold_0258",
+      "base_id": "threshold_base_0258",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322283
+    },
+    {
+      "case_id": "threshold_0259",
+      "base_id": "threshold_base_0259",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322284
+    },
+    {
+      "case_id": "threshold_0260",
+      "base_id": "threshold_base_0260",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322285
+    },
+    {
+      "case_id": "threshold_0261",
+      "base_id": "threshold_base_0261",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322286
+    },
+    {
+      "case_id": "threshold_0262",
+      "base_id": "threshold_base_0262",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322287
+    },
+    {
+      "case_id": "threshold_0263",
+      "base_id": "threshold_base_0263",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322288
+    },
+    {
+      "case_id": "threshold_0264",
+      "base_id": "threshold_base_0264",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322289
+    },
+    {
+      "case_id": "threshold_0265",
+      "base_id": "threshold_base_0265",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322290
+    },
+    {
+      "case_id": "threshold_0266",
+      "base_id": "threshold_base_0266",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322291
+    },
+    {
+      "case_id": "threshold_0267",
+      "base_id": "threshold_base_0267",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322292
+    },
+    {
+      "case_id": "threshold_0268",
+      "base_id": "threshold_base_0268",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322293
+    },
+    {
+      "case_id": "threshold_0269",
+      "base_id": "threshold_base_0269",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322294
+    },
+    {
+      "case_id": "threshold_0270",
+      "base_id": "threshold_base_0270",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322295
+    },
+    {
+      "case_id": "threshold_0271",
+      "base_id": "threshold_base_0271",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322296
+    },
+    {
+      "case_id": "threshold_0272",
+      "base_id": "threshold_base_0272",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322297
+    },
+    {
+      "case_id": "threshold_0273",
+      "base_id": "threshold_base_0273",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322298
+    },
+    {
+      "case_id": "threshold_0274",
+      "base_id": "threshold_base_0274",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322299
+    },
+    {
+      "case_id": "threshold_0275",
+      "base_id": "threshold_base_0275",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322300
+    },
+    {
+      "case_id": "threshold_0276",
+      "base_id": "threshold_base_0276",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322301
+    },
+    {
+      "case_id": "threshold_0277",
+      "base_id": "threshold_base_0277",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322302
+    },
+    {
+      "case_id": "threshold_0278",
+      "base_id": "threshold_base_0278",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322303
+    },
+    {
+      "case_id": "threshold_0279",
+      "base_id": "threshold_base_0279",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322304
+    },
+    {
+      "case_id": "threshold_0280",
+      "base_id": "threshold_base_0280",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322305
+    },
+    {
+      "case_id": "threshold_0281",
+      "base_id": "threshold_base_0281",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322306
+    },
+    {
+      "case_id": "threshold_0282",
+      "base_id": "threshold_base_0282",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322307
+    },
+    {
+      "case_id": "threshold_0283",
+      "base_id": "threshold_base_0283",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322308
+    },
+    {
+      "case_id": "threshold_0284",
+      "base_id": "threshold_base_0284",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322309
+    },
+    {
+      "case_id": "threshold_0285",
+      "base_id": "threshold_base_0285",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322310
+    },
+    {
+      "case_id": "threshold_0286",
+      "base_id": "threshold_base_0286",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322311
+    },
+    {
+      "case_id": "threshold_0287",
+      "base_id": "threshold_base_0287",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322312
+    },
+    {
+      "case_id": "threshold_0288",
+      "base_id": "threshold_base_0288",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322313
+    },
+    {
+      "case_id": "threshold_0289",
+      "base_id": "threshold_base_0289",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322314
+    },
+    {
+      "case_id": "threshold_0290",
+      "base_id": "threshold_base_0290",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322315
+    },
+    {
+      "case_id": "threshold_0291",
+      "base_id": "threshold_base_0291",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322316
+    },
+    {
+      "case_id": "threshold_0292",
+      "base_id": "threshold_base_0292",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322317
+    },
+    {
+      "case_id": "threshold_0293",
+      "base_id": "threshold_base_0293",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322318
+    },
+    {
+      "case_id": "threshold_0294",
+      "base_id": "threshold_base_0294",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322319
+    },
+    {
+      "case_id": "threshold_0295",
+      "base_id": "threshold_base_0295",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322320
+    },
+    {
+      "case_id": "threshold_0296",
+      "base_id": "threshold_base_0296",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322321
+    },
+    {
+      "case_id": "threshold_0297",
+      "base_id": "threshold_base_0297",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322322
+    },
+    {
+      "case_id": "threshold_0298",
+      "base_id": "threshold_base_0298",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322323
+    },
+    {
+      "case_id": "threshold_0299",
+      "base_id": "threshold_base_0299",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322324
+    },
+    {
+      "case_id": "threshold_0300",
+      "base_id": "threshold_base_0300",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322325
+    },
+    {
+      "case_id": "threshold_0301",
+      "base_id": "threshold_base_0301",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322326
+    },
+    {
+      "case_id": "threshold_0302",
+      "base_id": "threshold_base_0302",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322327
+    },
+    {
+      "case_id": "threshold_0303",
+      "base_id": "threshold_base_0303",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322328
+    },
+    {
+      "case_id": "threshold_0304",
+      "base_id": "threshold_base_0304",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322329
+    },
+    {
+      "case_id": "threshold_0305",
+      "base_id": "threshold_base_0305",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322330
+    },
+    {
+      "case_id": "threshold_0306",
+      "base_id": "threshold_base_0306",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322331
+    },
+    {
+      "case_id": "threshold_0307",
+      "base_id": "threshold_base_0307",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322332
+    },
+    {
+      "case_id": "threshold_0308",
+      "base_id": "threshold_base_0308",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322333
+    },
+    {
+      "case_id": "threshold_0309",
+      "base_id": "threshold_base_0309",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322334
+    },
+    {
+      "case_id": "threshold_0310",
+      "base_id": "threshold_base_0310",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322335
+    },
+    {
+      "case_id": "threshold_0311",
+      "base_id": "threshold_base_0311",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322336
+    },
+    {
+      "case_id": "threshold_0312",
+      "base_id": "threshold_base_0312",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322337
+    },
+    {
+      "case_id": "threshold_0313",
+      "base_id": "threshold_base_0313",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322338
+    },
+    {
+      "case_id": "threshold_0314",
+      "base_id": "threshold_base_0314",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322339
+    },
+    {
+      "case_id": "threshold_0315",
+      "base_id": "threshold_base_0315",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322340
+    },
+    {
+      "case_id": "threshold_0316",
+      "base_id": "threshold_base_0316",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322341
+    },
+    {
+      "case_id": "threshold_0317",
+      "base_id": "threshold_base_0317",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322342
+    },
+    {
+      "case_id": "threshold_0318",
+      "base_id": "threshold_base_0318",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322343
+    },
+    {
+      "case_id": "threshold_0319",
+      "base_id": "threshold_base_0319",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322344
+    },
+    {
+      "case_id": "threshold_0320",
+      "base_id": "threshold_base_0320",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322345
+    },
+    {
+      "case_id": "threshold_0321",
+      "base_id": "threshold_base_0321",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322346
+    },
+    {
+      "case_id": "threshold_0322",
+      "base_id": "threshold_base_0322",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322347
+    },
+    {
+      "case_id": "threshold_0323",
+      "base_id": "threshold_base_0323",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322348
+    },
+    {
+      "case_id": "threshold_0324",
+      "base_id": "threshold_base_0324",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322349
+    },
+    {
+      "case_id": "threshold_0325",
+      "base_id": "threshold_base_0325",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322350
+    },
+    {
+      "case_id": "threshold_0326",
+      "base_id": "threshold_base_0326",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322351
+    },
+    {
+      "case_id": "threshold_0327",
+      "base_id": "threshold_base_0327",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322352
+    },
+    {
+      "case_id": "threshold_0328",
+      "base_id": "threshold_base_0328",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322353
+    },
+    {
+      "case_id": "threshold_0329",
+      "base_id": "threshold_base_0329",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322354
+    },
+    {
+      "case_id": "threshold_0330",
+      "base_id": "threshold_base_0330",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322355
+    },
+    {
+      "case_id": "threshold_0331",
+      "base_id": "threshold_base_0331",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322356
+    },
+    {
+      "case_id": "threshold_0332",
+      "base_id": "threshold_base_0332",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322357
+    },
+    {
+      "case_id": "threshold_0333",
+      "base_id": "threshold_base_0333",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322358
+    },
+    {
+      "case_id": "threshold_0334",
+      "base_id": "threshold_base_0334",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322359
+    },
+    {
+      "case_id": "threshold_0335",
+      "base_id": "threshold_base_0335",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322360
+    },
+    {
+      "case_id": "threshold_0336",
+      "base_id": "threshold_base_0336",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322361
+    },
+    {
+      "case_id": "threshold_0337",
+      "base_id": "threshold_base_0337",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322362
+    },
+    {
+      "case_id": "threshold_0338",
+      "base_id": "threshold_base_0338",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322363
+    },
+    {
+      "case_id": "threshold_0339",
+      "base_id": "threshold_base_0339",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322364
+    },
+    {
+      "case_id": "threshold_0340",
+      "base_id": "threshold_base_0340",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322365
+    },
+    {
+      "case_id": "threshold_0341",
+      "base_id": "threshold_base_0341",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322366
+    },
+    {
+      "case_id": "threshold_0342",
+      "base_id": "threshold_base_0342",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322367
+    },
+    {
+      "case_id": "threshold_0343",
+      "base_id": "threshold_base_0343",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322368
+    },
+    {
+      "case_id": "threshold_0344",
+      "base_id": "threshold_base_0344",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "missing_evidence",
+      "case_seed": 24322369
+    },
+    {
+      "case_id": "threshold_0345",
+      "base_id": "threshold_base_0345",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322370
+    },
+    {
+      "case_id": "threshold_0346",
+      "base_id": "threshold_base_0346",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322371
+    },
+    {
+      "case_id": "threshold_0347",
+      "base_id": "threshold_base_0347",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322372
+    },
+    {
+      "case_id": "threshold_0348",
+      "base_id": "threshold_base_0348",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322373
+    },
+    {
+      "case_id": "threshold_0349",
+      "base_id": "threshold_base_0349",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322374
+    },
+    {
+      "case_id": "threshold_0350",
+      "base_id": "threshold_base_0350",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322375
+    },
+    {
+      "case_id": "threshold_0351",
+      "base_id": "threshold_base_0351",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322376
+    },
+    {
+      "case_id": "threshold_0352",
+      "base_id": "threshold_base_0352",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322377
+    },
+    {
+      "case_id": "threshold_0353",
+      "base_id": "threshold_base_0353",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322378
+    },
+    {
+      "case_id": "threshold_0354",
+      "base_id": "threshold_base_0354",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322379
+    },
+    {
+      "case_id": "threshold_0355",
+      "base_id": "threshold_base_0355",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322380
+    },
+    {
+      "case_id": "threshold_0356",
+      "base_id": "threshold_base_0356",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322381
+    },
+    {
+      "case_id": "threshold_0357",
+      "base_id": "threshold_base_0357",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322382
+    },
+    {
+      "case_id": "threshold_0358",
+      "base_id": "threshold_base_0358",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "capture_distraction",
+      "case_seed": 24322383
+    },
+    {
+      "case_id": "threshold_0359",
+      "base_id": "threshold_base_0359",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "conflict",
+      "case_seed": 24322384
+    },
+    {
+      "case_id": "threshold_0360",
+      "base_id": "threshold_base_0360",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322385
+    },
+    {
+      "case_id": "threshold_0361",
+      "base_id": "threshold_base_0361",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322386
+    },
+    {
+      "case_id": "threshold_0362",
+      "base_id": "threshold_base_0362",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322387
+    },
+    {
+      "case_id": "threshold_0363",
+      "base_id": "threshold_base_0363",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "missing_evidence",
+      "case_seed": 24322388
+    },
+    {
+      "case_id": "threshold_0364",
+      "base_id": "threshold_base_0364",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322389
+    },
+    {
+      "case_id": "threshold_0365",
+      "base_id": "threshold_base_0365",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322390
+    },
+    {
+      "case_id": "threshold_0366",
+      "base_id": "threshold_base_0366",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322391
+    },
+    {
+      "case_id": "threshold_0367",
+      "base_id": "threshold_base_0367",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322392
+    },
+    {
+      "case_id": "threshold_0368",
+      "base_id": "threshold_base_0368",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "conflict",
+      "case_seed": 24322393
+    },
+    {
+      "case_id": "threshold_0369",
+      "base_id": "threshold_base_0369",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322394
+    },
+    {
+      "case_id": "threshold_0370",
+      "base_id": "threshold_base_0370",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322395
+    },
+    {
+      "case_id": "threshold_0371",
+      "base_id": "threshold_base_0371",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "original",
+      "case_seed": 24322396
+    },
+    {
+      "case_id": "threshold_0372",
+      "base_id": "threshold_base_0372",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "emphasis",
+      "case_seed": 24322397
+    },
+    {
+      "case_id": "threshold_0373",
+      "base_id": "threshold_base_0373",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322398
+    },
+    {
+      "case_id": "threshold_0374",
+      "base_id": "threshold_base_0374",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "emphasis",
+      "case_seed": 24322399
+    },
+    {
+      "case_id": "threshold_0375",
+      "base_id": "threshold_base_0375",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "conflict",
+      "case_seed": 24322400
+    },
+    {
+      "case_id": "threshold_0376",
+      "base_id": "threshold_base_0376",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322401
+    },
+    {
+      "case_id": "threshold_0377",
+      "base_id": "threshold_base_0377",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "original",
+      "case_seed": 24322402
+    },
+    {
+      "case_id": "threshold_0378",
+      "base_id": "threshold_base_0378",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322403
+    },
+    {
+      "case_id": "threshold_0379",
+      "base_id": "threshold_base_0379",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322404
+    },
+    {
+      "case_id": "threshold_0380",
+      "base_id": "threshold_base_0380",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "original",
+      "case_seed": 24322405
+    },
+    {
+      "case_id": "threshold_0381",
+      "base_id": "threshold_base_0381",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322406
+    },
+    {
+      "case_id": "threshold_0382",
+      "base_id": "threshold_base_0382",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322407
+    },
+    {
+      "case_id": "threshold_0383",
+      "base_id": "threshold_base_0383",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322408
+    },
+    {
+      "case_id": "threshold_0384",
+      "base_id": "threshold_base_0384",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "capture_distraction",
+      "case_seed": 24322409
+    },
+    {
+      "case_id": "threshold_0385",
+      "base_id": "threshold_base_0385",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322410
+    },
+    {
+      "case_id": "threshold_0386",
+      "base_id": "threshold_base_0386",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "missing_evidence",
+      "case_seed": 24322411
+    },
+    {
+      "case_id": "threshold_0387",
+      "base_id": "threshold_base_0387",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "capture_distraction",
+      "case_seed": 24322412
+    },
+    {
+      "case_id": "threshold_0388",
+      "base_id": "threshold_base_0388",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "original",
+      "case_seed": 24322413
+    },
+    {
+      "case_id": "threshold_0389",
+      "base_id": "threshold_base_0389",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322414
+    },
+    {
+      "case_id": "threshold_0390",
+      "base_id": "threshold_base_0390",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322415
+    },
+    {
+      "case_id": "threshold_0391",
+      "base_id": "threshold_base_0391",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "capture_distraction",
+      "case_seed": 24322416
+    },
+    {
+      "case_id": "threshold_0392",
+      "base_id": "threshold_base_0392",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "missing_evidence",
+      "case_seed": 24322417
+    },
+    {
+      "case_id": "threshold_0393",
+      "base_id": "threshold_base_0393",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322418
+    },
+    {
+      "case_id": "threshold_0394",
+      "base_id": "threshold_base_0394",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322419
+    },
+    {
+      "case_id": "threshold_0395",
+      "base_id": "threshold_base_0395",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322420
+    },
+    {
+      "case_id": "threshold_0396",
+      "base_id": "threshold_base_0396",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "ordinary_advance",
+      "variant": "emphasis",
+      "case_seed": 24322421
+    },
+    {
+      "case_id": "threshold_0397",
+      "base_id": "threshold_base_0397",
+      "layout_id": "thr_layout_01",
+      "split": "threshold",
+      "case_type": "signed_roundoff",
+      "variant": "conflict",
+      "case_seed": 24322422
+    },
+    {
+      "case_id": "threshold_0398",
+      "base_id": "threshold_base_0398",
+      "layout_id": "thr_layout_02",
+      "split": "threshold",
+      "case_type": "tax_inclusive",
+      "variant": "emphasis",
+      "case_seed": 24322423
+    },
+    {
+      "case_id": "threshold_0399",
+      "base_id": "threshold_base_0399",
+      "layout_id": "thr_layout_03",
+      "split": "threshold",
+      "case_type": "previous_balance",
+      "variant": "original",
+      "case_seed": 24322424
+    },
+    {
+      "case_id": "threshold_0400",
+      "base_id": "threshold_base_0400",
+      "layout_id": "thr_layout_04",
+      "split": "threshold",
+      "case_type": "off_box_advance",
+      "variant": "emphasis",
+      "case_seed": 24322425
+    }
+  ],
+  "manifest_hash": "e7b6b04d54a7cf4c23677f689eace01ab7477598050ae54a07356678293bdd80"
+}

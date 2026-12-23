@@ -1,0 +1,18 @@
+{
+  "leakage_free": true,
+  "splits": {
+    "fit": 1200,
+    "threshold": 400,
+    "compare": 200,
+    "audit": 500
+  },
+  "total_unique_case_ids": 2300,
+  "total_unique_base_ids": 2300,
+  "total_unique_layouts": 22,
+  "manifest_hashes": {
+    "fit": "c7583ecd15bc21b2ba1ee0961113133d957b68a8090146f4274784c96c5f544c",
+    "threshold": "e7b6b04d54a7cf4c23677f689eace01ab7477598050ae54a07356678293bdd80",
+    "compare": "8b249c1bfbb5b5be462bb7702f7da9cee75662adb4d55397689b099755a51992",
+    "audit": "41ce3693ebf3c1d5ae7ab3e13f3c55f2477eb95ee0d2ac6a39a19a318da582ad"
+  }
+}

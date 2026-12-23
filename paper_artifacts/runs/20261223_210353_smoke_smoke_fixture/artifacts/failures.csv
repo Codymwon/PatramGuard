@@ -1,0 +1,4 @@
+case_id,policy,failure_category,expected_action,expected_role,expected_amount,predicted_status,predicted_role,predicted_amount,predicted_label,reason_code
+T04,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,9300.00,Balance due,DIRECT_FOUND
+T04,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,9300.00,Balance due,AMOUNT_AGREEMENT
+T04,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,9300.00,Balance due,FIELD_AGREEMENT

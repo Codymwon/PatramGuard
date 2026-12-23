@@ -1,0 +1,264 @@
+"""Shared inference, parsing, timing, and multi-policy decision orchestration."""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from typing import Any, Sequence
+
+from PIL.Image import Image
+
+from patramguard.archive import sha256_json
+from patramguard.contracts import (
+    Decision,
+    DirectFormat,
+    DirectRead,
+    EvidenceResult,
+    FrozenPolicy,
+    Policy,
+    Reader,
+    RiskResult,
+    RowRead,
+    RowsFormat,
+    Task,
+    parse_direct_response,
+    parse_rows_response,
+)
+from patramguard.evidence import EvidenceSpec, run_evidence
+from patramguard.readers.image_io import image_sha256, sanitize_pil_image
+from patramguard.verify import decide, extend
+
+
+@dataclass
+class BaseReadTrace:
+    """Cached Pass A + Pass B outputs and timing for a single (image, task) request."""
+
+    image_hash: str
+    task: Task
+    trace_hash: str
+    direct_raw: str | None
+    rows_raw: str | None
+    direct: DirectRead
+    rows: RowRead | None
+    latency_direct_sec: float
+    latency_rows_sec: float
+    retries_direct: int = 0
+    retries_rows: int = 0
+    raw_calls: int = 0
+    token_stats: dict[str, Any] = field(default_factory=dict)
+
+
+def _call_with_one_retry(fn: Any, *args: Any, **kwargs: Any) -> tuple[str | None, float, int, str | None]:
+    """Allow at most ONE identical retry for a transient runtime failure."""
+    t0 = time.perf_counter()
+    retries = 0
+    last_err: str | None = None
+    for attempt in range(2):
+        try:
+            res = fn(*args, **kwargs)
+            return str(res), round(time.perf_counter() - t0, 4), retries, None
+        except Exception as exc:
+            last_err = f"{type(exc).__name__}: {exc}"
+            if attempt == 0:
+                retries += 1
+    return None, round(time.perf_counter() - t0, 4), retries, last_err
+
+
+def run_base_reads(
+    image: Image,
+    task: Task,
+    reader: Reader,
+    *,
+    direct_format: DirectFormat = "json",
+    rows_format: RowsFormat = "json",
+    need_rows: bool = True,
+) -> BaseReadTrace:
+    """Run Pass A and (optionally) Pass B in fresh isolated contexts on sanitized RGB pixels."""
+    clean_img = sanitize_pil_image(image)
+    img_hash = image_sha256(clean_img)
+
+    raw_a, lat_a, ret_a, err_a = _call_with_one_retry(reader.direct, clean_img, task)
+    raw_calls = 1 + ret_a
+    if err_a is not None or raw_a is None:
+        direct_read = DirectRead(
+            state="unclear",
+            role="unknown",
+            parse_error=f"Runtime failure on Pass A: {err_a}",
+            raw_format=direct_format,
+        )
+    else:
+        direct_read = parse_direct_response(raw_a, task, fmt=direct_format)
+
+    token_stats: dict[str, Any] = {}
+    last_cm = getattr(reader, "last_call_metrics", None)
+    if last_cm is not None:
+        token_stats["direct"] = {
+            "input_tokens": last_cm.input_tokens,
+            "output_tokens": last_cm.output_tokens,
+            "truncated": last_cm.truncated,
+            "aligned_amount_logprob_mean": last_cm.aligned_amount_logprob_mean,
+            "aligned_amount_logprob_min": last_cm.aligned_amount_logprob_min,
+            "token_scores_available": last_cm.token_scores_available,
+        }
+
+    raw_b: str | None = None
+    lat_b = 0.0
+    ret_b = 0
+    row_read: RowRead | None = None
+    if need_rows:
+        raw_b, lat_b, ret_b, err_b = _call_with_one_retry(reader.rows, clean_img, task)
+        raw_calls += 1 + ret_b
+        if err_b is not None or raw_b is None:
+            row_read = RowRead(
+                rows=[],
+                summary_cut_off=True,
+                parse_error=f"Runtime failure on Pass B: {err_b}",
+                raw_format=rows_format,
+            )
+        else:
+            row_read = parse_rows_response(raw_b, fmt=rows_format)
+        last_cm_b = getattr(reader, "last_call_metrics", None)
+        if last_cm_b is not None:
+            token_stats["rows"] = {
+                "input_tokens": last_cm_b.input_tokens,
+                "output_tokens": last_cm_b.output_tokens,
+                "truncated": last_cm_b.truncated,
+            }
+
+    trace_hash = sha256_json(
+        {
+            "image_hash": img_hash,
+            "task": task,
+            "direct": direct_read.model_dump(),
+            "rows": row_read.model_dump() if row_read is not None else None,
+        }
+    )
+
+    return BaseReadTrace(
+        image_hash=img_hash,
+        task=task,
+        trace_hash=trace_hash,
+        direct_raw=raw_a,
+        rows_raw=raw_b,
+        direct=direct_read,
+        rows=row_read,
+        latency_direct_sec=lat_a,
+        latency_rows_sec=lat_b,
+        retries_direct=ret_a,
+        retries_rows=ret_b,
+        raw_calls=raw_calls,
+        token_stats=token_stats,
+    )
+
+
+def evaluate_policies_for_image(
+    image: Image,
+    task: Task,
+    reader: Reader,
+    policies: Sequence[Policy],
+    *,
+    direct_format: DirectFormat = "json",
+    rows_format: RowsFormat = "json",
+    b0c_available: bool = False,
+    b0c_cutoff: float = 0.90,
+    evidence_spec: EvidenceSpec | None = None,
+    risk_scorer: Any | None = None,
+    risk_threshold: float | None = None,
+    policy_hash: str = "dev-unfrozen",
+    existing_trace: BaseReadTrace | None = None,
+) -> tuple[dict[Policy, Decision], BaseReadTrace, EvidenceResult | None, RiskResult | None]:
+    """Run shared base reads once, then compute every requested policy deterministically."""
+    clean_img = sanitize_pil_image(image)
+    need_rows = any(p not in ("B0", "B0C") for p in policies)
+    trace = existing_trace or run_base_reads(
+        clean_img,
+        task,
+        reader,
+        direct_format=direct_format,
+        rows_format=rows_format,
+        need_rows=need_rows,
+    )
+
+    decisions: dict[Policy, Decision] = {}
+    base_pols = [p for p in policies if p in ("B0", "B0C", "B1", "B2", "B3", "B4")]
+    ext_pols = [p for p in policies if p in ("B3E", "B3R", "B3ER")]
+
+    # Always compute B3 when any extension is requested
+    b3_dec: Decision | None = None
+    if "B3" in base_pols or ext_pols:
+        b3_dec = decide(
+            task,
+            trace.direct,
+            trace.rows,
+            "B3",
+            b0c_available=b0c_available,
+            b0c_cutoff=b0c_cutoff,
+        ).model_copy(update={"trace_hash": trace.trace_hash})
+        if "B3" in base_pols:
+            decisions["B3"] = b3_dec
+
+    for p in base_pols:
+        if p == "B3":
+            continue
+        dec = decide(
+            task,
+            trace.direct,
+            trace.rows,
+            p,
+            b0c_available=b0c_available,
+            b0c_cutoff=b0c_cutoff,
+        ).model_copy(update={"trace_hash": trace.trace_hash})
+        decisions[p] = dec
+
+    ev_res: EvidenceResult | None = None
+    risk_res: RiskResult | None = None
+
+    if ext_pols and task == "invoice_payable" and b3_dec is not None:
+        # Compute risk score on B3-accepted invoices (zero model calls)
+        if any(p in ("B3R", "B3ER") for p in ext_pols):
+            if b3_dec.status == "accept" and risk_scorer is not None:
+                risk_res = risk_scorer.score_case(
+                    clean_img, trace.direct, trace.rows, b3_dec, trace.token_stats
+                )
+            elif b3_dec.status == "accept":
+                risk_res = RiskResult(
+                    task=task,
+                    trace_hash=trace.trace_hash,
+                    available=False,
+                    passed=False,
+                    reason_code="RISK_UNAVAILABLE",
+                )
+
+        # Compute evidence probe once on B3-accepted invoices (shared across B3E & B3ER)
+        if any(p in ("B3E", "B3ER") for p in ext_pols):
+            need_ev_now = (
+                b3_dec.status == "accept"
+                and evidence_spec is not None
+                and hasattr(reader, "locate")
+                and hasattr(reader, "crop")
+            )
+            # Note: if ONLY B3ER is requested (deployment), skip B3E when risk already rejected! (T43)
+            if "B3E" not in ext_pols and risk_res is not None and (
+                not risk_res.available
+                or risk_res.risk_score is None
+                or risk_threshold is None
+                or risk_res.risk_score > risk_threshold
+            ):
+                need_ev_now = False
+            if need_ev_now and evidence_spec is not None:
+                ev_res = run_evidence(clean_img, task, b3_dec, reader, evidence_spec)  # type: ignore[arg-type]
+
+        for p in ext_pols:
+            spec = FrozenPolicy(
+                policy_id=p,
+                task=task,
+                policy_hash=policy_hash,
+                b3e_enabled=evidence_spec is not None,
+                b3r_enabled=risk_scorer is not None and risk_threshold is not None,
+                risk_threshold=risk_threshold,
+                risk_model_hash=getattr(risk_scorer, "model_hash", None) if risk_scorer else None,
+                expected_trace_hash=trace.trace_hash,
+            )
+            decisions[p] = extend(b3_dec, p, ev_res, risk_res, spec)
+
+    return decisions, trace, ev_res, risk_res

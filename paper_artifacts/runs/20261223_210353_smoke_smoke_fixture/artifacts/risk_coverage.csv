@@ -1,0 +1,5 @@
+suite,policy,N,C,W,A,R,U,technical_failures,accepted_accuracy,accepted_error,coverage,correct_yield,silent_errors_per_100,review_share,abstention_share,human_followup,upper_error_95,latency_p50_sec,latency_p95_sec,latency_mean_sec,standalone_calls_per_page
+smoke,B0,5,3,1,4,0,1,0,0.75,0.25,0.8,0.6,20.0,0.0,0.2,0.2,0.7513953742698184,0.0204,0.0281,0.0221,1.0
+smoke,B1,5,3,1,4,0,1,0,0.75,0.25,0.8,0.6,20.0,0.0,0.2,0.2,0.7513953742698184,0.0378,0.0556,0.0436,2.0
+smoke,B2,5,3,1,4,0,1,0,0.75,0.25,0.8,0.6,20.0,0.0,0.2,0.2,0.7513953742698184,0.0378,0.0556,0.0436,2.0
+smoke,B3,5,3,0,3,1,1,0,1.0,0.0,0.6,0.6,0.0,0.2,0.2,0.4,0.6315968501359613,0.0378,0.0556,0.0436,2.0
