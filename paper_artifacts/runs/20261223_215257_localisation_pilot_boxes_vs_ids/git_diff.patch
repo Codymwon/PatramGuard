@@ -1,0 +1,24 @@
+diff --git a/paper_artifacts/EXPERIMENT_LOG.md b/paper_artifacts/EXPERIMENT_LOG.md
+index 05c49b9..666a191 100644
+--- a/paper_artifacts/EXPERIMENT_LOG.md
++++ b/paper_artifacts/EXPERIMENT_LOG.md
+@@ -35,3 +35,10 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
+   - **B0C Confidence Check:** Verified `unavailable` from pinned `examples/hf_examples.py` (text-only `post_process_image_text_to_text`, no documented per-value confidence score).
+   - **Next Action:** Align `PatramReader` 100% to `examples/hf_examples.py`, fix prompt wording on dev set only, and run Format Pilot v2 + Localisation Pilot (`dev_loc_11..20`).
+ 
++## 20261223_214902_pilot_fmt4way_v2
++- **Timestamp (UTC):** 2026-12-23T21:49:02.416231+00:00 → 2026-12-23T21:52:57.874539+00:00 (235.4583s)
++- **Stage / Reader / Status:** `pilot` / `patram` / `complete` (`dev`)
++- **Hardware:** NVIDIA L4 (colab)
++- **Command:** `scripts/colab_milestone2b_pilots.py`
++- **Note:** Format Pilot v2 (official hf_examples.py adapter + refined dev prompts): winner_a=json, winner_b=table
++
+diff --git a/paper_artifacts/experiment_index.jsonl b/paper_artifacts/experiment_index.jsonl
+index 367a807..9500177 100644
+--- a/paper_artifacts/experiment_index.jsonl
++++ b/paper_artifacts/experiment_index.jsonl
+@@ -2,3 +2,4 @@
+ {"duration_sec": 6.9407, "exit_code": 0, "git_commit": null, "git_dirty": true, "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU", "note": "Generated isolated split manifests and/or 40 pixel-verified role-swap pairs", "path": "paper_artifacts/runs/20261223_210358_splits_challenges", "reader": "fixture", "run_id": "20261223_210358_splits_challenges", "run_status": "complete", "scientific_status": "dev", "stage": "splits", "started_at_utc": "2026-12-23T21:03:58.920022+00:00"}
+ {"duration_sec": 4.1586, "exit_code": 0, "git_commit": null, "git_dirty": true, "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU", "note": "Prepared 30-sheet physical print pack", "path": "paper_artifacts/runs/20261223_210406_splits_phone_pack_prepare", "reader": "fixture", "run_id": "20261223_210406_splits_phone_pack_prepare", "run_status": "complete", "scientific_status": "dev", "stage": "splits", "started_at_utc": "2026-12-23T21:04:06.155344+00:00"}
+ {"duration_sec": 326.1952, "exit_code": 0, "git_commit": "1051c74c3288aa70bab0c6eb5e91561394d1111a", "git_dirty": true, "gpu_name": "NVIDIA L4", "note": "Colab L4 Run 1: 4-way format pilot (40 Patram calls). B-table 10/10 0 parse errors (9/10 exact rows) vs B-json 8/10 parse errors. A-plain 5/5 clean accepts but 2 prose-role & 2 refusal/pipe parse errors; A-json copied literal missing example on 6/10. Confirmed B0C unavailable from hf_examples.py.", "path": "paper_artifacts/runs/20261223_212547_pilot_fmt4way", "reader": "patram", "run_id": "20261223_212547_pilot_fmt4way", "run_status": "complete", "scientific_status": "dev", "stage": "pilot", "started_at_utc": "2026-12-23T21:25:47.504747+00:00"}
++{"duration_sec": 235.4583, "exit_code": 0, "git_commit": "8427dc06b06d9f97fbccff225bef70f7e29f18d7", "git_dirty": true, "gpu_name": "NVIDIA L4", "note": "Format Pilot v2 (official hf_examples.py adapter + refined dev prompts): winner_a=json, winner_b=table", "path": "paper_artifacts/runs/20261223_214902_pilot_fmt4way_v2", "reader": "patram", "run_id": "20261223_214902_pilot_fmt4way_v2", "run_status": "complete", "scientific_status": "dev", "stage": "pilot", "started_at_utc": "2026-12-23T21:49:02.416231+00:00"}

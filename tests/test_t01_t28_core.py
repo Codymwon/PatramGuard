@@ -372,17 +372,28 @@ def test_T21_positive_and_negative_signed_roundoff() -> None:
 
 
 def test_T22_tax_inclusive_not_double_counted() -> None:
-    d = DirectRead(state="found", label="Final price", value_text="₹1,180.00", currency_mark="₹", role="total")
+    d = DirectRead(state="found", label="Final price (incl. GST)", value_text="₹1,180.00", currency_mark="₹", role="total")
     r = RowRead(
         rows=[
             TranscriptRow(label="Taxable value", value_text="₹1,000.00", legible=True),
-            TranscriptRow(label="GST included", value_text="₹180.00", legible=True),
-            TranscriptRow(label="Final price", value_text="₹1,180.00", legible=True),
+            TranscriptRow(label="GST included (18%)", value_text="₹180.00", legible=True),
+            TranscriptRow(label="Final price (incl. GST)", value_text="₹1,180.00", legible=True),
         ]
     )
     dec = decide("invoice_payable", d, r, "B3")
     assert dec.status == "accept" and dec.answer and dec.answer.amount == "1180.00"
     assert dec.checks.arithmetic == "pass"
+
+    # Obscured Balance due row must abstain even if an off-box advance was dropped by Pass B
+    d_miss = DirectRead(state="missing", role="unknown")
+    r_obs = RowRead(
+        rows=[
+            TranscriptRow(label="Invoice total", value_text="₹3,540.00", legible=True),
+            TranscriptRow(label="Balance due", value_text=None, legible=False),
+        ]
+    )
+    dec_obs = decide("invoice_payable", d_miss, r_obs, "B3")
+    assert dec_obs.status == "abstain" and dec_obs.reason_code == "UNREADABLE_TARGET"
 
 
 def test_T23_stamp_offbox_advance_intact_and_masked() -> None:

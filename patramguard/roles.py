@@ -111,46 +111,55 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
             re.compile(r"\b(?:round\s*-?\s*off|rounding(?:\s+adjustment)?|rounded\s+off|r/off)\b"),
         ],
     ),
-    # 8. Tax components (CGST, SGST, UTGST, CESS) — separate from combined tax_total (T09)
+    # 8. Specific final-total phrases (including tax-inclusive totals like "Final price (incl. GST)")
+    # MUST precede generic "gst"/"tax" so "Final price (incl. GST)" or "Invoice total (incl. tax)"
+    # classifies as invoice_total rather than tax_total!
+    (
+        "invoice_total",
+        [
+            re.compile(r"\b(?:invoice\s+total|grand\s+total|bill\s+total|final\s+(?:invoice\s+)?(?:total|price|amount)|gross\s+(?:invoice\s+)?(?:total|amount)|total\s+invoice(?:\s+(?:value|amount))?|sale\s+total|receipt\s+total|total\s+amount(?:\s*\(?incl\.?\s*(?:of\s+)?(?:gst|tax|vat)\)?)?|total\s+payable|net\s+total|total\s*\(?(?:incl|inclusive)\.?(?:\s+of)?\s*(?:gst|tax|vat|all\s+taxes)?\)?)\b"),
+        ],
+    ),
+    # 9. Tax components (CGST, SGST, UTGST, CESS) — separate from combined tax_total (T09)
     (
         "tax_component",
         [
             re.compile(r"\b(?:cgst|sgst|utgst|cess|state\s+(?:gst|tax)|central\s+(?:gst|tax)|local\s+tax|municipal\s+tax)\b"),
         ],
     ),
-    # 9. Combined tax (GST, IGST, VAT, Total Tax, Sales Tax)
+    # 10. Combined tax (GST, IGST, VAT, Total Tax, Sales Tax)
     (
         "tax_total",
         [
             re.compile(r"\b(?:total\s+(?:gst|tax|vat)|combined\s+(?:gst|tax)|igst|gst|vat|sales\s+tax|service\s+tax|tax)\b"),
         ],
     ),
-    # 10. Discounts
+    # 11. Discounts
     (
         "discount",
         [
             re.compile(r"\b(?:less\s*:?\s*)?(?:total\s+discount|trade\s+discount|cash\s+discount|special\s+discount|discount|rebate|promotional\s+deduction)\b"),
         ],
     ),
-    # 11. Shipping / freight / handling / fees
+    # 12. Shipping / freight / handling / fees
     (
         "shipping",
         [
             re.compile(r"\b(?:shipping(?:\s*(?:&|and)\s*handling)?|freight|delivery(?:\s+charges?)?|packing(?:\s*(?:&|and)\s*forwarding)?|handling(?:\s+charges?)?|courier|postage|service\s+fee|processing\s+fee)\b"),
         ],
     ),
-    # 12. Balance due / net payable
+    # 13. Balance due / net payable
     (
         "balance_due",
         [
             re.compile(r"\b(?:balance\s+due|net\s+(?:amount\s+)?(?:payable|due)|amount\s+payable(?:\s+now)?|payable\s+(?:now|amount|balance)|remaining\s+balance|balance\s+payable|net\s+balance(?:\s+due)?|closing\s+balance|total\s+(?:amount\s+)?due|balance\s+remaining|final\s+balance|due\s+now|amount\s+due|balance)\b"),
         ],
     ),
-    # 13. Final invoice / sale total (specific before bare "total")
+    # 14. Generic bare "total" fallback (after subtotal, total paid, total tax, total discount, total due)
     (
         "invoice_total",
         [
-            re.compile(r"\b(?:invoice\s+total|grand\s+total|bill\s+total|final\s+(?:invoice\s+)?(?:total|price|amount)|gross\s+(?:invoice\s+)?(?:total|amount)|total\s+invoice(?:\s+(?:value|amount))?|sale\s+total|receipt\s+total|total\s+amount(?:\s+incl\.?\s*tax)?|total\s+payable|net\s+total|total\s*\(?(?:incl|inclusive)\.?.*\)?|total)\b"),
+            re.compile(r"\btotal\b"),
         ],
     ),
 ]

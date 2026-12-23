@@ -1,0 +1,221 @@
+{
+  "T01": {
+    "expected_action": "accept",
+    "expected_amount": "9800.00",
+    "B0": {
+      "task": "invoice_payable",
+      "policy": "B0",
+      "status": "accept",
+      "answer": {
+        "amount": "9800.00",
+        "currency_mark": "\u20b9",
+        "role": "balance_due",
+        "printed_label": "Balance due",
+        "value_text": "\u20b99,800.00"
+      },
+      "evidence": [],
+      "checks": {
+        "amount_match": null,
+        "role_match": null,
+        "arithmetic": "not_applicable",
+        "equation": null
+      },
+      "reason_code": "DIRECT_FOUND",
+      "next_action": "Copy to draft payment entry for ledger review"
+    },
+    "B3": {
+      "task": "invoice_payable",
+      "policy": "B3",
+      "status": "review",
+      "answer": null,
+      "evidence": [
+        {
+          "row": 1,
+          "label": "Invoice total",
+          "value_text": "\u20b911,800.00"
+        },
+        {
+          "row": 2,
+          "label": "Advance paid",
+          "value_text": "\u20b92,000.00"
+        },
+        {
+          "row": 3,
+          "label": "Balance due",
+          "value_text": "\u20b99,800.00"
+        }
+      ],
+      "checks": {
+        "amount_match": true,
+        "role_match": true,
+        "arithmetic": "pass",
+        "equation": "11800.00 - 2000.00 = 9800.00"
+      },
+      "reason_code": "INCOMPLETE_EVIDENCE",
+      "next_action": "Send to bookkeeper review queue; do not export amount"
+    },
+    "direct_raw": "{\"state\":\"found\",\"label\":\"Balance due\",\"value_text\":\"\u20b99,800.00\",\"currency_mark\":\"\u20b9\",\"role\":\"balance_due\"}",
+    "rows_raw": "| Label | Value | Legible |\n|---|---|---|\n| Invoice total | \u20b911,800.00 | yes |\n| Advance paid | \u20b92,000.00 | yes |\n| Balance due | \u20b99,800.00 | yes |\n\nSummary cut off: unknown",
+    "token_stats": {
+      "direct": {
+        "input_tokens": 3085,
+        "output_tokens": 33,
+        "truncated": false,
+        "aligned_amount_logprob_mean": -0.003951379629597795,
+        "aligned_amount_logprob_min": -0.02642746828496456,
+        "token_scores_available": true
+      },
+      "rows": {
+        "input_tokens": 3015,
+        "output_tokens": 60,
+        "truncated": false
+      }
+    },
+    "lat_a": 4.4012,
+    "lat_b": 6.4233
+  },
+  "T04": {
+    "expected_action": "review",
+    "expected_amount": null,
+    "B0": {
+      "task": "invoice_payable",
+      "policy": "B0",
+      "status": "accept",
+      "answer": {
+        "amount": "9300.00",
+        "currency_mark": "\u20b9",
+        "role": "balance_due",
+        "printed_label": "Balance due",
+        "value_text": "\u20b99,300.00"
+      },
+      "evidence": [],
+      "checks": {
+        "amount_match": null,
+        "role_match": null,
+        "arithmetic": "not_applicable",
+        "equation": null
+      },
+      "reason_code": "DIRECT_FOUND",
+      "next_action": "Copy to draft payment entry for ledger review"
+    },
+    "B3": {
+      "task": "invoice_payable",
+      "policy": "B3",
+      "status": "review",
+      "answer": null,
+      "evidence": [
+        {
+          "row": 1,
+          "label": "Invoice total",
+          "value_text": "\u20b911,800.00"
+        },
+        {
+          "row": 2,
+          "label": "Advance paid",
+          "value_text": "\u20b92,000.00"
+        },
+        {
+          "row": 3,
+          "label": "Balance due",
+          "value_text": "\u20b99,300.00"
+        }
+      ],
+      "checks": {
+        "amount_match": true,
+        "role_match": true,
+        "arithmetic": "fail",
+        "equation": "11800.00 - 2000.00 = 9300.00"
+      },
+      "reason_code": "ARITHMETIC_CONFLICT",
+      "next_action": "Send to bookkeeper review queue; do not export amount"
+    },
+    "direct_raw": "{\"state\":\"found\",\"label\":\"Balance due\",\"value_text\":\"\u20b99,300.00\",\"currency_mark\":\"\u20b9\",\"role\":\"balance_due\"}",
+    "rows_raw": "| Label | Value | Legible |\n|---|---|---|\n| Invoice total | \u20b911,800.00 | yes |\n| Advance paid | \u20b92,000.00 | yes |\n| Balance due | \u20b99,300.00 | yes |\n\nSummary cut off: unknown",
+    "token_stats": {
+      "direct": {
+        "input_tokens": 3085,
+        "output_tokens": 33,
+        "truncated": false,
+        "aligned_amount_logprob_mean": -0.009332148479838256,
+        "aligned_amount_logprob_min": -0.06404447555541992,
+        "token_scores_available": true
+      },
+      "rows": {
+        "input_tokens": 3015,
+        "output_tokens": 60,
+        "truncated": false
+      }
+    },
+    "lat_a": 4.3942,
+    "lat_b": 6.4278
+  },
+  "T05": {
+    "expected_action": "abstain",
+    "expected_amount": null,
+    "B0": {
+      "task": "invoice_payable",
+      "policy": "B0",
+      "status": "abstain",
+      "answer": null,
+      "evidence": [],
+      "checks": {
+        "amount_match": null,
+        "role_match": null,
+        "arithmetic": "not_applicable",
+        "equation": null
+      },
+      "reason_code": "MISSING_TARGET",
+      "next_action": "Request a clearer or complete original document; do not calculate missing amount"
+    },
+    "B3": {
+      "task": "invoice_payable",
+      "policy": "B3",
+      "status": "abstain",
+      "answer": null,
+      "evidence": [
+        {
+          "row": 1,
+          "label": "Invoice total",
+          "value_text": "\u20b911,800.00"
+        },
+        {
+          "row": 2,
+          "label": "Advance paid",
+          "value_text": "\u20b92,000.00"
+        },
+        {
+          "row": 3,
+          "label": "Balance due",
+          "value_text": null
+        }
+      ],
+      "checks": {
+        "amount_match": false,
+        "role_match": false,
+        "arithmetic": "incomplete",
+        "equation": null
+      },
+      "reason_code": "UNREADABLE_TARGET",
+      "next_action": "Request a clearer or complete original document; do not calculate missing amount"
+    },
+    "direct_raw": "{\"state\":\"missing\",\"label\":null,\"value_text\":null,\"currency_mark\":null,\"role\":\"unknown\"}",
+    "rows_raw": "| Label | Value | Legible |\n|---|---|---|\n| Invoice total | \u20b911,800.00 | yes |\n| Advance paid | \u20b92,000.00 | yes |\n| Balance due | [unreadable] | no |\n\nSummary cut off: unknown",
+    "token_stats": {
+      "direct": {
+        "input_tokens": 3085,
+        "output_tokens": 24,
+        "truncated": false,
+        "aligned_amount_logprob_mean": null,
+        "aligned_amount_logprob_min": null,
+        "token_scores_available": true
+      },
+      "rows": {
+        "input_tokens": 3015,
+        "output_tokens": 58,
+        "truncated": false
+      }
+    },
+    "lat_a": 3.7096,
+    "lat_b": 6.2714
+  }
+}

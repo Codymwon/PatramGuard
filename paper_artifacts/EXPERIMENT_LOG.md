@@ -35,3 +35,20 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
   - **B0C Confidence Check:** Verified `unavailable` from pinned `examples/hf_examples.py` (text-only `post_process_image_text_to_text`, no documented per-value confidence score).
   - **Next Action:** Align `PatramReader` 100% to `examples/hf_examples.py`, fix prompt wording on dev set only, and run Format Pilot v2 + Localisation Pilot (`dev_loc_11..20`).
 
+## 20261223_214902_pilot_fmt4way_v2 (Supersedes 20261223_212547_pilot_fmt4way)
+- **Timestamp (UTC):** 2026-12-23T21:49:02.416231+00:00 → 2026-12-23T21:52:57.874539+00:00 (235.4583s)
+- **Stage / Reader / Status:** `pilot` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA L4 (`16.43 GB` peak allocated / `16.90 GB` reserved) (colab)
+- **Key Findings:**
+  - **Pass A (`json` vs `plain`):** `json` achieved **10/10 zero parse errors**, **8/10 direct accuracy**, and **2/2 native abstentions** on obscured balances (`pilot_05`, `pilot_06`), whereas `plain` hallucinated computed/gross amounts on both obscured balances (with 50–100× lower aligned token logprobs: `-0.44/-1.59` and `-0.21/-0.75` vs `-0.002..-0.009` on real printed figures).
+  - **Pass B (`json` vs `table`):** Both achieved 10/10 zero parse errors. However, `table` emitted `Summary cut off: unknown` on 8/8 clean pages (which conservatively triggers `INCOMPLETE_EVIDENCE` review on 100% of clean pages), whereas `json` emitted `"summary_cut_off": false` accurately on 10/10 complete pages.
+  - **Dev Verifier Bugs Caught & Fixed:** (1) `roles.py` matched `"Final price (incl. GST)"` to `tax_total` instead of `invoice_total` (fixed rule ordering); (2) `verify.py` fell back to gross `Invoice total` when an explicit `Balance due` row was obscured and an off-box advance was missed (fixed to abstain `UNREADABLE_TARGET`).
+  - **Frozen Format Selection:** **`Pass A = json`, `Pass B = json`** -> **9/10 exact B3 dev match, 0 silent errors (`W=0`)** (and safe `INCOMPLETE_EVIDENCE` review on the 1 missed off-box stamp `pilot_04`).
+  - **Token Logprob Alignment:** **8/8 (100%)** of `found` Pass A `json` outputs aligned cleanly to exact amount substrings -> `B3R` enabled for `fit`/`threshold`/`compare` on Colab G4 with `include_token_features=True`.
+
+## 20261223_215257_localisation_pilot_boxes_vs_ids
+- **Timestamp (UTC):** 2026-12-23T21:52:57.978973+00:00 → 2026-12-23T21:56:40.532411+00:00 (222.5534s)
+- **Stage / Reader / Status:** `localisation_pilot` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA L4 (colab)
+- **Key Findings:** Native 0–1000 boxes (`boxes`): **0/10** clean target enclosures (7/10 `[0,0,0,0]`, 3/10 template coordinates with 0.0 IoU). Connected-component margin IDs (`ids`): **0/10** clean enclosures (repeated `R1`/`R2` or `R12`/`R12`). Per predeclared protocol (`>=7/10` floor), **`B3E` and `B3ER` are cleanly disabled**.
+

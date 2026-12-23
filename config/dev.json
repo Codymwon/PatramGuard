@@ -24,10 +24,12 @@
     }
   },
   "pilot": {
-    "completed": false,
-    "selected_direct_format": "plain",
-    "selected_rows_format": "table",
-    "run1_id": "20261223_212547_pilot_fmt4way"
+    "completed": true,
+    "selected_direct_format": "json",
+    "selected_rows_format": "json",
+    "selection_rationale": "Run 2 (20261223_214902_pilot_fmt4way_v2): Direct json achieved 10/10 zero parse errors, 8/10 direct accuracy including 2/2 native abstentions on obscured balances (vs plain hallucinating obscured amounts). Rows json achieved 10/10 zero parse errors and 10/10 accurate summary_cut_off=false (vs table outputting Summary cut off: unknown on 8/8 clean pages, collapsing B3 coverage to 0%). Combined (json, json) achieves 9/10 exact B3 dev outcomes with 0 silent errors.",
+    "run1_id": "20261223_212547_pilot_fmt4way",
+    "run2_id": "20261223_214902_pilot_fmt4way_v2"
   },
   "b0c_available": false,
   "b0c_unavailable_reason": "Verified unavailable during Milestone 2 pilot: pinned bharatgenai/Patram1.5-7B (02bef1fe7f87ee19288aacca852a7314567e3d96) examples/hf_examples.py returns plain text via processor.post_process_image_text_to_text with no documented per-value confidence score interface.",
@@ -42,13 +44,15 @@
   "selected_policy": "B3",
   "b3e": {
     "enabled": false,
-    "method": "boxes",
-    "reason": "Pending Milestone 2b localisation pilot on dev_loc_11..20"
+    "method": "none",
+    "pilot_run_id": "20261223_215257_localisation_pilot_boxes_vs_ids",
+    "reason": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly."
   },
   "b3r": {
     "enabled": false,
-    "include_token_features": false,
-    "reason": "Pending fit/threshold split execution on Colab G4"
+    "include_token_features": true,
+    "token_alignment_pilot_rate": "8/8 found responses (100%)",
+    "reason": "Pending fit/threshold/compare execution on Colab G4"
   },
   "risk_model_path": null,
   "risk_threshold": null,

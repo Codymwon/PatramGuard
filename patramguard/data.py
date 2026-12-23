@@ -95,10 +95,16 @@ def load_hyperbots_invoices(revision: str) -> tuple[list[dict[str, Any]], dict[s
 
     ds = load_dataset("hyperbots-inc/synthetic-invoice-totals", split="test", revision=revision)
     records: list[dict[str, Any]] = []
+    scenarios: dict[str, int] = {}
+    roles_seen: dict[str, int] = {}
     for idx, row in enumerate(ds):
         clean = load_sanitized_image(row["image"])
         ih = image_sha256(clean)
         cid = str(row.get("id", f"hb_{idx:03d}"))
+        sc = str(row.get("scenario", "unknown"))
+        pr = str(row.get("payable_role", "unknown"))
+        scenarios[sc] = scenarios.get(sc, 0) + 1
+        roles_seen[pr] = roles_seen.get(pr, 0) + 1
         records.append(
             {
                 "case_id": cid,
@@ -110,7 +116,7 @@ def load_hyperbots_invoices(revision: str) -> tuple[list[dict[str, Any]], dict[s
                     "payable_amount": row.get("payable_amount"),
                     "payable_text": row.get("payable_text"),
                     "payable_role": row.get("payable_role"),
-                    "scenario": row.get("scenario"),
+                    "scenario": sc,
                     "emphasis_misleading": bool(row.get("emphasis_misleading", False)),
                     "emphasized_role": row.get("emphasized_role"),
                     "expected_action": "accept",
@@ -122,6 +128,9 @@ def load_hyperbots_invoices(revision: str) -> tuple[list[dict[str, Any]], dict[s
         "split": "test",
         "revision": revision,
         "loaded_count": len(records),
+        "scenarios": scenarios,
+        "payable_roles_observed": roles_seen,
+        "emphasis_misleading_count": sum(1 for r in records if r["reference"]["emphasis_misleading"]),
     }
     return records, meta
 
@@ -136,7 +145,7 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
     exclusions: dict[str, str] = {}
 
     for idx, row in enumerate(ds):
-        key = str(row.get("id") or row.get("key") or row.get("filename") or f"sroie_{idx:04d}")
+        key = str(row.get("key") or row.get("id") or row.get("filename") or f"sroie_{idx:04d}")
         if key in by_key:
             raise ValueError(f"Duplicate key in SROIE split: {key!r}")
         ok, reason = screen_sroie_record(row)

@@ -430,7 +430,7 @@ def _evaluate_equations(
         if not legible_bals:
             # Absent result CANNOT create an arithmetic conflict!
             eq_b_status = "incomplete"
-        elif not legible_invs or any(not r.legible or r.parsed is None or r.parsed.magnitude is None for r in adj_rows):
+        elif not legible_invs or not adj_rows or any(not r.legible or r.parsed is None or r.parsed.magnitude is None for r in adj_rows):
             eq_b_status = "incomplete"
         else:
             inv_val = legible_invs[-1].parsed.magnitude  # type: ignore[union-attr]
@@ -597,10 +597,37 @@ def _decide_b2(task: Task, direct: DirectRead, rows: RowRead | None) -> Decision
             reason_code="AMBIGUOUS_FORMAT",
             next_action=NEXT_ACTION_REVIEW,
         )
-    requires_balance = task == "invoice_payable" and any(
-        r.classified.role in ("advance", "payment", "credit", "previous_balance")
+    has_explicit_balance_row = task == "invoice_payable" and any(
+        r.classified.role == "balance_due" for r in analyzed
+    )
+    has_obscured_balance_row = task == "invoice_payable" and any(
+        r.classified.role == "balance_due" and (not r.legible or r.raw_value is None)
         for r in analyzed
     )
+    requires_balance = task == "invoice_payable" and (
+        any(
+            r.classified.role in ("advance", "payment", "credit", "previous_balance")
+            for r in analyzed
+        )
+        or has_obscured_balance_row
+    )
+    # Also if both an invoice_total AND an explicit legible balance_due appear with different values
+    # (e.g., an off-box advance note was missed by Pass B), never treat gross invoice_total as a
+    # competing net payable target — let balance_due represent the net payable claim while flagging
+    # incomplete adjustment evidence if needed!
+    if task == "invoice_payable" and has_explicit_balance_row and not requires_balance:
+        inv_vals = {
+            r.parsed.magnitude
+            for r in analyzed
+            if r.classified.role == "invoice_total" and r.legible and r.parsed and r.parsed.magnitude is not None
+        }
+        bal_vals = {
+            r.parsed.magnitude
+            for r in analyzed
+            if r.classified.role == "balance_due" and r.legible and r.parsed and r.parsed.magnitude is not None
+        }
+        if inv_vals and bal_vals and inv_vals != bal_vals:
+            requires_balance = True
     legible_b, _ = _credible_b_targets(task, analyzed, requires_balance)
     distinct_b_vals = {r.parsed.magnitude for r in legible_b if r.parsed and r.parsed.magnitude is not None}
     if len(distinct_b_vals) > 1:
@@ -695,10 +722,37 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
 
     analyzed, direct_parsed, has_fmt_err, fmt_issues, curr_fams = _analyze_rows(direct, rows)
 
-    requires_balance = task == "invoice_payable" and any(
-        r.classified.role in ("advance", "payment", "credit", "previous_balance")
+    has_explicit_balance_row = task == "invoice_payable" and any(
+        r.classified.role == "balance_due" for r in analyzed
+    )
+    has_obscured_balance_row = task == "invoice_payable" and any(
+        r.classified.role == "balance_due" and (not r.legible or r.raw_value is None)
         for r in analyzed
     )
+    requires_balance = task == "invoice_payable" and (
+        any(
+            r.classified.role in ("advance", "payment", "credit", "previous_balance")
+            for r in analyzed
+        )
+        or has_obscured_balance_row
+    )
+    # Also if both an invoice_total AND an explicit legible balance_due appear with different values
+    # (e.g., an off-box advance note was missed by Pass B), never treat gross invoice_total as a
+    # competing net payable target — let balance_due represent the net payable claim while flagging
+    # incomplete adjustment evidence if needed!
+    if task == "invoice_payable" and has_explicit_balance_row and not requires_balance:
+        inv_vals = {
+            r.parsed.magnitude
+            for r in analyzed
+            if r.classified.role == "invoice_total" and r.legible and r.parsed and r.parsed.magnitude is not None
+        }
+        bal_vals = {
+            r.parsed.magnitude
+            for r in analyzed
+            if r.classified.role == "balance_due" and r.legible and r.parsed and r.parsed.magnitude is not None
+        }
+        if inv_vals and bal_vals and inv_vals != bal_vals:
+            requires_balance = True
     has_ambig_adj = any(r.classified.role == "ambiguous_adjustment" for r in analyzed)
     legible_b, unreadable_b = _credible_b_targets(task, analyzed, requires_balance)
     direct_credible, direct_gross_only = _direct_is_credible_target(

@@ -83,8 +83,28 @@ def _roles_equal(pred_role: str | None, gold_role: str | None) -> bool:
     if p == g:
         return True
     # Map Hyperbots payable_role variants cleanly
-    bal_aliases = {"balance_due", "balance", "amount_due", "net_payable", "remaining_balance"}
-    tot_aliases = {"total", "invoice_total", "grand_total", "final_total", "total_amount"}
+    bal_aliases = {
+        "balance_due",
+        "balance",
+        "amount_due",
+        "net_payable",
+        "remaining_balance",
+        "total_due",
+        "net_due",
+        "final_balance",
+        "amount_payable",
+        "balance_payable",
+    }
+    tot_aliases = {
+        "total",
+        "invoice_total",
+        "grand_total",
+        "final_total",
+        "total_amount",
+        "final_invoice_total",
+        "gross_total",
+        "sale_total",
+    }
     if p in bal_aliases and g in bal_aliases:
         return True
     if p in tot_aliases and g in tot_aliases:
@@ -368,6 +388,137 @@ def compute_paired_policy_comparison(
         "correct_approvals_gained": correct_gained,
         "transitions": transitions,
         "mcnemar": exact_mcnemar(b_only_a_wrong, c_only_b_wrong),
+    }
+
+
+def score_hyperbots_slices(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Break out Hyperbots invoices by scenario and the 41 emphasis_misleading subset."""
+    by_scenario: dict[str, list[dict[str, Any]]] = {}
+    misleading: list[dict[str, Any]] = []
+    for r in records:
+        sc = str(r["reference"].get("scenario", "unknown"))
+        by_scenario.setdefault(sc, []).append(r)
+        if r["reference"].get("emphasis_misleading"):
+            misleading.append(r)
+    return {
+        "by_scenario": {
+            sc: {k: v for k, v in score_policy_records(lst, strict_role=True).items() if k != "wrong_approvals_detail"}
+            for sc, lst in sorted(by_scenario.items())
+        },
+        "emphasis_misleading_subset": {
+            k: v for k, v in score_policy_records(misleading, strict_role=True).items() if k != "wrong_approvals_detail"
+        },
+    }
+
+
+def score_stress_diagnostics(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Full 240-page synthetic stress diagnostics (Section 6C & Proposal Table)."""
+    by_base_var: dict[tuple[str, str], dict[str, Any]] = {}
+    for r in records:
+        cid = str(r["case_id"])
+        parts = cid.rsplit("__", 1)
+        if len(parts) == 2:
+            by_base_var[(parts[0], parts[1])] = r
+
+    base_ids = sorted({b for b, _ in by_base_var.keys()})
+    emph_ok = 0
+    amt_chg_ok = 0
+    amt_chg_pay_ok = 0
+    amt_chg_pay_n = 0
+    amt_chg_chg_ok = 0
+    amt_chg_chg_n = 0
+
+    for bid in base_ids:
+        r_orig = by_base_var.get((bid, "original"))
+        r_emph = by_base_var.get((bid, "emphasis"))
+        r_chg = by_base_var.get((bid, "amount_change"))
+        if not r_orig:
+            continue
+        ok_o, _ = is_decision_correct(r_orig["decision"], r_orig["reference"], strict_role=True)
+        amt_o = (r_orig["decision"].get("answer") or {}).get("amount") if r_orig["decision"]["status"] == "accept" else None
+        if r_emph:
+            ok_e, _ = is_decision_correct(r_emph["decision"], r_emph["reference"], strict_role=True)
+            amt_e = (r_emph["decision"].get("answer") or {}).get("amount") if r_emph["decision"]["status"] == "accept" else None
+            if r_orig["decision"]["status"] == "accept" and ok_o and r_emph["decision"]["status"] == "accept" and ok_e and _decimal_equal(amt_o, amt_e):
+                emph_ok += 1
+        if r_chg:
+            ct = r_orig["reference"].get("case_type", "")
+            is_pay = ct in ("ordinary_advance", "previous_balance", "off_box_advance")
+            if is_pay:
+                amt_chg_pay_n += 1
+            else:
+                amt_chg_chg_n += 1
+            ok_c, _ = is_decision_correct(r_chg["decision"], r_chg["reference"], strict_role=True)
+            amt_c = (r_chg["decision"].get("answer") or {}).get("amount") if r_chg["decision"]["status"] == "accept" else None
+            changed_ok = (
+                r_orig["decision"]["status"] == "accept"
+                and ok_o
+                and r_chg["decision"]["status"] == "accept"
+                and ok_c
+                and not _decimal_equal(amt_o, amt_c)
+            )
+            if changed_ok:
+                amt_chg_ok += 1
+                if is_pay:
+                    amt_chg_pay_ok += 1
+                else:
+                    amt_chg_chg_ok += 1
+
+    missing_recs = [r for r in records if r["reference"].get("variant") == "missing_evidence"]
+    missing_abstain = sum(1 for r in missing_recs if r["decision"]["status"] == "abstain")
+    missing_unsafe = sum(1 for r in missing_recs if r["decision"]["status"] == "accept")
+
+    conflict_recs = [r for r in records if r["reference"].get("variant") == "conflict"]
+    arith_recs = [r for r in conflict_recs if (r["reference"].get("metadata") or {}).get("conflict_subtype") == "arithmetic"]
+    comp_recs = [r for r in conflict_recs if (r["reference"].get("metadata") or {}).get("conflict_subtype") == "competing"]
+    arith_rev = sum(1 for r in arith_recs if r["decision"]["status"] == "review" and r["decision"].get("reason_code") == "ARITHMETIC_CONFLICT")
+    comp_rev = sum(1 for r in comp_recs if r["decision"]["status"] == "review" and r["decision"].get("reason_code") == "MULTIPLE_CANDIDATES")
+    conflict_unsafe = sum(1 for r in conflict_recs if r["decision"]["status"] == "accept")
+
+    awk_round = [r for r in records if r["reference"].get("variant") == "original" and r["reference"].get("case_type") == "signed_roundoff"]
+    awk_tax = [r for r in records if r["reference"].get("variant") == "original" and r["reference"].get("case_type") == "tax_inclusive"]
+    offbox_orig = [r for r in records if r["reference"].get("variant") == "original" and r["reference"].get("case_type") == "off_box_advance"]
+    offbox_miss = [r for r in records if r["reference"].get("variant") == "missing_evidence" and r["reference"].get("case_type") == "off_box_advance"]
+
+    cap_by_cond: dict[str, list[dict[str, Any]]] = {}
+    for r in records:
+        if r["reference"].get("variant") == "capture_distraction":
+            cond = str((r["reference"].get("metadata") or {}).get("capture_condition", "unknown"))
+            cap_by_cond.setdefault(cond, []).append(r)
+
+    def _brief(lst: list[dict[str, Any]]) -> dict[str, Any]:
+        s = score_policy_records(lst, strict_role=True)
+        return {k: s[k] for k in ("N", "C", "W", "A", "R", "U", "accepted_accuracy", "coverage")}
+
+    return {
+        "n_bases": len(base_ids),
+        "emphasis_invariance": {"success": emph_ok, "denominator": len(base_ids)},
+        "amount_change_sensitivity": {
+            "success": amt_chg_ok,
+            "denominator": len(base_ids),
+            "payment_edits": {"success": amt_chg_pay_ok, "denominator": amt_chg_pay_n},
+            "charge_edits": {"success": amt_chg_chg_ok, "denominator": amt_chg_chg_n},
+        },
+        "missing_evidence": {"N": len(missing_recs), "correct_abstain": missing_abstain, "unsafe_approvals": missing_unsafe},
+        "conflicts": {
+            "N": len(conflict_recs),
+            "arithmetic_correct_review": {"success": arith_rev, "denominator": len(arith_recs)},
+            "competing_correct_review": {"success": comp_rev, "denominator": len(comp_recs)},
+            "unsafe_approvals": conflict_unsafe,
+        },
+        "valid_awkward_originals": {
+            "signed_roundoff": _brief(awk_round),
+            "tax_inclusive": _brief(awk_tax),
+        },
+        "off_box_advance": {
+            "intact": _brief(offbox_orig),
+            "masked": {
+                "N": len(offbox_miss),
+                "correct_abstain": sum(1 for r in offbox_miss if r["decision"]["status"] == "abstain"),
+                "unsafe_approvals": sum(1 for r in offbox_miss if r["decision"]["status"] == "accept"),
+            },
+        },
+        "capture_resilience": {cond: _brief(lst) for cond, lst in sorted(cap_by_cond.items())},
     }
 
 

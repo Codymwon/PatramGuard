@@ -24,15 +24,18 @@ from patramguard.metrics import (
     compute_paired_policy_comparison,
     generate_tradeoff_and_risk_plots,
     is_decision_correct,
+    paired_cluster_bootstrap_ci,
+    score_hyperbots_slices,
     score_policy_records,
     score_role_swap_pairs,
+    score_stress_diagnostics,
     write_csv_rows,
 )
-from patramguard.photos import validate_photos_manifest
+from patramguard.photos import score_photo_retake_workflow, validate_photos_manifest
 from patramguard.pipeline import evaluate_policies_for_image
 from patramguard.readers.fixture import FixtureReader, build_default_smoke_fixtures
 from patramguard.readers.image_io import image_sha256, load_sanitized_image
-from patramguard.risk import RiskModelArtifact
+from patramguard.risk import RiskModelArtifact, compute_sharpness, sweep_risk_curve
 from patramguard.stress import (
     build_smoke_specs,
     generate_dev_and_pilot_specs,
@@ -402,9 +405,21 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
         return recs, {"suite": "stress", "seed": seed, "count": len(recs)}
     if suite_name == "roles":
         m_path = Path(cfg.get("manifests", {}).get("roles", "data/manifests/roles.json"))
+        seed = int(cfg.get("seed", 24122026))
         if not m_path.exists():
-            raise FileNotFoundError(f"Role-swap manifest missing: {m_path}. Run patramguard.challenges --make-role-pairs first.")
+            from patramguard.challenges import generate_role_swap_suite
+
+            generate_role_swap_suite(Path("work/roles"), m_path, n_pairs=40, seed=seed)
         m = json.loads(m_path.read_text(encoding="utf-8"))
+        # Recreate deterministic PNGs from seed on a clean clone if work/roles/ is absent
+        if m["cases"] and not Path(m["cases"][0]["image_path"]).exists():
+            from patramguard.challenges import generate_role_swap_suite
+
+            expected_hash = m.get("manifest_hash")
+            regen = generate_role_swap_suite(Path("work/roles"), m_path, n_pairs=40, seed=seed)
+            if expected_hash and regen.get("manifest_hash") != expected_hash:
+                raise ValueError("Regenerated roles manifest hash mismatch against pinned manifest!")
+            m = regen
         recs = []
         for c in m["cases"]:
             img = load_sanitized_image(Path(c["image_path"]))
@@ -467,7 +482,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out)
-    if args.fresh and (out_dir / "run_manifest.json").exists():
+    if args.fresh and ((out_dir / "run_manifest.json").exists() or (out_dir / "audit.json").exists()):
         print(
             f"Error: --fresh refuses to overwrite existing completed run at {out_dir}. Choose a new output path.",
             file=sys.stderr,
@@ -561,15 +576,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
         audit_records: list[dict[str, Any]] = []
+        cap_effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
+        total_audit = len(split_data["cases"])
         for idx, c in enumerate(split_data["cases"]):
             rng = random.Random(int(c["case_seed"]))
+            conflict_kind = "none"
+            if c["variant"] == "conflict":
+                conflict_kind = "competing" if (idx % 3 == 0) else "arithmetic"
+            cap_eff = cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none"
             items, rows_spec, exp_act, vis, exp_role, amt_null, reason = _make_base_invoice_rows(
                 rng,
                 c["case_type"],
                 idx,
                 emphasize_wrong=(c["variant"] == "emphasis"),
                 hide_target=(c["variant"] == "missing_evidence"),
-                conflict_kind=("arithmetic" if c["variant"] == "conflict" else "none"),
+                conflict_kind=conflict_kind,  # type: ignore[arg-type]
             )
             inv_spec = InvoiceSpec(
                 case_id=c["case_id"],
@@ -590,6 +611,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 expected_role=exp_role,
                 amount_or_null=amt_null,
                 audit_reason=reason,
+                capture_effect=cap_eff,  # type: ignore[arg-type]
             )
             img, _ = render_invoice(inv_spec)
             pix = project_pixel_only({"image": img}, "invoice_payable")
@@ -617,6 +639,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 }
             )
             archiver.append_local_trace("audit_traces.jsonl", {"case_id": c["case_id"], "decision": dec, "lat_a": trace.latency_direct_sec, "lat_b": trace.latency_rows_sec})
+            if (idx + 1) % 25 == 0 or (idx + 1) == total_audit:
+                c_so_far = sum(1 for r in audit_records if r["status"] == "accept" and r["correct"])
+                w_so_far = sum(1 for r in audit_records if r["status"] == "accept" and not r["correct"])
+                print(f"  [audit] {idx + 1}/{total_audit} done (C={c_so_far}, W={w_so_far})", flush=True)
 
         audit_summary = evaluate_locked_audit(
             selected_policy=sel_pol,
@@ -667,21 +693,30 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     all_metrics: dict[str, Any] = {}
+    suite_metas: dict[str, Any] = {}
     summary_rows: list[dict[str, Any]] = []
     all_failures: list[dict[str, Any]] = []
     all_decisions_jsonl: list[dict[str, Any]] = []
     ev_checks_jsonl: list[dict[str, Any]] = []
     role_pairs_rows: list[dict[str, Any]] = []
+    photo_pairs_rows: list[dict[str, Any]] = []
+    paired_transition_rows: list[dict[str, Any]] = []
+    risk_curve_rows: list[dict[str, Any]] = []
+    saved_suite_records: dict[str, dict[Policy, list[dict[str, Any]]]] = {}
+    total_raw_calls = 0
 
     for sname in target_suites:
         cases, smeta = _load_suite_cases(sname, cfg)
+        suite_metas[sname] = {k: v for k, v in smeta.items() if k != "pairs"}
         pols_for_suite: list[Policy] = list(base_policies)
         if sname != "receipts":
             pols_for_suite.extend(ext_policies)
         recs_by_pol: dict[Policy, list[dict[str, Any]]] = {p: [] for p in pols_for_suite}
+        b3_risk_points: list[tuple[float, float, int]] = []
         strict = sname != "receipts"
 
-        for rec in cases:
+        print(f"[evaluate] Starting suite={sname} (N={len(cases)}, policies={pols_for_suite})", flush=True)
+        for idx_c, rec in enumerate(cases, start=1):
             pix = project_pixel_only({"image": rec["image"]}, rec["task"])
             decs, trace, ev_res, risk_res = evaluate_policies_for_image(
                 pix.image,
@@ -696,6 +731,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 risk_threshold=cfg.get("risk_threshold"),
                 policy_hash=cfg.get("policy_hash", "dev"),
             )
+            total_raw_calls += trace.raw_calls + (ev_res.raw_calls if ev_res else 0)
             archiver.append_local_trace(
                 f"raw_{sname}.jsonl",
                 {
@@ -704,10 +740,24 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "rows_raw": trace.rows_raw,
                     "lat_a": trace.latency_direct_sec,
                     "lat_b": trace.latency_rows_sec,
+                    "token_stats": trace.token_stats,
                 },
             )
             if ev_res is not None:
                 ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"], **ev_res.model_dump()})
+
+            # Collect B3R risk-curve & sharpness-baseline data on B3-accepted invoices
+            if sname != "receipts" and "B3" in decs and decs["B3"].status == "accept":
+                ok_b3, _ = is_decision_correct(decs["B3"].to_public_dict(), rec["reference"], strict_role=True)
+                sharp = compute_sharpness(pix.image)
+                rscore = (
+                    float(risk_res.risk_score)
+                    if (risk_res is not None and risk_res.available and risk_res.risk_score is not None)
+                    else None
+                )
+                if rscore is not None:
+                    b3_risk_points.append((rscore, -sharp, 0 if ok_b3 else 1))
+
             for p in pols_for_suite:
                 d_dict = decs[p].to_public_dict()
                 st_calls = (1 if p in ("B0", "B0C") else 2) + decs[p].extra_calls
@@ -720,6 +770,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     {
                         "suite": sname,
                         "case_id": rec["case_id"],
+                        "source_id": rec.get("source_id", rec["case_id"]),
+                        "base_id": rec.get("base_id"),
                         "policy": p,
                         "decision": d_dict,
                         "reference": rec["reference"],
@@ -729,6 +781,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"], **d_dict})
 
+            if idx_c % 20 == 0 or idx_c == len(cases):
+                print(f"  [{sname}] {idx_c}/{len(cases)} done (raw_calls={total_raw_calls})", flush=True)
+
+        saved_suite_records[sname] = recs_by_pol
         suite_scores = {p: score_policy_records(recs_by_pol[p], strict_role=strict) for p in pols_for_suite}
         all_metrics[sname] = suite_scores
         for p, sc in suite_scores.items():
@@ -737,11 +793,90 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             all_failures.extend({"suite": sname, **f} for f in sc["wrong_approvals_detail"])
 
-        if sname == "roles" and "B3" in recs_by_pol:
-            dec_map = {r["case_id"]: r["decision"] for r in recs_by_pol["B3"]}
-            rp_score = score_role_swap_pairs(smeta["pairs"], dec_map)
-            all_metrics["roles_paired_B3"] = {k: v for k, v in rp_score.items() if k != "per_pair_rows"}
-            role_pairs_rows = rp_score["per_pair_rows"]
+        # B0 vs B3 paired comparison + exact McNemar
+        if "B0" in recs_by_pol and "B3" in recs_by_pol:
+            cmp_03 = compute_paired_policy_comparison(recs_by_pol["B0"], recs_by_pol["B3"], strict_role=strict)
+            all_metrics[f"{sname}__paired_B0_vs_B3"] = cmp_03
+            for tk, tv in cmp_03["transitions"].items():
+                paired_transition_rows.append({"suite": sname, "comparison": "B0_vs_B3", "transition": tk, "count": tv})
+
+        # Suite-specific paper slices
+        if sname in ("invoices", "invoices_blur"):
+            all_metrics[f"{sname}__slices"] = {
+                p: score_hyperbots_slices(recs_by_pol[p]) for p in pols_for_suite
+            }
+        if sname == "stress":
+            all_metrics["stress__diagnostics"] = {
+                p: score_stress_diagnostics(recs_by_pol[p]) for p in pols_for_suite
+            }
+            if "B0" in recs_by_pol and "B3" in recs_by_pol:
+                clusters_w: dict[str, list[tuple[int, int]]] = {}
+                b0_map = {r["case_id"]: r for r in recs_by_pol["B0"]}
+                for r3 in recs_by_pol["B3"]:
+                    r0 = b0_map[r3["case_id"]]
+                    bid = str(r3.get("base_id") or r3["case_id"])
+                    ok0, _ = is_decision_correct(r0["decision"], r0["reference"], strict_role=True)
+                    ok3, _ = is_decision_correct(r3["decision"], r3["reference"], strict_role=True)
+                    w0 = 1 if (r0["decision"]["status"] == "accept" and not ok0) else 0
+                    w3 = 1 if (r3["decision"]["status"] == "accept" and not ok3) else 0
+                    clusters_w.setdefault(bid, []).append((w0, w3))
+                all_metrics["stress__bootstrap_wrong_diff_B3_minus_B0"] = paired_cluster_bootstrap_ci(
+                    clusters_w, n_boot=2000, seed=int(cfg.get("seed", 24122026))
+                )
+        if sname == "roles":
+            for p in pols_for_suite:
+                dec_map = {r["case_id"]: r["decision"] for r in recs_by_pol[p]}
+                rp_score = score_role_swap_pairs(smeta["pairs"], dec_map)
+                all_metrics[f"roles__paired_{p}"] = {k: v for k, v in rp_score.items() if k != "per_pair_rows"}
+                if p == "B3":
+                    role_pairs_rows = rp_score["per_pair_rows"]
+        if sname == "photos":
+            for p in pols_for_suite:
+                by_sheet: dict[str, dict[str, Any]] = {}
+                for r in recs_by_pol[p]:
+                    sid = str(r["reference"]["sheet_id"])
+                    vw = str(r["reference"]["view"])
+                    ok_v, _ = is_decision_correct(r["decision"], r["reference"], strict_role=True)
+                    by_sheet.setdefault(sid, {"sheet_id": sid, "intrinsically_unsafe": r["reference"]["intrinsically_unsafe"]})
+                    by_sheet[sid][f"{vw}_status"] = r["decision"]["status"]
+                    by_sheet[sid][f"{vw}_correct"] = ok_v
+                    by_sheet[sid][f"{vw}_reason"] = r["decision"]["reason_code"]
+                paired_list = list(by_sheet.values())
+                all_metrics[f"photos__retake_{p}"] = score_photo_retake_workflow(paired_list)
+                if p == "B3":
+                    photo_pairs_rows = paired_list
+        if b3_risk_points and "B3" in suite_scores:
+            base_r = suite_scores["B3"]["R"]
+            base_u = suite_scores["B3"]["U"]
+            curve_r = sweep_risk_curve(
+                [x[0] for x in b3_risk_points],
+                [x[2] for x in b3_risk_points],
+                total_n=len(cases),
+                base_r=base_r,
+                base_u=base_u,
+            )
+            for pt in curve_r:
+                risk_curve_rows.append({"suite": sname, "ranker": "B3R", **pt})
+            curve_s = sweep_risk_curve(
+                [x[1] for x in b3_risk_points],
+                [x[2] for x in b3_risk_points],
+                total_n=len(cases),
+                base_r=base_r,
+                base_u=base_u,
+            )
+            for pt in curve_s:
+                risk_curve_rows.append({"suite": sname, "ranker": "sharpness_baseline", **pt})
+
+    # Paired clean -> blur transitions on Hyperbots invoices
+    if "invoices" in saved_suite_records and "invoices_blur" in saved_suite_records:
+        for p in base_policies:
+            if p in saved_suite_records["invoices"] and p in saved_suite_records["invoices_blur"]:
+                clean_remapped = [{**r, "case_id": r["source_id"]} for r in saved_suite_records["invoices"][p]]
+                blur_remapped = [{**r, "case_id": r["source_id"]} for r in saved_suite_records["invoices_blur"][p]]
+                cmp_cb = compute_paired_policy_comparison(clean_remapped, blur_remapped, strict_role=True)
+                all_metrics[f"clean_vs_blur__{p}"] = cmp_cb
+                for tk, tv in cmp_cb["transitions"].items():
+                    paired_transition_rows.append({"suite": "invoices_clean_vs_blur", "comparison": p, "transition": tk, "count": tv})
 
     (out_dir / "metrics.json").write_text(json.dumps(all_metrics, indent=2) + "\n", encoding="utf-8")
     (out_dir / "decisions.jsonl").write_text(
@@ -753,6 +888,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     write_csv_rows(out_dir / "policy_delta.csv", summary_rows)
     write_csv_rows(out_dir / "failures.csv", all_failures)
     write_csv_rows(out_dir / "role_pairs.csv", role_pairs_rows)
+    write_csv_rows(out_dir / "photo_pairs.csv", photo_pairs_rows)
+    write_csv_rows(out_dir / "paired_transitions.csv", paired_transition_rows)
+    write_csv_rows(out_dir / "risk_curve.csv", risk_curve_rows)
     generate_tradeoff_and_risk_plots(summary_rows, out_dir)
     manifest = {
         "suite": args.suite,
@@ -760,6 +898,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         "run_id": archiver.run_id,
         "target_suites": target_suites,
         "config_sha256": sha256_file(cfg_path),
+        "total_raw_calls": total_raw_calls,
+        "suite_metas": suite_metas,
     }
     (out_dir / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for p_file in sorted(out_dir.glob("*")):
@@ -771,7 +911,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         run_status="complete",
         metrics=all_metrics,
         config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
-        note=f"Completed Patram evaluation for suite={args.suite}",
+        model_info={"model": cfg.get("model"), "datasets": cfg.get("datasets"), "suite_metas": suite_metas},
+        cost_latency={"total_raw_calls": total_raw_calls, "n_suites": len(target_suites)},
+        policies={
+            "enabled_base": base_policies,
+            "enabled_advanced": ext_policies,
+            "b0c_available": bool(cfg.get("b0c_available", False)),
+            "b3e_enabled": bool(cfg.get("b3e", {}).get("enabled", False)),
+        },
+        note=f"Completed Patram evaluation for suite={args.suite} (raw_calls={total_raw_calls})",
         log_milestone=True,
         inspect_torch=True,
     )
