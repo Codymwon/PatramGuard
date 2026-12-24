@@ -1,0 +1,215 @@
+suite,case_id,policy,failure_category,expected_action,expected_role,expected_amount,predicted_status,predicted_role,predicted_amount,predicted_label,reason_code
+invoices,tot-0033,B0,wrong_role,accept,total,3563.06,accept,balance_due,3563.06,Amount Due,DIRECT_FOUND
+invoices,tot-0037,B0,wrong_role,accept,total,14771.28,accept,balance_due,14771.28,Amount Due,DIRECT_FOUND
+invoices,tot-0075,B0,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,DIRECT_FOUND
+invoices,tot-0083,B0,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,DIRECT_FOUND
+invoices,tot-0093,B0,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,DIRECT_FOUND
+invoices,tot-0097,B0,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,DIRECT_FOUND
+invoices,tot-0103,B0,wrong_role,accept,total,27088.28,accept,balance_due,27088.28,Amount Due,DIRECT_FOUND
+invoices,tot-0107,B0,wrong_role,accept,total,3175.04,accept,balance_due,3175.04,Total Due,DIRECT_FOUND
+invoices,tot-0111,B0,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,DIRECT_FOUND
+invoices,tot-0075,B1,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,AMOUNT_AGREEMENT
+invoices,tot-0083,B1,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,AMOUNT_AGREEMENT
+invoices,tot-0093,B1,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,AMOUNT_AGREEMENT
+invoices,tot-0097,B1,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,AMOUNT_AGREEMENT
+invoices,tot-0111,B1,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,AMOUNT_AGREEMENT
+invoices,tot-0075,B2,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,FIELD_AGREEMENT
+invoices,tot-0083,B2,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,FIELD_AGREEMENT
+invoices,tot-0093,B2,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,FIELD_AGREEMENT
+invoices,tot-0097,B2,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,FIELD_AGREEMENT
+invoices,tot-0111,B2,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,FIELD_AGREEMENT
+invoices,tot-0075,B3,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,VERIFIED_BALANCE
+invoices,tot-0083,B3,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,VERIFIED_BALANCE
+invoices,tot-0093,B3,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,VERIFIED_BALANCE
+invoices,tot-0097,B3,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,VERIFIED_BALANCE
+invoices,tot-0111,B3,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,VERIFIED_BALANCE
+invoices_blur,tot-0033__blur,B0,wrong_role,accept,total,3563.06,accept,balance_due,3563.06,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0037__blur,B0,wrong_role,accept,total,14771.28,accept,balance_due,14771.28,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0045__blur,B0,wrong_role,accept,total,1907.62,accept,balance_due,1907.62,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0075__blur,B0,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,DIRECT_FOUND
+invoices_blur,tot-0083__blur,B0,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0093__blur,B0,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0097__blur,B0,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0103__blur,B0,wrong_role,accept,total,27088.28,accept,balance_due,27088.28,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0107__blur,B0,wrong_role,accept,total,3175.04,accept,balance_due,3175.04,Total Due,DIRECT_FOUND
+invoices_blur,tot-0111__blur,B0,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,DIRECT_FOUND
+invoices_blur,tot-0075__blur,B1,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0083__blur,B1,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0093__blur,B1,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0097__blur,B1,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0103__blur,B1,wrong_role,accept,total,27088.28,accept,balance_due,27088.28,Amount Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0107__blur,B1,wrong_role,accept,total,3175.04,accept,balance_due,3175.04,Total Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0111__blur,B1,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,AMOUNT_AGREEMENT
+invoices_blur,tot-0075__blur,B2,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,FIELD_AGREEMENT
+invoices_blur,tot-0083__blur,B2,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,FIELD_AGREEMENT
+invoices_blur,tot-0093__blur,B2,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,FIELD_AGREEMENT
+invoices_blur,tot-0097__blur,B2,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,FIELD_AGREEMENT
+invoices_blur,tot-0103__blur,B2,wrong_role,accept,total,27088.28,accept,balance_due,27088.28,Amount Due,FIELD_AGREEMENT
+invoices_blur,tot-0107__blur,B2,wrong_role,accept,total,3175.04,accept,balance_due,3175.04,Total Due,FIELD_AGREEMENT
+invoices_blur,tot-0111__blur,B2,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,FIELD_AGREEMENT
+invoices_blur,tot-0075__blur,B3,wrong_role,accept,total,29445.04,accept,balance_due,29445.04,Total Due,VERIFIED_BALANCE
+invoices_blur,tot-0083__blur,B3,wrong_role,accept,total,3513.57,accept,balance_due,3513.57,Amount Due,VERIFIED_BALANCE
+invoices_blur,tot-0093__blur,B3,wrong_role,accept,total,10174.85,accept,balance_due,10174.85,Amount Due,VERIFIED_BALANCE
+invoices_blur,tot-0097__blur,B3,wrong_role,accept,total,3558.17,accept,balance_due,3558.17,Amount Due,VERIFIED_BALANCE
+invoices_blur,tot-0103__blur,B3,wrong_role,accept,total,27088.28,accept,balance_due,27088.28,Amount Due,VERIFIED_BALANCE
+invoices_blur,tot-0111__blur,B3,wrong_role,accept,total,4008.45,accept,balance_due,4008.45,Amount Due,VERIFIED_BALANCE
+receipts,X51006619782,B0,wrong_amount,accept,,4.70,accept,sale_total,4.69,Total Sales (Inclusive GST) RM,DIRECT_FOUND
+receipts,X51006619564,B0,wrong_amount,accept,,85.45,accept,sale_total,85.44,Total Sales (Inclusive GST) RM,DIRECT_FOUND
+receipts,X51008099100,B0,wrong_amount,accept,,46.90,accept,sale_total,46.89,Total:,DIRECT_FOUND
+receipts,X51005230648,B0,wrong_amount,accept,,6.35,accept,sale_total,6.00,Total,DIRECT_FOUND
+receipts,X51007231364,B0,wrong_amount,accept,,32.25,accept,sale_total,1.83,TOTAL INCLUDES 6% GST,DIRECT_FOUND
+receipts,X51005230616,B0,wrong_amount,accept,,38.90,accept,sale_total,2.20,TOTAL INCLUDES 6% GST,DIRECT_FOUND
+receipts,X51005745298,B0,wrong_amount,accept,,4.00,accept,sale_total,3.99,Total Sales (Inclusive GST) RM,DIRECT_FOUND
+receipts,X51005268408,B0,wrong_amount,accept,,169.80,accept,sale_total,169.78,Total Sales (Inclusive GST) RM,DIRECT_FOUND
+receipts,X51006327960,B0,wrong_amount,accept,,9.90,accept,sale_total,40.10,Change,DIRECT_FOUND
+receipts,X51006619782,B1,wrong_amount,accept,,4.70,accept,sale_total,4.69,Total Sales (Inclusive GST) RM,AMOUNT_AGREEMENT
+receipts,X51006619564,B1,wrong_amount,accept,,85.45,accept,sale_total,85.44,Total Sales (Inclusive GST) RM,AMOUNT_AGREEMENT
+receipts,X51008099100,B1,wrong_amount,accept,,46.90,accept,sale_total,46.89,Total:,AMOUNT_AGREEMENT
+receipts,X51007231364,B1,wrong_amount,accept,,32.25,accept,sale_total,1.83,TOTAL INCLUDES 6% GST,AMOUNT_AGREEMENT
+receipts,X51005230616,B1,wrong_amount,accept,,38.90,accept,sale_total,2.20,TOTAL INCLUDES 6% GST,AMOUNT_AGREEMENT
+receipts,X51005745298,B1,wrong_amount,accept,,4.00,accept,sale_total,3.99,Total Sales (Inclusive GST) RM,AMOUNT_AGREEMENT
+receipts,X51005268408,B1,wrong_amount,accept,,169.80,accept,sale_total,169.78,Total Sales (Inclusive GST) RM,AMOUNT_AGREEMENT
+receipts,X51006327960,B1,wrong_amount,accept,,9.90,accept,sale_total,40.10,Change,AMOUNT_AGREEMENT
+receipts,X51008099100,B2,wrong_amount,accept,,46.90,accept,sale_total,46.89,Total:,FIELD_AGREEMENT
+receipts,X51008099100,B3,wrong_amount,accept,,46.90,accept,sale_total,46.89,Total:,VERIFIED_TOTAL
+stress,stress_L01_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,7754.00,Net payable now,DIRECT_FOUND
+stress,stress_L01_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,4151.00,Invoice total,DIRECT_FOUND
+stress,stress_L01_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,13600.00,Total invoice value,DIRECT_FOUND
+stress,stress_L01_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10158.00,Balance due,DIRECT_FOUND
+stress,stress_L01_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,5910.00,Balance due,DIRECT_FOUND
+stress,stress_L02_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,4226.00,Balance due,DIRECT_FOUND
+stress,stress_L02_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,17600.00,Grand total,DIRECT_FOUND
+stress,stress_L02_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,14460.00,Final price (incl. GST),DIRECT_FOUND
+stress,stress_L02_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,15610.00,Amount payable,DIRECT_FOUND
+stress,stress_L02_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,25854.00,Balance due,DIRECT_FOUND
+stress,stress_L03_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,4110.00,Balance due,DIRECT_FOUND
+stress,stress_L03_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,13651.00,Invoice total,DIRECT_FOUND
+stress,stress_L03_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,16320.00,Total invoice value,DIRECT_FOUND
+stress,stress_L03_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,7126.00,Balance due,DIRECT_FOUND
+stress,stress_L03_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,15130.00,Balance due,DIRECT_FOUND
+stress,stress_L04_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,14310.00,Net payable now,DIRECT_FOUND
+stress,stress_L04_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,9150.00,Invoice total,DIRECT_FOUND
+stress,stress_L04_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,16230.00,Final price (incl. GST),DIRECT_FOUND
+stress,stress_L04_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,8930.00,Amount payable,DIRECT_FOUND
+stress,stress_L04_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,18918.00,Balance due,DIRECT_FOUND
+stress,stress_L05_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,6088.00,Balance due,DIRECT_FOUND
+stress,stress_L05_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,24201.00,Grand total,DIRECT_FOUND
+stress,stress_L05_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,31452.00,Final price (incl. GST),DIRECT_FOUND
+stress,stress_L05_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,6164.00,Balance due,DIRECT_FOUND
+stress,stress_L05_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,13668.00,Balance due,DIRECT_FOUND
+stress,stress_L06_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10250.00,Net payable now,DIRECT_FOUND
+stress,stress_L06_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,18550.00,Invoice total,DIRECT_FOUND
+stress,stress_L06_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,10608.00,Total invoice value,DIRECT_FOUND
+stress,stress_L06_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,31728.00,Balance due,DIRECT_FOUND
+stress,stress_L06_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,11140.00,Balance due,DIRECT_FOUND
+stress,stress_L07_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,8330.00,Balance due,DIRECT_FOUND
+stress,stress_L07_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,8001.00,Grand total,DIRECT_FOUND
+stress,stress_L07_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,10684.00,Final price (incl. GST),DIRECT_FOUND
+stress,stress_L07_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10070.00,Amount payable,DIRECT_FOUND
+stress,stress_L07_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,11094.00,Balance due,DIRECT_FOUND
+stress,stress_L08_ordinary_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,26420.00,Balance due,DIRECT_FOUND
+stress,stress_L08_signed_roundoff__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,14650.00,Invoice total,DIRECT_FOUND
+stress,stress_L08_tax_inclusive__conflict,B0,unsafe_approval_on_review,review,total,,accept,total,4624.00,Total invoice value,DIRECT_FOUND
+stress,stress_L08_previous_balance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,20970.00,Balance due,DIRECT_FOUND
+stress,stress_L08_off_box_advance__conflict,B0,unsafe_approval_on_review,review,balance_due,,accept,balance_due,20340.00,Balance due,DIRECT_FOUND
+stress,stress_L01_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,7754.00,Net payable now,AMOUNT_AGREEMENT
+stress,stress_L01_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,4151.00,Invoice total,AMOUNT_AGREEMENT
+stress,stress_L01_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10158.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L01_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,5910.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L02_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,4226.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L02_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,17600.00,Grand total,AMOUNT_AGREEMENT
+stress,stress_L02_tax_inclusive__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,14460.00,Final price (incl. GST),AMOUNT_AGREEMENT
+stress,stress_L02_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,15610.00,Amount payable,AMOUNT_AGREEMENT
+stress,stress_L02_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,25854.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L03_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,4110.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L03_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,13651.00,Invoice total,AMOUNT_AGREEMENT
+stress,stress_L03_tax_inclusive__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,16320.00,Total invoice value,AMOUNT_AGREEMENT
+stress,stress_L03_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,7126.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L03_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,15130.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L04_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,14310.00,Net payable now,AMOUNT_AGREEMENT
+stress,stress_L04_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,9150.00,Invoice total,AMOUNT_AGREEMENT
+stress,stress_L04_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,8930.00,Amount payable,AMOUNT_AGREEMENT
+stress,stress_L04_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,18918.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L05_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,6088.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L05_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,24201.00,Grand total,AMOUNT_AGREEMENT
+stress,stress_L05_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,6164.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L05_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,13668.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L06_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10250.00,Net payable now,AMOUNT_AGREEMENT
+stress,stress_L06_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,18550.00,Invoice total,AMOUNT_AGREEMENT
+stress,stress_L06_tax_inclusive__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,10608.00,Total invoice value,AMOUNT_AGREEMENT
+stress,stress_L06_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,31728.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L06_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,11140.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L07_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,8330.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L07_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,8001.00,Grand total,AMOUNT_AGREEMENT
+stress,stress_L07_tax_inclusive__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,10684.00,Final price (incl. GST),AMOUNT_AGREEMENT
+stress,stress_L07_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10070.00,Amount payable,AMOUNT_AGREEMENT
+stress,stress_L07_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,11094.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L08_ordinary_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,26420.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L08_signed_roundoff__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,14650.00,Invoice total,AMOUNT_AGREEMENT
+stress,stress_L08_tax_inclusive__conflict,B1,unsafe_approval_on_review,review,total,,accept,total,4624.00,Total invoice value,AMOUNT_AGREEMENT
+stress,stress_L08_previous_balance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,20970.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L08_off_box_advance__conflict,B1,unsafe_approval_on_review,review,balance_due,,accept,balance_due,20340.00,Balance due,AMOUNT_AGREEMENT
+stress,stress_L01_signed_roundoff__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,4151.00,Invoice total,FIELD_AGREEMENT
+stress,stress_L01_previous_balance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,10158.00,Balance due,FIELD_AGREEMENT
+stress,stress_L01_off_box_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,5910.00,Balance due,FIELD_AGREEMENT
+stress,stress_L02_ordinary_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,4226.00,Balance due,FIELD_AGREEMENT
+stress,stress_L02_tax_inclusive__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,14460.00,Final price (incl. GST),FIELD_AGREEMENT
+stress,stress_L02_off_box_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,25854.00,Balance due,FIELD_AGREEMENT
+stress,stress_L03_ordinary_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,4110.00,Balance due,FIELD_AGREEMENT
+stress,stress_L03_signed_roundoff__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,13651.00,Invoice total,FIELD_AGREEMENT
+stress,stress_L03_previous_balance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,7126.00,Balance due,FIELD_AGREEMENT
+stress,stress_L04_signed_roundoff__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,9150.00,Invoice total,FIELD_AGREEMENT
+stress,stress_L04_off_box_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,18918.00,Balance due,FIELD_AGREEMENT
+stress,stress_L05_ordinary_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,6088.00,Balance due,FIELD_AGREEMENT
+stress,stress_L05_previous_balance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,6164.00,Balance due,FIELD_AGREEMENT
+stress,stress_L06_signed_roundoff__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,18550.00,Invoice total,FIELD_AGREEMENT
+stress,stress_L06_previous_balance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,31728.00,Balance due,FIELD_AGREEMENT
+stress,stress_L06_off_box_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,11140.00,Balance due,FIELD_AGREEMENT
+stress,stress_L07_ordinary_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,8330.00,Balance due,FIELD_AGREEMENT
+stress,stress_L07_tax_inclusive__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,10684.00,Final price (incl. GST),FIELD_AGREEMENT
+stress,stress_L07_off_box_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,11094.00,Balance due,FIELD_AGREEMENT
+stress,stress_L08_ordinary_advance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,26420.00,Balance due,FIELD_AGREEMENT
+stress,stress_L08_signed_roundoff__conflict,B2,unsafe_approval_on_review,review,total,,accept,total,14650.00,Invoice total,FIELD_AGREEMENT
+stress,stress_L08_previous_balance__conflict,B2,unsafe_approval_on_review,review,balance_due,,accept,balance_due,20970.00,Balance due,FIELD_AGREEMENT
+photos,photo_S11_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,15020.00,Balance due,DIRECT_FOUND
+photos,photo_S11_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,15020.00,Balance due,DIRECT_FOUND
+photos,photo_S13_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,18740.00,Balance due,DIRECT_FOUND
+photos,photo_S13_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,18740.00,Balance due,DIRECT_FOUND
+photos,photo_S15_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,22460.00,Balance due,DIRECT_FOUND
+photos,photo_S15_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,22460.00,Balance due,DIRECT_FOUND
+photos,photo_S17_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,13840.00,Balance due,DIRECT_FOUND
+photos,photo_S17_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,12840.00,Balance due,DIRECT_FOUND
+photos,photo_S19_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,16560.00,Balance due,DIRECT_FOUND
+photos,photo_S19_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,16560.00,Balance due,DIRECT_FOUND
+photos,photo_S27_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,16060.00,Balance due,DIRECT_FOUND
+photos,photo_S27_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,16060.00,Balance due,DIRECT_FOUND
+photos,photo_S29_difficult,B0,unsafe_approval_on_review,review,,,accept,balance_due,19580.00,Balance due,DIRECT_FOUND
+photos,photo_S29_guided,B0,unsafe_approval_on_review,review,,,accept,balance_due,19580.00,Balance due,DIRECT_FOUND
+photos,photo_S11_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,15020.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S11_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,15020.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S13_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,18740.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S13_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,18740.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S15_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,22460.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S15_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,22460.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S17_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,13840.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S17_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,12840.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S19_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,16560.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S19_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,16560.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S27_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,16060.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S27_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,16060.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S29_difficult,B1,unsafe_approval_on_review,review,,,accept,balance_due,19580.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S29_guided,B1,unsafe_approval_on_review,review,,,accept,balance_due,19580.00,Balance due,AMOUNT_AGREEMENT
+photos,photo_S11_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,15020.00,Balance due,FIELD_AGREEMENT
+photos,photo_S11_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,15020.00,Balance due,FIELD_AGREEMENT
+photos,photo_S13_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,18740.00,Balance due,FIELD_AGREEMENT
+photos,photo_S13_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,18740.00,Balance due,FIELD_AGREEMENT
+photos,photo_S15_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,22460.00,Balance due,FIELD_AGREEMENT
+photos,photo_S15_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,22460.00,Balance due,FIELD_AGREEMENT
+photos,photo_S17_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,13840.00,Balance due,FIELD_AGREEMENT
+photos,photo_S17_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,12840.00,Balance due,FIELD_AGREEMENT
+photos,photo_S19_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,16560.00,Balance due,FIELD_AGREEMENT
+photos,photo_S19_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,16560.00,Balance due,FIELD_AGREEMENT
+photos,photo_S27_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,16060.00,Balance due,FIELD_AGREEMENT
+photos,photo_S27_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,16060.00,Balance due,FIELD_AGREEMENT
+photos,photo_S29_difficult,B2,unsafe_approval_on_review,review,,,accept,balance_due,19580.00,Balance due,FIELD_AGREEMENT
+photos,photo_S29_guided,B2,unsafe_approval_on_review,review,,,accept,balance_due,19580.00,Balance due,FIELD_AGREEMENT

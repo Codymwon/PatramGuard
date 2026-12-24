@@ -1,0 +1,32 @@
+diff --git a/paper_artifacts/EXPERIMENT_LOG.md b/paper_artifacts/EXPERIMENT_LOG.md
+index 71b440c..342477b 100644
+--- a/paper_artifacts/EXPERIMENT_LOG.md
++++ b/paper_artifacts/EXPERIMENT_LOG.md
+@@ -94,3 +94,17 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
+ - **Command:** `python scripts/process_phone_drive.py`
+ - **Note:** Finalized & T41-validated audited phone manifest `data/manifests/photos.json` (14 sheets / 28 Samsung Galaxy S23 captures: 14 `accept` incl. `S03`/`S09` accidental pen-noise, 14 unsafe `review`); packaged `work/PatramGuard_phone_sanitised_28.zip` (152.82 MB, SHA-256 `102f0593...`) for Colab Drive auto-extraction; froze `config/frozen.json` (`policy_hash`: `b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96`, `selected_policy="B3"`, `photos.status="audited"`), and verified 57/57 pytest passing.
+ 
++## 20261224_095457_audit_audit
++- **Timestamp (UTC):** 2026-12-24T09:54:57.775047+00:00 → 2026-12-24T10:16:41.511218+00:00 (1303.7362s)
++- **Stage / Reader / Status:** `audit` / `patram` / `complete` (`frozen_primary`)
++- **Hardware:** NVIDIA A100-SXM4-40GB (colab)
++- **Command:** `evaluate.py --config config/frozen.json --suite audit --fresh --batch-size 8 --out results/audit`
++- **Note:** Locked 500-invoice independent audit on single policy B3 (batch_size=8)
++
++## 20261224_105317_benchmark_all
++- **Timestamp (UTC):** 2026-12-24T10:53:17.569607+00:00 → 2026-12-24T11:22:38.196217+00:00 (1760.6266s)
++- **Stage / Reader / Status:** `benchmark` / `patram` / `complete` (`frozen_primary`)
++- **Hardware:** NVIDIA A100-SXM4-40GB (colab)
++- **Command:** `evaluate.py --config config/frozen.json --suite all --fresh --batch-size 8 --out results/final`
++- **Note:** Completed Patram evaluation for suite=all (raw_calls=1296, batch_size=8)
++
+diff --git a/paper_artifacts/experiment_index.jsonl b/paper_artifacts/experiment_index.jsonl
+index 1738a9c..65e33ac 100644
+--- a/paper_artifacts/experiment_index.jsonl
++++ b/paper_artifacts/experiment_index.jsonl
+@@ -10,3 +10,5 @@
+ {"duration_sec": 0.0244, "exit_code": 0, "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-80GB", "note": "B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions", "path": "paper_artifacts/runs/20261223_234925_select_compare_200", "reader": "patram", "run_id": "20261223_234925_select_compare_200", "run_status": "complete", "scientific_status": "dev", "stage": "select", "started_at_utc": "2026-12-23T23:49:25.967994+00:00"}
+ {"duration_sec": 118.4382, "exit_code": 0, "git_commit": "a5713f77d1d7a670c6719e15212b3c106ab5ec4b", "git_dirty": true, "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU", "invalidation_reason": "Preliminary draft audit pending collector confirmation of S03/S09 pen-noise labels and human_provenance_confirmed; superseded by finalized audited manifest run.", "note": "Sanitised, upright-oriented, paper-cropped, and visually audited 28 real samsung Galaxy S23 photos (14 physical printed sheets x 2 views) from Google Drive 'Image ref test'; EXIF stripped, 0 digital-render collisions, S03/S09 pen-slash labels flagged for user confirmation.", "path": "paper_artifacts/runs/20261224_052209_splits_phone_drive_28_sanitise", "reader": "fixture", "run_id": "20261224_052209_splits_phone_drive_28_sanitise", "run_status": "complete", "scientific_status": "dev", "stage": "splits", "started_at_utc": "2026-12-24T05:22:09.650868+00:00", "superseded_by": "20261224_053128_splits_phone_drive_28_audited_final"}
+ {"duration_sec": 30.4864, "exit_code": 0, "git_commit": "a5713f77d1d7a670c6719e15212b3c106ab5ec4b", "git_dirty": true, "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU", "note": "Finalized & T41-validated audited phone manifest (14 sheets / 28 samsung Galaxy S23 captures: 14 accept incl. S03/S09 pen-noise, 14 unsafe review); built Drive zip (152.82 MB).", "path": "paper_artifacts/runs/20261224_053128_splits_phone_drive_28_audited_final", "reader": "fixture", "run_id": "20261224_053128_splits_phone_drive_28_audited_final", "run_status": "complete", "scientific_status": "dev", "stage": "splits", "started_at_utc": "2026-12-24T05:31:28.862998+00:00"}
++{"duration_sec": 1303.7362, "exit_code": 0, "git_commit": "e47eab9838dcc664ec70cb769b4d150d6e208915", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-40GB", "note": "Locked 500-invoice independent audit on single policy B3 (batch_size=8)", "path": "paper_artifacts/runs/20261224_095457_audit_audit", "reader": "patram", "run_id": "20261224_095457_audit_audit", "run_status": "complete", "scientific_status": "frozen_primary", "stage": "audit", "started_at_utc": "2026-12-24T09:54:57.775047+00:00"}
++{"duration_sec": 1760.6266, "exit_code": 0, "git_commit": "e47eab9838dcc664ec70cb769b4d150d6e208915", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-40GB", "note": "Completed Patram evaluation for suite=all (raw_calls=1296, batch_size=8)", "path": "paper_artifacts/runs/20261224_105317_benchmark_all", "reader": "patram", "run_id": "20261224_105317_benchmark_all", "run_status": "complete", "scientific_status": "frozen_primary", "stage": "benchmark", "started_at_utc": "2026-12-24T10:53:17.569607+00:00"}

@@ -1,0 +1,1 @@
+evaluate.py --config config/frozen.json --suite all --fresh --batch-size 8 --out results/repro

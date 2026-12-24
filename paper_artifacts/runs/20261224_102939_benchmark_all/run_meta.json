@@ -1,0 +1,22 @@
+{
+  "run_id": "20261224_102939_benchmark_all",
+  "started_at_utc": "2026-12-24T10:29:39+00:00",
+  "finished_at_utc": null,
+  "duration_sec": null,
+  "exit_code": null,
+  "stage": "benchmark",
+  "reader": "patram",
+  "run_status": "partial",
+  "scientific_status": "frozen_primary",
+  "superseded_by": "20261224_112314_benchmark_all",
+  "invalidation_reason": "Interrupted/aborted Colab benchmark --stage repro attempt before completion; superseded by completed run 20261224_112314_benchmark_all.",
+  "code_provenance": {
+    "command": "evaluate.py --config config/frozen.json --suite all --fresh --batch-size 8 --out results/repro",
+    "git_commit": "e47eab9838dcc664ec70cb769b4d150d6e208915"
+  },
+  "hardware": {
+    "runtime_host": "colab",
+    "gpu_name": "NVIDIA A100-SXM4-40GB"
+  },
+  "note": "Interrupted/aborted Colab benchmark --stage repro attempt before completion; superseded by completed run 20261224_112314_benchmark_all."
+}
