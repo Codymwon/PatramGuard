@@ -412,13 +412,29 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
             generate_role_swap_suite(Path("work/roles"), m_path, n_pairs=40, seed=seed)
         m = json.loads(m_path.read_text(encoding="utf-8"))
         # Recreate deterministic PNGs from seed on a clean clone if work/roles/ is absent
+        pinned_hash = m.get("manifest_hash")
+        regen_hash = pinned_hash
+        pixel_exact = True
         if m["cases"] and not Path(m["cases"][0]["image_path"]).exists():
             from patramguard.challenges import generate_role_swap_suite
 
-            expected_hash = m.get("manifest_hash")
-            regen = generate_role_swap_suite(Path("work/roles"), m_path, n_pairs=40, seed=seed)
-            if expected_hash and regen.get("manifest_hash") != expected_hash:
-                raise ValueError("Regenerated roles manifest hash mismatch against pinned manifest!")
+            regen_manifest_path = Path("work/roles/roles_regen.json")
+            regen = generate_role_swap_suite(Path("work/roles"), regen_manifest_path, n_pairs=40, seed=seed)
+            regen_hash = regen.get("manifest_hash")
+            if pinned_hash and regen_hash != pinned_hash:
+                # Allow OS FreeType/Pillow anti-aliasing diffs on image_sha256 ONLY if all semantic specs match exactly
+                def _semantic_cases(cases_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
+                    return [{k: v for k, v in c.items() if k != "image_sha256"} for c in cases_list]
+
+                if _semantic_cases(regen["cases"]) != _semantic_cases(m["cases"]) or regen.get("pairs") != m.get("pairs"):
+                    raise ValueError("Regenerated roles manifest semantic mismatch against pinned manifest!")
+                pixel_exact = False
+                print(
+                    f"[roles] Verified exact semantic match (80 cases, 40 pairs); "
+                    f"pixel image_sha256 differs due to host FreeType/Pillow rendering "
+                    f"(pinned={pinned_hash[:12]}..., regen={str(regen_hash)[:12]}...).",
+                    flush=True,
+                )
             m = regen
         recs = []
         for c in m["cases"]:
@@ -438,7 +454,13 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
                     },
                 }
             )
-        return recs, {"suite": "roles", "manifest_hash": m.get("manifest_hash"), "pairs": m["pairs"]}
+        return recs, {
+            "suite": "roles",
+            "manifest_hash": pinned_hash,
+            "regenerated_manifest_hash": regen_hash,
+            "pixel_hash_exact_match": pixel_exact,
+            "pairs": m["pairs"],
+        }
     if suite_name == "photos":
         m_path = Path(cfg.get("manifests", {}).get("photos", "data/manifests/photos.json"))
         validate_photos_manifest(m_path, declared=True)
