@@ -94,3 +94,36 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
 - **Command:** `python scripts/process_phone_drive.py`
 - **Note:** Finalized & T41-validated audited phone manifest `data/manifests/photos.json` (14 sheets / 28 Samsung Galaxy S23 captures: 14 `accept` incl. `S03`/`S09` accidental pen-noise, 14 unsafe `review`); packaged `work/PatramGuard_phone_sanitised_28.zip` (152.82 MB, SHA-256 `102f0593...`) for Colab Drive auto-extraction; froze `config/frozen.json` (`policy_hash`: `b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96`, `selected_policy="B3"`, `photos.status="audited"`), and verified 57/57 pytest passing.
 
+## 20261224_095457_audit_audit
+- **Timestamp (UTC):** 2026-12-24T09:54:57.775047+00:00 → 2026-12-24T10:16:41.511218+00:00 (1303.7362s)
+- **Stage / Reader / Status:** `audit` / `patram` / `complete` (`frozen_primary`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab, `peak_vram_allocated_gb=30.1957`, `batch_size=8`)
+- **Command:** `evaluate.py --config config/frozen.json --suite audit --fresh --batch-size 8 --out results/audit`
+- **Note:** Locked 500-invoice independent audit on single preselected policy `B3` (`policy_hash=b9a8e78d...`): `N=500, C=274, W=0, A=274, R=171, U=55` (`accepted_accuracy=100.00%`, `accepted_error=0.00%`, `coverage=54.80%`, exact unrounded `upper_error_95=1.0874%`, `below_1pct_at_95_confidence=false` because `A=274 < 299`).
+
+## 20261224_101909_benchmark_all & 20261224_102939_benchmark_all *(partial/aborted — superseded)*
+- **Timestamp (UTC):** 2026-12-24T10:19:09+00:00 & 2026-12-24T10:29:39+00:00
+- **Stage / Reader / Status:** `benchmark` / `patram` / `partial` (`frozen_primary`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab)
+- **Note:** Two interrupted Colab `--stage all` / `--stage repro` attempts prior to completion; preserved with explicit `run_meta.json` and superseded by `20261224_105317_benchmark_all` and `20261224_112314_benchmark_all`.
+
+## 20261224_105317_benchmark_all
+- **Timestamp (UTC):** 2026-12-24T10:53:17.569607+00:00 → 2026-12-24T11:22:38.196215+00:00 (1760.6266s)
+- **Stage / Reader / Status:** `benchmark` / `patram` / `complete` (`frozen_primary`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab, `peak_vram_allocated_gb=30.1957`, `batch_size=8`, `raw_calls=1296`)
+- **Command:** `evaluate.py --config config/frozen.json --suite all --fresh --batch-size 8 --out results/final`
+- **Note:** Frozen final evaluation across all 6 suites (`N=648` images × 5 policies `B0..B4` = 3,240 decisions):
+  - `photos` (28 real Galaxy S23 photos): `B0/B1/B2 W=14/28 (50.0% err)` → `B3 C=13, W=0, A=13, R=15, U=0 (100.0% acc; 14/14 unsafe caught; McNemar p=1.22e-4)`. Single valid non-accept (`S05_difficult`, real motion blur) caught safely as `ARITHMETIC_CONFLICT` and cleanly accepted on sharp retake `S05_guided`.
+  - `stress` (240 counterfactuals): `B0 W=40/200 (20.0% err)` → `B3 C=112, W=0, A=112, R=89, U=39 (100.0% acc, UB95=2.64%; McNemar p=1.82e-12; cluster bootstrap diff=-16.67% [-16.67%, -16.67%])`.
+  - `roles` (80 pages / 40 pairs): `B0 C=80, W=0` → `B3 C=79, W=0, R=1 (100.0% acc, 39/40 both correct, 0 wrong approvals)`.
+  - `receipts` (100 SROIE test): `B0 W=9/100 (9.0% err)` → `B3 C=39, W=1, A=40, R=59, U=1 (97.5% acc; McNemar p=0.00781; single error is 0.01 RM rounding on X51008099100)`; `B4 C=26, W=0 (100.0% acc)`.
+  - `invoices` (100 Hyperbots clean) & `invoices_blur` (100 blurred): **Amount-only `B3 W=0/18 (100.0%)` clean & `W=0/27 (100.0%)` blur**; strict-role `B3 W=5` clean / `W=6` blur (all 100% exact dollar amounts where printed `"Amount Due"`/`"Total Due"` on zero-deposit bills mapped to `balance_due` vs dataset label `total`), eliminated by `B4 (W=0/11 clean, W=0/17 blur = 100.0% strict acc)`. Fail-closed Pass B JSON parse errors (`Tech=56` clean, `40` blur) explain lower coverage on dense multi-currency layouts.
+
+## 20261224_112314_benchmark_all
+- **Timestamp (UTC):** 2026-12-24T11:23:14.273327+00:00 → 2026-12-24T11:52:34.905719+00:00 (1760.6324s)
+- **Stage / Reader / Status:** `benchmark` / `patram` / `complete` (`frozen_repro`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab, `peak_vram_allocated_gb=30.1957`, `batch_size=8`, `raw_calls=1296`)
+- **Command:** `evaluate.py --config config/frozen.json --suite all --fresh --batch-size 8 --out results/repro`
+- **Note:** Clean independent reproduction of frozen `suite=all`: **3,240 / 3,240 bit-for-bit exact match** vs `20261224_105317_benchmark_all` (`n_differences=0`, `exact_reproduction=true`). Exported dual-format figures to `paper_artifacts/figures/` and LaTeX/CSV tables to `paper_artifacts/tables/`.
+
+

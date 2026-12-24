@@ -1,0 +1,19 @@
+{
+  "selected_policy": "B3",
+  "policy_hash": "b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96",
+  "population": "Synthetic isolated 500-invoice audit partition (generated layouts aud_layout_01..06)",
+  "independence_assumption": "Independent base invoices from frozen generator; descriptive binomial interval for generated population",
+  "N": 500,
+  "C": 274,
+  "W": 0,
+  "A": 274,
+  "R": 171,
+  "U": 55,
+  "accepted_accuracy": 1.0,
+  "accepted_error": 0.0,
+  "coverage": 0.548,
+  "review_share": 0.342,
+  "abstention_share": 0.11,
+  "upper_error_95_unrounded": 0.010873777849002241,
+  "below_1pct_at_95_confidence": false
+}
