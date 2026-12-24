@@ -1,0 +1,19 @@
+{
+  "A": 274,
+  "C": 274,
+  "N": 500,
+  "R": 171,
+  "U": 55,
+  "W": 0,
+  "abstention_share": 0.11,
+  "accepted_accuracy": 1.0,
+  "accepted_error": 0.0,
+  "below_1pct_at_95_confidence": false,
+  "coverage": 0.548,
+  "independence_assumption": "Independent base invoices from frozen generator; descriptive binomial interval for generated population",
+  "policy_hash": "b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96",
+  "population": "Synthetic isolated 500-invoice audit partition (generated layouts aud_layout_01..06)",
+  "review_share": 0.342,
+  "selected_policy": "B3",
+  "upper_error_95_unrounded": 0.010873777849002241
+}

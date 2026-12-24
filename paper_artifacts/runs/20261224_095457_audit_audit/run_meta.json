@@ -1,0 +1,75 @@
+{
+  "code_provenance": {
+    "command": "evaluate.py --config config/frozen.json --suite audit --fresh --batch-size 8 --out results/audit",
+    "config": {
+      "path": "config/frozen.json",
+      "sha256": "6f37e147ace138dfde4f575a2d88404d72723ea19aae7af516fde30adde7ec33"
+    },
+    "git_commit": "e47eab9838dcc664ec70cb769b4d150d6e208915",
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {
+    "batch_size": 8,
+    "latency_accounting": "batch_amortized"
+  },
+  "duration_sec": 1303.7362,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-24T10:16:41.511218+00:00",
+  "hardware": {
+    "compute_capability": "8.0",
+    "cuda_version": "13.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "packages": {
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "streamlit": "1.69.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.6"
+    },
+    "peak_vram_allocated_gb": 30.1957,
+    "peak_vram_reserved_gb": 30.4961,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "runtime_host": "colab",
+    "vram_total_gb": 39.494
+  },
+  "model_data_provenance": {},
+  "note": "Locked 500-invoice independent audit on single policy B3 (batch_size=8)",
+  "output_manifest": [
+    {
+      "bytes": 643,
+      "path": "artifacts/audit.json",
+      "sha256": "9a999b57215320fa725eea9bd842cf7bca316950050a0730f2550294825591f2"
+    },
+    {
+      "bytes": 97,
+      "path": "command.txt",
+      "sha256": "be0bc3eb1def8b5fbb324b4e464e1bf00d874f5485a1843a2d1af72965bbd6b4"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 643,
+      "path": "metrics.json",
+      "sha256": "4a8dcb3b6906aa63e4f6052cd2dea52ef9cbde3cce0f7d987ebbc1b6d59f51fe"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261224_095457_audit_audit",
+  "run_status": "complete",
+  "scientific_status": "frozen_primary",
+  "stage": "audit",
+  "started_at_utc": "2026-12-24T09:54:57.775047+00:00"
+}

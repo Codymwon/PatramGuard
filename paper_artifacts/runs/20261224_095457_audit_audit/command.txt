@@ -1,0 +1,1 @@
+evaluate.py --config config/frozen.json --suite audit --fresh --batch-size 8 --out results/audit
