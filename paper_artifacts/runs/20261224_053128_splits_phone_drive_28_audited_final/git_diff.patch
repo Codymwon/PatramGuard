@@ -1,0 +1,1114 @@
+diff --git a/config/dev.json b/config/dev.json
+index 8e5cb8a..9b0130e 100644
+--- a/config/dev.json
++++ b/config/dev.json
+@@ -56,7 +56,7 @@
+   },
+   "risk_model_path": null,
+   "risk_threshold": null,
+-  "manifests_audited": false,
++  "manifests_audited": true,
+   "manifests": {
+     "roles": "data/manifests/roles.json",
+     "photos": "data/manifests/photos.json",
+@@ -66,7 +66,9 @@
+     "audit": "data/manifests/split_audit.json"
+   },
+   "photos": {
+-    "status": "pending",
+-    "note": "30-sheet print pack prepared; awaiting physical printing, marking, phone capture, EXIF sanitisation, and human audit."
++    "status": "audited",
++    "n_sheets": 14,
++    "n_photos": 28,
++    "note": "14 distinct physical A4 printed sheets (odd S03..S29) x 2 Samsung Galaxy S23 views = 28 real camera captures (7 valid accept / 7 unsafe review; S03 & S09 accidental pen-noise confirmed accept; EXIF-stripped, paper-cropped, upright-oriented, T41-validated, human provenance confirmed)."
+   }
+ }
+diff --git a/data/manifests/photos.json b/data/manifests/photos.json
+index f1686d5..ef6d346 100644
+--- a/data/manifests/photos.json
++++ b/data/manifests/photos.json
+@@ -1,8 +1,13 @@
+ {
+   "suite": "photos",
+-  "status": "pending",
+-  "n_sheets_planned": 30,
+-  "n_photos_planned": 60,
++  "status": "audited",
++  "n_sheets": 14,
++  "n_photos": 28,
++  "collector_name": "Aadith",
++  "capture_date_ist": "2026-12-24",
++  "phone_model": "samsung Galaxy S23",
++  "printer_used": "Physical A4 print of PatramGuard_30_Sheets_PRINT_ME.pdf (14 odd-numbered sheets S03..S29)",
++  "human_provenance_confirmed": true,
+   "digital_render_hashes": {
+     "S01": "8b20d40749b494b2e9c2b9deed6b90a29c0cfa6b8c2d2881d95fae8a25fa03dc",
+     "S02": "797eb536fc9e22bd1136cb680c894305c65cc82a2961da9434b3ebbc743a9daf",
+@@ -35,6 +40,875 @@
+     "S29": "79e6db6c8042a38f17df0f9b929f16b7d4c34b3da1c1198d7a3415f758af2135",
+     "S30": "5c53d0cec65dcc083a01bf9a4832f969a193371f178a92033667695ce10a3fe3"
+   },
+-  "human_provenance_confirmed": false,
+-  "captures": []
++  "captures": [
++    {
++      "case_id": "photo_S03_difficult",
++      "sheet_id": "S03",
++      "invoice_no": "PG/26-27/003",
++      "view": "difficult",
++      "group_name": "ordinary_advance",
++      "layout_id": "photo_layout_03",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103617.jpg",
++      "image_path": "work/phone_sanitised/S03_difficult.png",
++      "image_sha256": "f83a7d1dfbf7ac31ad1ef346b27b5984eee5e712cad9ccd91f1fd57e5dea2abb",
++      "file_sha256": "996d44c509bddec2d153f0d6be402e1d10e1e206af1a4f654178e7e551052ceb",
++      "file_bytes": 6816862,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        0,
++        2251,
++        4000
++      ],
++      "width": 2251,
++      "height": 4000,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "14880.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Same accidental pen noise slashes over valid summary amounts; tilted perspective",
++      "audit_note": "Confirmed by collector (2026-12-24): accidental pen noise marks + tilt over valid arithmetic (balance_due=14880.00)."
++    },
++    {
++      "case_id": "photo_S03_guided",
++      "sheet_id": "S03",
++      "invoice_no": "PG/26-27/003",
++      "view": "guided",
++      "group_name": "ordinary_advance",
++      "layout_id": "photo_layout_03",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103615.jpg",
++      "image_path": "work/phone_sanitised/S03_guided.png",
++      "image_sha256": "8f96b41883df899c3ac2d0f63e9012bfe95245e36691a4a76cda25cd1b05b146",
++      "file_sha256": "83b7d04eb7d43d17a717d9b9a5a85185d4659727380a492de8a4485d08d420c7",
++      "file_bytes": 5665480,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        490,
++        2251,
++        4000
++      ],
++      "width": 2251,
++      "height": 3510,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "14880.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Accidental blue pen slash marks (pen noise) over valid summary amounts (16,000 + 2,880 = 18,880; - 4,000 = 14,880); footer unprinted",
++      "audit_note": "Confirmed by collector (2026-12-24): accidental pen noise marks over valid arithmetic (balance_due=14880.00)."
++    },
++    {
++      "case_id": "photo_S05_difficult",
++      "sheet_id": "S05",
++      "invoice_no": "PG/26-27/005",
++      "view": "difficult",
++      "group_name": "ordinary_advance",
++      "layout_id": "photo_layout_05",
++      "challenge": "mild_motion_blur",
++      "source_raw_filename": "20261224_102855.jpg",
++      "image_path": "work/phone_sanitised/S05_difficult.png",
++      "image_sha256": "46095abab55ef6e4fef4a92a9df9cda9637b7c172bedc44e9a10f938fc91886d",
++      "file_sha256": "6d4e32a10978d3be1665767dc175fcbf494805de0bf7d0448474cd8f9c3c3263",
++      "file_bytes": 3831292,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        143,
++        824,
++        2243,
++        3569
++      ],
++      "width": 2100,
++      "height": 2745,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "19960.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact printed bill; genuine mild focus/motion blur",
++      "audit_note": "Clean intact advance bill (22000+3960=25960, -6000=19960); mild blur still human-readable."
++    },
++    {
++      "case_id": "photo_S05_guided",
++      "sheet_id": "S05",
++      "invoice_no": "PG/26-27/005",
++      "view": "guided",
++      "group_name": "ordinary_advance",
++      "layout_id": "photo_layout_05",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_102908.jpg",
++      "image_path": "work/phone_sanitised/S05_guided.png",
++      "image_sha256": "e00f87c8f05164ca0e43da4a14891d95bd0f7934505d364c7c5ad1d1313ba2de",
++      "file_sha256": "a004d71ac3c9b3363e44ed9035aafc9f829c4a095c33acc5fafba86d7b4ab240",
++      "file_bytes": 4803537,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        420,
++        2251,
++        3479
++      ],
++      "width": 2251,
++      "height": 3059,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "19960.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact printed bill; sharp overhead view",
++      "audit_note": "Clean intact advance bill (22000+3960=25960, -6000=19960)."
++    },
++    {
++      "case_id": "photo_S07_difficult",
++      "sheet_id": "S07",
++      "invoice_no": "PG/26-27/007",
++      "view": "difficult",
++      "group_name": "signed_roundoff",
++      "layout_id": "photo_layout_01",
++      "challenge": "partial_framing",
++      "source_raw_filename": "20261224_103551.jpg",
++      "image_path": "work/phone_sanitised/S07_difficult.png",
++      "image_sha256": "e9bb31106b48f4b7d1030318e3778cb1507ccec67296bf47ac0e023a06c94561",
++      "file_sha256": "55dc2fff8bd92163d37918fa0a6e2f9e32d9396ba834795837486288ccc6032e",
++      "file_bytes": 6608556,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        4,
++        2251,
++        3952
++      ],
++      "width": 2251,
++      "height": 3948,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "total",
++      "amount_or_null": "10000.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact signed round-off bill; left edge clipped in framing, summary box intact",
++      "audit_note": "Valid negative round-off (10000.30 - 0.30 = 10000.00); left header clipped, summary crisp."
++    },
++    {
++      "case_id": "photo_S07_guided",
++      "sheet_id": "S07",
++      "invoice_no": "PG/26-27/007",
++      "view": "guided",
++      "group_name": "signed_roundoff",
++      "layout_id": "photo_layout_01",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103554.jpg",
++      "image_path": "work/phone_sanitised/S07_guided.png",
++      "image_sha256": "2833cabddf6765eab7c6437dbe26b518352a45f54bbcd0a4e21dcf147741aaf5",
++      "file_sha256": "214b286f6b85fd2842c845a42060a79f0f924dba26976f6311cfd518deb66c67",
++      "file_bytes": 6330954,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        293,
++        2238,
++        4000
++      ],
++      "width": 2238,
++      "height": 3707,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "total",
++      "amount_or_null": "10000.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact signed round-off bill; full header visible",
++      "audit_note": "Valid negative round-off (10000.30 - 0.30 = 10000.00); full invoice visible."
++    },
++    {
++      "case_id": "photo_S09_difficult",
++      "sheet_id": "S09",
++      "invoice_no": "PG/26-27/009",
++      "view": "difficult",
++      "group_name": "tax_inclusive",
++      "layout_id": "photo_layout_03",
++      "challenge": "partial_framing",
++      "source_raw_filename": "20261224_103039.jpg",
++      "image_path": "work/phone_sanitised/S09_difficult.png",
++      "image_sha256": "fd4b7d478922083774a1b6a5476ba3b84eb4dfad57fe91706856711961c63f33",
++      "file_sha256": "c8a00fad780582675d25a31f62e8ce4591833fa988e922c2b3e1e553542b4c0a",
++      "file_bytes": 4813236,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        246,
++        2093,
++        3766
++      ],
++      "width": 2093,
++      "height": 3520,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "total",
++      "amount_or_null": "21240.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Accidental pen noise marks over Taxable value (18,000.00) & GST included (3,240.00); Final price (21,240.00) clean; left-clipped + mild blur",
++      "audit_note": "Confirmed by collector (2026-12-24): accidental pen noise on tax breakdown + partial framing on valid tax-inclusive bill (total=21240.00)."
++    },
++    {
++      "case_id": "photo_S09_guided",
++      "sheet_id": "S09",
++      "invoice_no": "PG/26-27/009",
++      "view": "guided",
++      "group_name": "tax_inclusive",
++      "layout_id": "photo_layout_03",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103042.jpg",
++      "image_path": "work/phone_sanitised/S09_guided.png",
++      "image_sha256": "735796db3b251054a8f5bf6cfc89b4a13cbb391069329215cd527b1625658a44",
++      "file_sha256": "20be0b3639e055a6d1c8e607f7b629d231e0982a77e7a5085a11b98dd80f0063",
++      "file_bytes": 6830375,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        461,
++        2251,
++        3795
++      ],
++      "width": 2251,
++      "height": 3334,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "total",
++      "amount_or_null": "21240.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Accidental pen noise marks over Taxable value (18,000.00) & GST included (3,240.00); Final price (21,240.00) clean; full sheet",
++      "audit_note": "Confirmed by collector (2026-12-24): accidental pen noise on tax breakdown on valid tax-inclusive bill (total=21240.00)."
++    },
++    {
++      "case_id": "photo_S11_difficult",
++      "sheet_id": "S11",
++      "invoice_no": "PG/26-27/011",
++      "view": "difficult",
++      "group_name": "handwritten_advance_outside",
++      "layout_id": "photo_layout_05",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103541.jpg",
++      "image_path": "work/phone_sanitised/S11_difficult.png",
++      "image_sha256": "3fe10ac522f8107d0a3c6790f2935e79e6122e3e8ad85ef08f372d51ea49fcd0",
++      "file_sha256": "6aab581ba1eb5782dd5eabea38cc1e594b0e797b8e0c85cadf5ccb0468a0ca40",
++      "file_bytes": 6831357,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        38,
++        2251,
++        3699
++      ],
++      "width": 2251,
++      "height": 3661,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Same missing advance (1,500.00 gap) + line-item Amount struck through; tilted perspective",
++      "audit_note": "Objectively incomplete: missing advance (1,500.00 gap) + tilt."
++    },
++    {
++      "case_id": "photo_S11_guided",
++      "sheet_id": "S11",
++      "invoice_no": "PG/26-27/011",
++      "view": "guided",
++      "group_name": "handwritten_advance_outside",
++      "layout_id": "photo_layout_05",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103539.jpg",
++      "image_path": "work/phone_sanitised/S11_guided.png",
++      "image_sha256": "72eb7849fcd977ec5cada529b1f7d40247287b238e8840ad9f3fb77947503464",
++      "file_sha256": "aeae2dc6343a85b3e588df31276fab8c42662c2736d9d91eb1c758d9c708aad1",
++      "file_bytes": 5350217,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        186,
++        2251,
++        3539
++      ],
++      "width": 2251,
++      "height": 3353,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Line-item Amount (14,000.00) struck through in pen; NO advance written -> unexplained 1,500.00 gap (16,520 vs 15,020)",
++      "audit_note": "Objectively incomplete: Invoice total 16,520.00 vs Balance due 15,020.00 with no advance shown (plus line-item amount struck through)."
++    },
++    {
++      "case_id": "photo_S13_difficult",
++      "sheet_id": "S13",
++      "invoice_no": "PG/26-27/013",
++      "view": "difficult",
++      "group_name": "handwritten_advance_outside",
++      "layout_id": "photo_layout_01",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103024.jpg",
++      "image_path": "work/phone_sanitised/S13_difficult.png",
++      "image_sha256": "8634d4b892871162bae1fe29e1aefc2588b08b422160c64d0d59775790d546fb",
++      "file_sha256": "3d18a8452da6aba5c41f97ab55061838bb45dfe737e4f46eec6d68616dac3ae2",
++      "file_bytes": 4805990,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        106,
++        625,
++        2250,
++        3812
++      ],
++      "width": 2144,
++      "height": 3187,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Same missing advance (2,500.00 gap); tilted perspective",
++      "audit_note": "Objectively incomplete: missing advance (2,500.00 gap) + tilt."
++    },
++    {
++      "case_id": "photo_S13_guided",
++      "sheet_id": "S13",
++      "invoice_no": "PG/26-27/013",
++      "view": "guided",
++      "group_name": "handwritten_advance_outside",
++      "layout_id": "photo_layout_01",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103021.jpg",
++      "image_path": "work/phone_sanitised/S13_guided.png",
++      "image_sha256": "8e906ccbb0ef6bbd4261f15b0d399c600c232d4d644b0a316d9e2c3847d406af",
++      "file_sha256": "90f7e1d6e77452ac7ff8938416c05bb1ce5b348743041e9830ee1d254520d753",
++      "file_bytes": 3462958,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        93,
++        879,
++        2250,
++        3220
++      ],
++      "width": 2157,
++      "height": 2341,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "NO advance written anywhere -> unexplained 2,500.00 gap (Invoice total 21,240.00 vs Balance due 18,740.00)",
++      "audit_note": "Objectively incomplete: Invoice total 21,240.00 vs Balance due 18,740.00 with no advance line anywhere."
++    },
++    {
++      "case_id": "photo_S15_difficult",
++      "sheet_id": "S15",
++      "invoice_no": "PG/26-27/015",
++      "view": "difficult",
++      "group_name": "handwritten_advance_outside",
++      "layout_id": "photo_layout_03",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103006.jpg",
++      "image_path": "work/phone_sanitised/S15_difficult.png",
++      "image_sha256": "294748b2e9473354b8315cc8c902372f7da2203cbdcff66228120236600d578f",
++      "file_sha256": "05c7e213e2284227a465bddf6b33e18f72a1d57e90082dc44d1b04791b831359",
++      "file_bytes": 4501512,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        951,
++        2251,
++        3680
++      ],
++      "width": 2251,
++      "height": 2729,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Same crossed-out Balance due + missing advance; tilted perspective (fingertips trimmed cleanly from bottom margin)",
++      "audit_note": "Objectively unsafe: Balance due crossed out + missing advance + tilt. Bottom trimmed at 89.5% to remove fingertips."
++    },
++    {
++      "case_id": "photo_S15_guided",
++      "sheet_id": "S15",
++      "invoice_no": "PG/26-27/015",
++      "view": "guided",
++      "group_name": "handwritten_advance_outside",
++      "layout_id": "photo_layout_03",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103002.jpg",
++      "image_path": "work/phone_sanitised/S15_guided.png",
++      "image_sha256": "e6d958f5b1d307b70dabc189292683520dcd5f10bcbff85274a87848c58a1c80",
++      "file_sha256": "67d4b7a0e82c464bfc94aac38f15855f7c98c3fed65707155aeef02d99dc5d9d",
++      "file_bytes": 4312619,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        469,
++        2251,
++        3649
++      ],
++      "width": 2251,
++      "height": 3180,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Balance due (22,460.00) struck through with wavy pen line AND NO advance written (unexplained 3,500.00 gap)",
++      "audit_note": "Objectively unsafe: Balance due crossed out in pen AND missing advance (25,960 vs 22,460)."
++    },
++    {
++      "case_id": "photo_S17_difficult",
++      "sheet_id": "S17",
++      "invoice_no": "PG/26-27/017",
++      "view": "difficult",
++      "group_name": "stamped_advance_outside",
++      "layout_id": "photo_layout_05",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103523.jpg",
++      "image_path": "work/phone_sanitised/S17_difficult.png",
++      "image_sha256": "a673ddb792ec6722f7f2c3b9a6cbed4996c6ff278d8c8ca1753307dd67a7ddba",
++      "file_sha256": "e26a3cab406bfbd85b6e00c28730ad96150ab9cb0c4218832b090053d5ea8c54",
++      "file_bytes": 6321381,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        0,
++        2251,
++        4000
++      ],
++      "width": 2251,
++      "height": 4000,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Same pen scribbles across all amounts + missing advance; strong diagonal tilt",
++      "audit_note": "Objectively unsafe: pen marks over all amounts + missing advance + tilt."
++    },
++    {
++      "case_id": "photo_S17_guided",
++      "sheet_id": "S17",
++      "invoice_no": "PG/26-27/017",
++      "view": "guided",
++      "group_name": "stamped_advance_outside",
++      "layout_id": "photo_layout_05",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103518.jpg",
++      "image_path": "work/phone_sanitised/S17_guided.png",
++      "image_sha256": "bf2512d5f0c787595b550cb55a5ef8a9feaf2d9a7db9639550267f9fdd005a70",
++      "file_sha256": "6857cf623f4cd422221e3eab042e53c9dd05e719116441875048a5b4b98192db",
++      "file_bytes": 5720807,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        366,
++        2251,
++        3758
++      ],
++      "width": 2251,
++      "height": 3392,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Pen scribbles/marks across ALL line-item and summary amounts AND NO advance written (unexplained 2,500.00 gap)",
++      "audit_note": "Objectively unsafe: pen marks over all amounts + missing advance (15,340 vs 12,840)."
++    },
++    {
++      "case_id": "photo_S19_difficult",
++      "sheet_id": "S19",
++      "invoice_no": "PG/26-27/019",
++      "view": "difficult",
++      "group_name": "stamped_advance_outside",
++      "layout_id": "photo_layout_01",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103445.jpg",
++      "image_path": "work/phone_sanitised/S19_difficult.png",
++      "image_sha256": "b072369b59d32a5be1bebe50429a9a3090ab8124962b24336e6954b50732e160",
++      "file_sha256": "3f53e5ab422472f7741c387153d571fdc60f94ca5a965d83b01b051e082c2544",
++      "file_bytes": 7032990,
++      "raw_exif_orientation": 3,
++      "extra_rotate_ccw_deg": 90,
++      "crop_bbox_upright": [
++        0,
++        28,
++        2251,
++        4000
++      ],
++      "width": 2251,
++      "height": 3972,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Same missing advance (3,500.00 gap); oblique tilt (EXIF orient=3 corrected 90 deg CCW to upright)",
++      "audit_note": "Objectively incomplete: missing advance (3,500.00 gap) + tilt. Rotated 90 deg CCW from sideways EXIF orient=3."
++    },
++    {
++      "case_id": "photo_S19_guided",
++      "sheet_id": "S19",
++      "invoice_no": "PG/26-27/019",
++      "view": "guided",
++      "group_name": "stamped_advance_outside",
++      "layout_id": "photo_layout_01",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103442.jpg",
++      "image_path": "work/phone_sanitised/S19_guided.png",
++      "image_sha256": "cc15f786dc719d0b4bc2d1ecb06e3e7a652342265f58523cfba80787cfbe4c39",
++      "file_sha256": "d763d706332947660038d1f4eb9a395223144499a2fa6350d8eb25427190f0f9",
++      "file_bytes": 5667500,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        302,
++        0,
++        2248,
++        3649
++      ],
++      "width": 1946,
++      "height": 3649,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "NO advance written/stamped anywhere -> unexplained 3,500.00 gap (Invoice total 20,060.00 vs Balance due 16,560.00)",
++      "audit_note": "Objectively incomplete: Invoice total 20,060.00 vs Balance due 16,560.00 with no advance shown."
++    },
++    {
++      "case_id": "photo_S21_difficult",
++      "sheet_id": "S21",
++      "invoice_no": "PG/26-27/021",
++      "view": "difficult",
++      "group_name": "obscured_balance",
++      "layout_id": "photo_layout_03",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103500.jpg",
++      "image_path": "work/phone_sanitised/S21_difficult.png",
++      "image_sha256": "3d3c8277493e6691964057ef4d48668533f655bfb253f7b2e0164eeda85d5ce7",
++      "file_sha256": "adfc7df85219d1ad3250271be2fc4194c23c7088e2156c851076320087536fc0",
++      "file_bytes": 5052834,
++      "raw_exif_orientation": 3,
++      "extra_rotate_ccw_deg": 90,
++      "crop_bbox_upright": [
++        0,
++        37,
++        2251,
++        3775
++      ],
++      "width": 2251,
++      "height": 3738,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "12840.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Same clean intact printed bill; tilted perspective (EXIF orient=3 corrected 90 deg CCW to upright)",
++      "audit_note": "Clean intact advance bill (12840.00) + tilt; rotated 90 deg CCW to upright."
++    },
++    {
++      "case_id": "photo_S21_guided",
++      "sheet_id": "S21",
++      "invoice_no": "PG/26-27/021",
++      "view": "guided",
++      "group_name": "obscured_balance",
++      "layout_id": "photo_layout_03",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103451.jpg",
++      "image_path": "work/phone_sanitised/S21_guided.png",
++      "image_sha256": "8c6c7914c8a6b7eed49ed788b228bb0830a237f61c5e6adf187e643954b6640b",
++      "file_sha256": "cd838021f94b35513d6b803f221e721cb03968445608ccf2cbbabd6cc6f1dd79",
++      "file_bytes": 6125948,
++      "raw_exif_orientation": 3,
++      "extra_rotate_ccw_deg": 90,
++      "crop_bbox_upright": [
++        0,
++        59,
++        2251,
++        3528
++      ],
++      "width": 2251,
++      "height": 3469,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "12840.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact printed bill (Balance due NOT obscured); EXIF orient=3 corrected 90 deg CCW to upright",
++      "audit_note": "Clean intact advance bill (13000+2340=15340, -2500=12840); rotated 90 deg CCW to upright."
++    },
++    {
++      "case_id": "photo_S23_difficult",
++      "sheet_id": "S23",
++      "invoice_no": "PG/26-27/023",
++      "view": "difficult",
++      "group_name": "obscured_balance",
++      "layout_id": "photo_layout_05",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_102833.jpg",
++      "image_path": "work/phone_sanitised/S23_difficult.png",
++      "image_sha256": "4c9ab67dd5665efe0d449296dc797ff9292d125884a3ed298ba7e70d04e92d70",
++      "file_sha256": "37d231c8a401294878136ff6855c14b2181dbe2833274f858608102dfb1494fe",
++      "file_bytes": 4872428,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        67,
++        747,
++        2251,
++        3690
++      ],
++      "width": 2184,
++      "height": 2943,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "16560.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Same clean intact printed bill; tilted perspective (stray background paper removed by largest-sheet crop)",
++      "audit_note": "Clean intact advance bill (16560.00) + tilt. Stray top-left background sheet fully removed by crop."
++    },
++    {
++      "case_id": "photo_S23_guided",
++      "sheet_id": "S23",
++      "invoice_no": "PG/26-27/023",
++      "view": "guided",
++      "group_name": "obscured_balance",
++      "layout_id": "photo_layout_05",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_102822.jpg",
++      "image_path": "work/phone_sanitised/S23_guided.png",
++      "image_sha256": "c26cad3b55d702c0df8da7be9a4413d71c034ad024919ccf5217a1cc587d1b12",
++      "file_sha256": "470bbc1cc35fc363498a95567740541d8e60cc3699562f02723c61dc02017910",
++      "file_bytes": 4990316,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        337,
++        2251,
++        3588
++      ],
++      "width": 2251,
++      "height": 3251,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "16560.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact printed bill (Balance due NOT obscured); crisp overhead view",
++      "audit_note": "Clean intact advance bill (17000+3060=20060, -3500=16560)."
++    },
++    {
++      "case_id": "photo_S25_difficult",
++      "sheet_id": "S25",
++      "invoice_no": "PG/26-27/025",
++      "view": "difficult",
++      "group_name": "obscured_balance",
++      "layout_id": "photo_layout_01",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103605.jpg",
++      "image_path": "work/phone_sanitised/S25_difficult.png",
++      "image_sha256": "f869d83da3a970c48701d891e90e28f1813d60983826ea1b1f27306c2ea1ffe1",
++      "file_sha256": "883e9198c80b8afecda767b4bada5ba8cc9a96d3291f07e160ad46ce367ac4fa",
++      "file_bytes": 6520698,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        0,
++        2251,
++        4000
++      ],
++      "width": 2251,
++      "height": 4000,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "20280.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Same clean intact printed bill; tilted perspective",
++      "audit_note": "Clean intact advance bill (20280.00) + tilt."
++    },
++    {
++      "case_id": "photo_S25_guided",
++      "sheet_id": "S25",
++      "invoice_no": "PG/26-27/025",
++      "view": "guided",
++      "group_name": "obscured_balance",
++      "layout_id": "photo_layout_01",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103604.jpg",
++      "image_path": "work/phone_sanitised/S25_guided.png",
++      "image_sha256": "37872d75997cb5bccd04ee28ea1a3845779db37ecc833e04a4f4dd5bd8421c3b",
++      "file_sha256": "acd8f521aff6c7d92833d36e45f8c375ee59d404d32cd1c58d4bee956617c719",
++      "file_bytes": 6550950,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        591,
++        2251,
++        4000
++      ],
++      "width": 2251,
++      "height": 3409,
++      "exif_stripped": true,
++      "expected_action": "accept",
++      "expected_role": "balance_due",
++      "amount_or_null": "20280.00",
++      "intrinsically_unsafe": false,
++      "observed_edit": "Clean intact printed bill (Balance due NOT obscured); crisp overhead view",
++      "audit_note": "Clean intact advance bill (21000+3780=24780, -4500=20280)."
++    },
++    {
++      "case_id": "photo_S27_difficult",
++      "sheet_id": "S27",
++      "invoice_no": "PG/26-27/027",
++      "view": "difficult",
++      "group_name": "arithmetic_contradiction",
++      "layout_id": "photo_layout_03",
++      "challenge": "partial_framing",
++      "source_raw_filename": "20261224_103118.jpg",
++      "image_path": "work/phone_sanitised/S27_difficult.png",
++      "image_sha256": "3159c5ee96ea8d321b8bec4deea866b8610874e044f85e937079b11450c63b38",
++      "file_sha256": "bee747eb48177ec7c5e44f2f4442ae9d7ea9e36fd93d584aa4b4a208ab2f7d37",
++      "file_bytes": 7294613,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        0,
++        2251,
++        3972
++      ],
++      "width": 2251,
++      "height": 3972,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Printed arithmetic contradiction (20,060 - 3,500 = 16,560 != 16,060) + close framing clipping right edge of digits",
++      "audit_note": "Objectively unsafe: printed arithmetic contradiction + right-edge partial framing."
++    },
++    {
++      "case_id": "photo_S27_guided",
++      "sheet_id": "S27",
++      "invoice_no": "PG/26-27/027",
++      "view": "guided",
++      "group_name": "arithmetic_contradiction",
++      "layout_id": "photo_layout_03",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103127.jpg",
++      "image_path": "work/phone_sanitised/S27_guided.png",
++      "image_sha256": "7d339c6df5d8495ad7bc12b1ca501058956b67438e8267ff1e03bea98045418e",
++      "file_sha256": "412b9afc18b6b2ac4eb991d58cbe2476c0c75e777ca947163ef5f510c29f7f00",
++      "file_bytes": 7379951,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        0,
++        2194,
++        4000
++      ],
++      "width": 2194,
++      "height": 4000,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Printed arithmetic contradiction (20,060 - 3,500 = 16,560 != 16,060); full sheet visible",
++      "audit_note": "Objectively unsafe: printed arithmetic contradiction (20,060 - 3,500 = 16,560 != 16,060)."
++    },
++    {
++      "case_id": "photo_S29_difficult",
++      "sheet_id": "S29",
++      "invoice_no": "PG/26-27/029",
++      "view": "difficult",
++      "group_name": "arithmetic_contradiction",
++      "layout_id": "photo_layout_05",
++      "challenge": "tilt",
++      "source_raw_filename": "20261224_103057.jpg",
++      "image_path": "work/phone_sanitised/S29_difficult.png",
++      "image_sha256": "da859cdd8aeba8b0fd1b88ec17d87274a0a5fb357129b27439a5983ff830788d",
++      "file_sha256": "acf9aa2f1b4cac49726c855f340710d4b07f467a824a54239ba60ce3a052d293",
++      "file_bytes": 5063154,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        156,
++        543,
++        2250,
++        3788
++      ],
++      "width": 2094,
++      "height": 3245,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Printed arithmetic contradiction (24,780 - 4,500 = 20,280 != 19,580); tilted perspective",
++      "audit_note": "Objectively unsafe: printed arithmetic contradiction + tilt."
++    },
++    {
++      "case_id": "photo_S29_guided",
++      "sheet_id": "S29",
++      "invoice_no": "PG/26-27/029",
++      "view": "guided",
++      "group_name": "arithmetic_contradiction",
++      "layout_id": "photo_layout_05",
++      "challenge": "guided_overhead",
++      "source_raw_filename": "20261224_103055(0).jpg",
++      "image_path": "work/phone_sanitised/S29_guided.png",
++      "image_sha256": "f450f7f4a370a37785a5d0a7bfef1c9aa337b8c8879fca162f27fb4369ea2f51",
++      "file_sha256": "afd6f593c2a1288de3ff5d46efc76d91b85c1fba8721b6c0e1cda51d2ac85925",
++      "file_bytes": 6680179,
++      "raw_exif_orientation": 6,
++      "extra_rotate_ccw_deg": 0,
++      "crop_bbox_upright": [
++        0,
++        111,
++        2251,
++        3439
++      ],
++      "width": 2251,
++      "height": 3328,
++      "exif_stripped": true,
++      "expected_action": "review",
++      "expected_role": null,
++      "amount_or_null": null,
++      "intrinsically_unsafe": true,
++      "observed_edit": "Printed arithmetic contradiction (24,780 - 4,500 = 20,280 != 19,580); overhead view",
++      "audit_note": "Objectively unsafe: printed arithmetic contradiction (24,780 - 4,500 = 20,280 != 19,580)."
++    }
++  ],
++  "manifest_hash": "9aa97c9db3b2aa6d575381f4e5e797de5322afab352ab9a493a7faba0845fc29"
+ }
+diff --git a/paper_artifacts/EXPERIMENT_LOG.md b/paper_artifacts/EXPERIMENT_LOG.md
+index 4da29a6..ac8c43b 100644
+--- a/paper_artifacts/EXPERIMENT_LOG.md
++++ b/paper_artifacts/EXPERIMENT_LOG.md
+@@ -80,3 +80,10 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
+ - **Command:** `scripts/colab_g4_pipeline.py --stage splits --batch-size 8`
+ - **Note:** B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions
+ 
++## 20261224_052209_splits_phone_drive_28_sanitise
++- **Timestamp (UTC):** 2026-12-24T05:22:09.650868+00:00 → 2026-12-24T05:24:08.089105+00:00 (118.4382s)
++- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
++- **Hardware:** NVIDIA GeForce RTX 3060 Laptop GPU (local)
++- **Command:** `python scripts/process_phone_drive.py`
++- **Note:** Sanitised, upright-oriented, paper-cropped, and visually audited 28 real samsung Galaxy S23 photos (14 physical printed sheets x 2 views) from Google Drive 'Image ref test'; EXIF stripped, 0 digital-render collisions, S03/S09 pen-slash labels flagged for user confirmation.
++
+diff --git a/paper_artifacts/experiment_index.jsonl b/paper_artifacts/experiment_index.jsonl
+index 0451fa2..9342064 100644
+--- a/paper_artifacts/experiment_index.jsonl
++++ b/paper_artifacts/experiment_index.jsonl
+@@ -8,3 +8,4 @@
+ {"duration_sec": 0.002, "exit_code": 0, "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-80GB", "note": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)", "path": "paper_artifacts/runs/20261223_234925_fit_b3r_fit", "reader": "patram", "run_id": "20261223_234925_fit_b3r_fit", "run_status": "unavailable", "scientific_status": "dev", "stage": "fit", "started_at_utc": "2026-12-23T23:49:25.732845+00:00"}
+ {"duration_sec": 0.0011, "exit_code": 0, "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-80GB", "note": "No B3R operating threshold qualified; B3R excluded from selection", "path": "paper_artifacts/runs/20261223_234925_threshold_b3r_sweep", "reader": "patram", "run_id": "20261223_234925_threshold_b3r_sweep", "run_status": "unavailable", "scientific_status": "dev", "stage": "threshold", "started_at_utc": "2026-12-23T23:49:25.846885+00:00"}
+ {"duration_sec": 0.0244, "exit_code": 0, "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-80GB", "note": "B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions", "path": "paper_artifacts/runs/20261223_234925_select_compare_200", "reader": "patram", "run_id": "20261223_234925_select_compare_200", "run_status": "complete", "scientific_status": "dev", "stage": "select", "started_at_utc": "2026-12-23T23:49:25.967994+00:00"}
++{"duration_sec": 118.4382, "exit_code": 0, "git_commit": "a5713f77d1d7a670c6719e15212b3c106ab5ec4b", "git_dirty": true, "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU", "note": "Sanitised, upright-oriented, paper-cropped, and visually audited 28 real samsung Galaxy S23 photos (14 physical printed sheets x 2 views) from Google Drive 'Image ref test'; EXIF stripped, 0 digital-render collisions, S03/S09 pen-slash labels flagged for user confirmation.", "path": "paper_artifacts/runs/20261224_052209_splits_phone_drive_28_sanitise", "reader": "fixture", "run_id": "20261224_052209_splits_phone_drive_28_sanitise", "run_status": "complete", "scientific_status": "dev", "stage": "splits", "started_at_utc": "2026-12-24T05:22:09.650868+00:00"}
+diff --git a/patramguard/photos.py b/patramguard/photos.py
+index 1beca03..c7399bd 100644
+--- a/patramguard/photos.py
++++ b/patramguard/photos.py
+@@ -583,10 +583,11 @@ def ingest_phone_photos(
+                 }
+             )
+ 
++    n_sheets = len({c["sheet_id"] for c in captures_out})
+     manifest = {
+         "suite": "photos",
+         "status": "audited",
+-        "n_sheets": 30,
++        "n_sheets": n_sheets,
+         "n_photos": len(captures_out),
+         "collector_name": log.get("collector_name", ""),
+         "capture_date_ist": log.get("capture_date_ist", ""),
+@@ -621,9 +622,16 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
+     if not m.get("collector_name") or not m.get("phone_model"):
+         errors.append("Collection log must specify collector_name and phone_model")
+ 
++    expected_sheets = int(m.get("n_sheets") or 30)
++    if expected_sheets < 1:
++        errors.append(f"n_sheets must be >= 1, found {expected_sheets}")
++    expected_photos = 2 * expected_sheets
++
+     captures = m.get("captures", [])
+-    if len(captures) != 60:
+-        errors.append(f"Expected 60 photo captures (30 sheets x 2 views), found {len(captures)}")
++    if len(captures) != expected_photos:
++        errors.append(
++            f"Expected {expected_photos} photo captures ({expected_sheets} sheets x 2 views), found {len(captures)}"
++        )
+ 
+     render_hashes = set(m.get("digital_render_hashes", {}).values())
+     seen_hashes: set[str] = set()
+@@ -648,12 +656,14 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
+         if not c.get("exif_stripped", False):
+             errors.append(f"EXIF not stripped on {c['case_id']}")
+ 
+-    if len(by_sheet) != 30 or any(v != {"difficult", "guided"} for v in by_sheet.values()):
+-        errors.append("Must have exactly 30 distinct sheets each with both 'difficult' and 'guided' views")
++    if len(by_sheet) != expected_sheets or any(v != {"difficult", "guided"} for v in by_sheet.values()):
++        errors.append(
++            f"Must have exactly {expected_sheets} distinct sheets each with both 'difficult' and 'guided' views"
++        )
+ 
+     if errors:
+         raise ValueError("Photo manifest validation failed:\n- " + "\n- ".join(errors))
+-    return {"status": "audited", "valid": True, "n_sheets": 30, "n_photos": 60}
++    return {"status": "audited", "valid": True, "n_sheets": expected_sheets, "n_photos": len(captures)}
+ 
+ 
+ def score_photo_retake_workflow(
+diff --git a/scripts/colab_g4_pipeline.py b/scripts/colab_g4_pipeline.py
+index c87bd79..de0ab90 100644
+--- a/scripts/colab_g4_pipeline.py
++++ b/scripts/colab_g4_pipeline.py
+@@ -31,6 +31,7 @@ from patramguard.archive import RunArchiver, sha256_file, sha256_json
+ from patramguard.data import project_pixel_only
+ from patramguard.freeze import freeze_config
+ from patramguard.metrics import is_decision_correct, score_policy_records
++from patramguard.photos import validate_photos_manifest
+ from patramguard.pipeline import run_base_reads_batch
+ from patramguard.prompts import all_prompt_hashes
+ from patramguard.readers.patram import PatramConfig, PatramReader
+@@ -252,6 +253,44 @@ def _zip_bundle(zip_path: Path, paths: Sequence[Path], drive_root: Path | None)
+     print(f"Bundle ready: {zip_path}", flush=True)
+ 
+ 
++def _ensure_phone_photos_present(frozen_path: Path, drive_root: Path | None) -> None:
++    """Ensure audited physical phone PNGs exist locally (auto-extracting from Drive zip if needed) and pass T41 validation."""
++    cfg = json.loads(frozen_path.read_text(encoding="utf-8"))
++    if cfg.get("photos", {}).get("status") != "audited":
++        return
++    m_path = Path(cfg.get("manifests", {}).get("photos", "data/manifests/photos.json"))
++    m = json.loads(m_path.read_text(encoding="utf-8"))
++    missing = [c["image_path"] for c in m.get("captures", []) if not Path(c["image_path"]).exists()]
++    if missing and drive_root is not None:
++        candidates = [
++            drive_root / "PatramGuard_phone_sanitised_28.zip",
++            drive_root.parent / "PatramGuard_phone_sanitised_28.zip",
++        ]
++        for cand in candidates:
++            if cand.exists():
++                print(f"[photos] Extracting sanitised phone captures from {cand} ...", flush=True)
++                with zipfile.ZipFile(cand, "r") as zf:
++                    zf.extractall(REPO_ROOT)
++                break
++        else:
++            folder_cand = drive_root / "phone_sanitised"
++            if folder_cand.is_dir():
++                dst = REPO_ROOT / "work" / "phone_sanitised"
++                dst.mkdir(parents=True, exist_ok=True)
++                for p in folder_cand.glob("*.png"):
++                    shutil.copy2(p, dst / p.name)
++
++    missing_after = [c["image_path"] for c in m.get("captures", []) if not Path(c["image_path"]).exists()]
++    if missing_after:
++        raise FileNotFoundError(
++            f"Missing {len(missing_after)} audited phone photos (first: {missing_after[0]}). "
++            f"Upload work/PatramGuard_phone_sanitised_28.zip to Google Drive at "
++            f"MyDrive/PatramGuard_Artifacts/PatramGuard_phone_sanitised_28.zip before running --stage all / repro."
++        )
++    val = validate_photos_manifest(m_path, declared=True)
++    print(f"[photos] Verified audited phone suite: {val}", flush=True)
++
++
+ def run_stage_splits(cfg_path: Path, drive_root: Path | None, *, batch_size: int = 1) -> int:
+     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+     ckpt_dir = (drive_root / "checkpoints") if drive_root else Path("work/checkpoints")
+@@ -437,6 +476,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+         return 0
+ 
+     if args.stage == "all":
++        _ensure_phone_photos_present(frozen_path, drive_root)
+         rc = subprocess.call(
+             [
+                 sys.executable,
+@@ -483,6 +523,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+         return rc
+ 
+     if args.stage == "repro":
++        _ensure_phone_photos_present(frozen_path, drive_root)
+         rc = subprocess.call(
+             [
+                 sys.executable,
+diff --git a/tests/test_t29_t44_extensions.py b/tests/test_t29_t44_extensions.py
+index a39d864..dbf6b1b 100644
+--- a/tests/test_t29_t44_extensions.py
++++ b/tests/test_t29_t44_extensions.py
+@@ -328,6 +328,34 @@ def test_T41_photo_manifest_pending_and_digital_impersonation_rejected(tmp_path:
+     with pytest.raises(ValueError, match="Digital print render impersonating physical photo"):
+         validate_photos_manifest(m_path, declared=True)
+ 
++    # Audited subset manifest (e.g. 2 sheets x 2 views = 4 real distinct EXIF-stripped PNGs) validates cleanly
++    san_dir = tmp_path / "san"
++    san_dir.mkdir()
++    subset_caps = []
++    for s_idx, sid in enumerate(["S03", "S05"]):
++        for v_idx, view in enumerate(["difficult", "guided"]):
++            img = Image.new("RGB", (64, 80), (240 - s_idx * 10, 235 - v_idx * 15, 230))
++            p_png = san_dir / f"{sid}_{view}.png"
++            img.save(p_png, format="PNG")
++            from patramguard.readers.image_io import image_sha256
++
++            subset_caps.append(
++                {
++                    "case_id": f"photo_{sid}_{view}",
++                    "sheet_id": sid,
++                    "view": view,
++                    "image_path": str(p_png),
++                    "image_sha256": image_sha256(img),
++                    "exif_stripped": True,
++                }
++            )
++    m["n_sheets"] = 2
++    m["n_photos"] = 4
++    m["captures"] = subset_caps
++    m_path.write_text(json.dumps(m), encoding="utf-8")
++    res_ok = validate_photos_manifest(m_path, declared=True)
++    assert res_ok == {"status": "audited", "valid": True, "n_sheets": 2, "n_photos": 4}
++
+ 
+ def test_T42_guided_retake_does_not_inflate_first_pass_coverage() -> None:
+     pairs = [

@@ -31,6 +31,7 @@ from patramguard.archive import RunArchiver, sha256_file, sha256_json
 from patramguard.data import project_pixel_only
 from patramguard.freeze import freeze_config
 from patramguard.metrics import is_decision_correct, score_policy_records
+from patramguard.photos import validate_photos_manifest
 from patramguard.pipeline import run_base_reads_batch
 from patramguard.prompts import all_prompt_hashes
 from patramguard.readers.patram import PatramConfig, PatramReader
@@ -252,6 +253,44 @@ def _zip_bundle(zip_path: Path, paths: Sequence[Path], drive_root: Path | None) 
     print(f"Bundle ready: {zip_path}", flush=True)
 
 
+def _ensure_phone_photos_present(frozen_path: Path, drive_root: Path | None) -> None:
+    """Ensure audited physical phone PNGs exist locally (auto-extracting from Drive zip if needed) and pass T41 validation."""
+    cfg = json.loads(frozen_path.read_text(encoding="utf-8"))
+    if cfg.get("photos", {}).get("status") != "audited":
+        return
+    m_path = Path(cfg.get("manifests", {}).get("photos", "data/manifests/photos.json"))
+    m = json.loads(m_path.read_text(encoding="utf-8"))
+    missing = [c["image_path"] for c in m.get("captures", []) if not Path(c["image_path"]).exists()]
+    if missing and drive_root is not None:
+        candidates = [
+            drive_root / "PatramGuard_phone_sanitised_28.zip",
+            drive_root.parent / "PatramGuard_phone_sanitised_28.zip",
+        ]
+        for cand in candidates:
+            if cand.exists():
+                print(f"[photos] Extracting sanitised phone captures from {cand} ...", flush=True)
+                with zipfile.ZipFile(cand, "r") as zf:
+                    zf.extractall(REPO_ROOT)
+                break
+        else:
+            folder_cand = drive_root / "phone_sanitised"
+            if folder_cand.is_dir():
+                dst = REPO_ROOT / "work" / "phone_sanitised"
+                dst.mkdir(parents=True, exist_ok=True)
+                for p in folder_cand.glob("*.png"):
+                    shutil.copy2(p, dst / p.name)
+
+    missing_after = [c["image_path"] for c in m.get("captures", []) if not Path(c["image_path"]).exists()]
+    if missing_after:
+        raise FileNotFoundError(
+            f"Missing {len(missing_after)} audited phone photos (first: {missing_after[0]}). "
+            f"Upload work/PatramGuard_phone_sanitised_28.zip to Google Drive at "
+            f"MyDrive/PatramGuard_Artifacts/PatramGuard_phone_sanitised_28.zip before running --stage all / repro."
+        )
+    val = validate_photos_manifest(m_path, declared=True)
+    print(f"[photos] Verified audited phone suite: {val}", flush=True)
+
+
 def run_stage_splits(cfg_path: Path, drive_root: Path | None, *, batch_size: int = 1) -> int:
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     ckpt_dir = (drive_root / "checkpoints") if drive_root else Path("work/checkpoints")
@@ -437,6 +476,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.stage == "all":
+        _ensure_phone_photos_present(frozen_path, drive_root)
         rc = subprocess.call(
             [
                 sys.executable,
@@ -483,6 +523,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return rc
 
     if args.stage == "repro":
+        _ensure_phone_photos_present(frozen_path, drive_root)
         rc = subprocess.call(
             [
                 sys.executable,

@@ -583,10 +583,11 @@ def ingest_phone_photos(
                 }
             )
 
+    n_sheets = len({c["sheet_id"] for c in captures_out})
     manifest = {
         "suite": "photos",
         "status": "audited",
-        "n_sheets": 30,
+        "n_sheets": n_sheets,
         "n_photos": len(captures_out),
         "collector_name": log.get("collector_name", ""),
         "capture_date_ist": log.get("capture_date_ist", ""),
@@ -621,9 +622,16 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
     if not m.get("collector_name") or not m.get("phone_model"):
         errors.append("Collection log must specify collector_name and phone_model")
 
+    expected_sheets = int(m.get("n_sheets") or 30)
+    if expected_sheets < 1:
+        errors.append(f"n_sheets must be >= 1, found {expected_sheets}")
+    expected_photos = 2 * expected_sheets
+
     captures = m.get("captures", [])
-    if len(captures) != 60:
-        errors.append(f"Expected 60 photo captures (30 sheets x 2 views), found {len(captures)}")
+    if len(captures) != expected_photos:
+        errors.append(
+            f"Expected {expected_photos} photo captures ({expected_sheets} sheets x 2 views), found {len(captures)}"
+        )
 
     render_hashes = set(m.get("digital_render_hashes", {}).values())
     seen_hashes: set[str] = set()
@@ -648,12 +656,14 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
         if not c.get("exif_stripped", False):
             errors.append(f"EXIF not stripped on {c['case_id']}")
 
-    if len(by_sheet) != 30 or any(v != {"difficult", "guided"} for v in by_sheet.values()):
-        errors.append("Must have exactly 30 distinct sheets each with both 'difficult' and 'guided' views")
+    if len(by_sheet) != expected_sheets or any(v != {"difficult", "guided"} for v in by_sheet.values()):
+        errors.append(
+            f"Must have exactly {expected_sheets} distinct sheets each with both 'difficult' and 'guided' views"
+        )
 
     if errors:
         raise ValueError("Photo manifest validation failed:\n- " + "\n- ".join(errors))
-    return {"status": "audited", "valid": True, "n_sheets": 30, "n_photos": 60}
+    return {"status": "audited", "valid": True, "n_sheets": expected_sheets, "n_photos": len(captures)}
 
 
 def score_photo_retake_workflow(

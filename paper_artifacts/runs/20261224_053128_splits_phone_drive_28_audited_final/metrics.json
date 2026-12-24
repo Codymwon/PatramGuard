@@ -1,0 +1,31 @@
+{
+  "all_exif_stripped": true,
+  "all_upright_portrait": true,
+  "colab_zip_mb": 152.82,
+  "colab_zip_path": "work/PatramGuard_phone_sanitised_28.zip",
+  "colab_zip_sha256": "102f0593346182a3f65ff5272e661581f7c180fe9deaeba21b0deb6ce7b28d9e",
+  "csv_path": "work/phone_sanitised_28/audit_summary.csv",
+  "human_provenance_confirmed": true,
+  "manifest_hash": "9aa97c9db3b2aa6d575381f4e5e797de5322afab352ab9a493a7faba0845fc29",
+  "manifest_path": "data/manifests/photos.json",
+  "n_accept_photos": 14,
+  "n_photos": 28,
+  "n_review_photos": 14,
+  "n_sheets": 14,
+  "phone_model": "samsung Galaxy S23",
+  "qa_contact_sheets": [
+    "work/phone_sanitised_28/qa_sheets/qa_contact_01.jpg",
+    "work/phone_sanitised_28/qa_sheets/qa_contact_02.jpg",
+    "work/phone_sanitised_28/qa_sheets/qa_contact_03.jpg",
+    "work/phone_sanitised_28/qa_sheets/qa_contact_04.jpg"
+  ],
+  "total_sanitised_png_mb": 152.82,
+  "validation": {
+    "n_photos": 28,
+    "n_sheets": 14,
+    "status": "audited",
+    "valid": true
+  },
+  "zero_digital_render_collisions": true,
+  "zero_duplicate_pixel_hashes": true
+}

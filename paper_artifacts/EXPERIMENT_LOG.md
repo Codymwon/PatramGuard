@@ -80,3 +80,17 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
 - **Command:** `scripts/colab_g4_pipeline.py --stage splits --batch-size 8`
 - **Note:** B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions
 
+## 20261224_052209_splits_phone_drive_28_sanitise *(superseded by `20261224_053128_splits_phone_drive_28_audited_final`)*
+- **Timestamp (UTC):** 2026-12-24T05:22:09.650868+00:00 → 2026-12-24T05:24:08.089105+00:00 (118.4382s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** NVIDIA GeForce RTX 3060 Laptop GPU (local)
+- **Command:** `python scripts/process_phone_drive.py`
+- **Note:** Preliminary draft sanitisation & audit of 28 real Samsung Galaxy S23 photos before user confirmation of `S03`/`S09` pen-noise labels and `human_provenance_confirmed=true`. Superseded by `20261224_053128_splits_phone_drive_28_audited_final`.
+
+## 20261224_053128_splits_phone_drive_28_audited_final
+- **Timestamp (UTC):** 2026-12-24T05:31:28.862998+00:00 → 2026-12-24T05:31:59.349382+00:00 (30.4864s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** NVIDIA GeForce RTX 3060 Laptop GPU (local)
+- **Command:** `python scripts/process_phone_drive.py`
+- **Note:** Finalized & T41-validated audited phone manifest `data/manifests/photos.json` (14 sheets / 28 Samsung Galaxy S23 captures: 14 `accept` incl. `S03`/`S09` accidental pen-noise, 14 unsafe `review`); packaged `work/PatramGuard_phone_sanitised_28.zip` (152.82 MB, SHA-256 `102f0593...`) for Colab Drive auto-extraction; froze `config/frozen.json` (`policy_hash`: `b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96`, `selected_policy="B3"`, `photos.status="audited"`), and verified 57/57 pytest passing.
+

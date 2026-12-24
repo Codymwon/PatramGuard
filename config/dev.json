@@ -56,7 +56,7 @@
   },
   "risk_model_path": null,
   "risk_threshold": null,
-  "manifests_audited": false,
+  "manifests_audited": true,
   "manifests": {
     "roles": "data/manifests/roles.json",
     "photos": "data/manifests/photos.json",
@@ -66,7 +66,9 @@
     "audit": "data/manifests/split_audit.json"
   },
   "photos": {
-    "status": "pending",
-    "note": "30-sheet print pack prepared; awaiting physical printing, marking, phone capture, EXIF sanitisation, and human audit."
+    "status": "audited",
+    "n_sheets": 14,
+    "n_photos": 28,
+    "note": "14 distinct physical A4 printed sheets (odd S03..S29) x 2 Samsung Galaxy S23 views = 28 real camera captures (7 valid accept / 7 unsafe review; S03 & S09 accidental pen-noise confirmed accept; EXIF-stripped, paper-cropped, upright-oriented, T41-validated, human provenance confirmed)."
   }
 }

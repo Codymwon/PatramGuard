@@ -1,0 +1,74 @@
+{
+  "code_provenance": {
+    "command": "python scripts/process_phone_drive.py",
+    "config": {},
+    "git_commit": "a5713f77d1d7a670c6719e15212b3c106ab5ec4b",
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 118.4382,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-24T05:24:08.089105+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": "620.85.02",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {},
+  "note": "Sanitised, upright-oriented, paper-cropped, and visually audited 28 real samsung Galaxy S23 photos (14 physical printed sheets x 2 views) from Google Drive 'Image ref test'; EXIF stripped, 0 digital-render collisions, S03/S09 pen-slash labels flagged for user confirmation.",
+  "output_manifest": [
+    {
+      "bytes": 7884,
+      "path": "artifacts/audit_summary.csv",
+      "sha256": "ae794432930e3fa3bbf143ed51fd3754979d676b91599e6fa998fb55b94cd181"
+    },
+    {
+      "bytes": 37229,
+      "path": "artifacts/photos_audit_manifest.json",
+      "sha256": "2eab54e6d21bf4136d5f11a8c7b95079a5ff14364a9aa8371dd6a4ce8497715f"
+    },
+    {
+      "bytes": 38,
+      "path": "command.txt",
+      "sha256": "065a1856527eecef20082c6e4d93f0db11b282c53854fb6c4ac157dc0fff9420"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 889,
+      "path": "metrics.json",
+      "sha256": "7eb878bc514c03c0240aaf80b83c06a021b10001444e0f8b8260374a1f1bbe52"
+    }
+  ],
+  "reader": "fixture",
+  "run_id": "20261224_052209_splits_phone_drive_28_sanitise",
+  "run_status": "complete",
+  "scientific_status": "dev",
+  "stage": "splits",
+  "started_at_utc": "2026-12-24T05:22:09.650868+00:00"
+}

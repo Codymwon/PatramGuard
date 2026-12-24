@@ -328,6 +328,34 @@ def test_T41_photo_manifest_pending_and_digital_impersonation_rejected(tmp_path:
     with pytest.raises(ValueError, match="Digital print render impersonating physical photo"):
         validate_photos_manifest(m_path, declared=True)
 
+    # Audited subset manifest (e.g. 2 sheets x 2 views = 4 real distinct EXIF-stripped PNGs) validates cleanly
+    san_dir = tmp_path / "san"
+    san_dir.mkdir()
+    subset_caps = []
+    for s_idx, sid in enumerate(["S03", "S05"]):
+        for v_idx, view in enumerate(["difficult", "guided"]):
+            img = Image.new("RGB", (64, 80), (240 - s_idx * 10, 235 - v_idx * 15, 230))
+            p_png = san_dir / f"{sid}_{view}.png"
+            img.save(p_png, format="PNG")
+            from patramguard.readers.image_io import image_sha256
+
+            subset_caps.append(
+                {
+                    "case_id": f"photo_{sid}_{view}",
+                    "sheet_id": sid,
+                    "view": view,
+                    "image_path": str(p_png),
+                    "image_sha256": image_sha256(img),
+                    "exif_stripped": True,
+                }
+            )
+    m["n_sheets"] = 2
+    m["n_photos"] = 4
+    m["captures"] = subset_caps
+    m_path.write_text(json.dumps(m), encoding="utf-8")
+    res_ok = validate_photos_manifest(m_path, declared=True)
+    assert res_ok == {"status": "audited", "valid": True, "n_sheets": 2, "n_photos": 4}
+
 
 def test_T42_guided_retake_does_not_inflate_first_pass_coverage() -> None:
     pairs = [

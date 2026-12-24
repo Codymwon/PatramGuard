@@ -1,0 +1,26 @@
+{
+  "all_exif_stripped": true,
+  "all_upright_portrait": true,
+  "csv_path": "work/phone_sanitised_28/audit_summary.csv",
+  "manifest_hash": "20d09347e0cddc0cc07a4f3642ec3770be021907a78e31ae4eeadab6effcf411",
+  "manifest_path": "work/phone_sanitised_28/photos_audit_manifest.json",
+  "n_accept_photos": 10,
+  "n_photos": 28,
+  "n_photos_needing_confirmation": 4,
+  "n_review_photos": 18,
+  "n_sheets": 14,
+  "phone_model": "samsung Galaxy S23",
+  "qa_contact_sheets": [
+    "work/phone_sanitised_28/qa_sheets/qa_contact_01.jpg",
+    "work/phone_sanitised_28/qa_sheets/qa_contact_02.jpg",
+    "work/phone_sanitised_28/qa_sheets/qa_contact_03.jpg",
+    "work/phone_sanitised_28/qa_sheets/qa_contact_04.jpg"
+  ],
+  "sheets_needing_confirmation": [
+    "S03",
+    "S09"
+  ],
+  "total_sanitised_png_mb": 152.82,
+  "zero_digital_render_collisions": true,
+  "zero_duplicate_pixel_hashes": true
+}
