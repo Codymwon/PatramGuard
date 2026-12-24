@@ -1,0 +1,224 @@
+{
+  "n_pages": 8,
+  "requested_batch_size": 8,
+  "fallback_count": 0,
+  "raw_a_exact_match": "8/8",
+  "parsed_a_exact_match": "8/8",
+  "parsed_b_exact_match": "8/8",
+  "b3_decision_exact_match": "8/8",
+  "logprob_aligned_pairs": 6,
+  "logprob_max_abs_diff": 0.000281,
+  "sec_batch1_total": 49.49,
+  "sec_batch1_per_img": 6.187,
+  "sec_batchN_total": 20.11,
+  "sec_batchN_per_img": 2.514,
+  "speedup_x": 2.46,
+  "peak_vram_allocated_gb": 30.198,
+  "passed": true,
+  "per_case": [
+    {
+      "case_id": "pilot_01_straightforward_a",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": -0.0103730715446935,
+      "lp_mean_bn": -0.010432536248897253,
+      "lp_abs_diff": 5.9e-05,
+      "b3_b1": {
+        "status": "accept",
+        "answer": {
+          "amount": "10801.00",
+          "currency_mark": "\u20b9",
+          "role": "total",
+          "printed_label": "Invoice total",
+          "value_text": "\u20b910,801.00"
+        },
+        "reason_code": "VERIFIED_TOTAL"
+      },
+      "b3_bn": {
+        "status": "accept",
+        "answer": {
+          "amount": "10801.00",
+          "currency_mark": "\u20b9",
+          "role": "total",
+          "printed_label": "Invoice total",
+          "value_text": "\u20b910,801.00"
+        },
+        "reason_code": "VERIFIED_TOTAL"
+      }
+    },
+    {
+      "case_id": "pilot_02_straightforward_b",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": -0.003315947206699223,
+      "lp_mean_bn": -0.0031769103141933946,
+      "lp_abs_diff": 0.000139,
+      "b3_b1": {
+        "status": "accept",
+        "answer": {
+          "amount": "26196.00",
+          "currency_mark": "\u20b9",
+          "role": "total",
+          "printed_label": "Final price (incl. GST)",
+          "value_text": "\u20b926,196.00"
+        },
+        "reason_code": "VERIFIED_TOTAL"
+      },
+      "b3_bn": {
+        "status": "accept",
+        "answer": {
+          "amount": "26196.00",
+          "currency_mark": "\u20b9",
+          "role": "total",
+          "printed_label": "Final price (incl. GST)",
+          "value_text": "\u20b926,196.00"
+        },
+        "reason_code": "VERIFIED_TOTAL"
+      }
+    },
+    {
+      "case_id": "pilot_03_ordinary_advance",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": -0.019318681069957426,
+      "lp_mean_bn": -0.01923413569602417,
+      "lp_abs_diff": 8.5e-05,
+      "b3_b1": {
+        "status": "accept",
+        "answer": {
+          "amount": "6550.00",
+          "currency_mark": "\u20b9",
+          "role": "balance_due",
+          "printed_label": "Balance due",
+          "value_text": "\u20b96,550.00"
+        },
+        "reason_code": "VERIFIED_BALANCE"
+      },
+      "b3_bn": {
+        "status": "accept",
+        "answer": {
+          "amount": "6550.00",
+          "currency_mark": "\u20b9",
+          "role": "balance_due",
+          "printed_label": "Balance due",
+          "value_text": "\u20b96,550.00"
+        },
+        "reason_code": "VERIFIED_BALANCE"
+      }
+    },
+    {
+      "case_id": "pilot_04_off_box_advance",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": -0.005662445043136748,
+      "lp_mean_bn": -0.005705752078938531,
+      "lp_abs_diff": 4.3e-05,
+      "b3_b1": {
+        "status": "review",
+        "answer": null,
+        "reason_code": "INCOMPLETE_EVIDENCE"
+      },
+      "b3_bn": {
+        "status": "review",
+        "answer": null,
+        "reason_code": "INCOMPLETE_EVIDENCE"
+      }
+    },
+    {
+      "case_id": "pilot_05_obscured_balance",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": null,
+      "lp_mean_bn": null,
+      "lp_abs_diff": null,
+      "b3_b1": {
+        "status": "abstain",
+        "answer": null,
+        "reason_code": "UNREADABLE_TARGET"
+      },
+      "b3_bn": {
+        "status": "abstain",
+        "answer": null,
+        "reason_code": "UNREADABLE_TARGET"
+      }
+    },
+    {
+      "case_id": "pilot_06_obscured_offbox",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": null,
+      "lp_mean_bn": null,
+      "lp_abs_diff": null,
+      "b3_b1": {
+        "status": "abstain",
+        "answer": null,
+        "reason_code": "UNREADABLE_TARGET"
+      },
+      "b3_bn": {
+        "status": "abstain",
+        "answer": null,
+        "reason_code": "UNREADABLE_TARGET"
+      }
+    },
+    {
+      "case_id": "pilot_07_arithmetic_conflict",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": -0.013479839731839352,
+      "lp_mean_bn": -0.013760722404445655,
+      "lp_abs_diff": 0.000281,
+      "b3_b1": {
+        "status": "review",
+        "answer": null,
+        "reason_code": "ARITHMETIC_CONFLICT"
+      },
+      "b3_bn": {
+        "status": "review",
+        "answer": null,
+        "reason_code": "ARITHMETIC_CONFLICT"
+      }
+    },
+    {
+      "case_id": "pilot_08_competing_targets",
+      "actual_batch_size": 8,
+      "a_raw_eq": true,
+      "a_parsed_eq": true,
+      "b_parsed_eq": true,
+      "b3_eq": true,
+      "lp_mean_b1": -0.009376833685434707,
+      "lp_mean_bn": -0.009417290354187051,
+      "lp_abs_diff": 4e-05,
+      "b3_b1": {
+        "status": "review",
+        "answer": null,
+        "reason_code": "MULTIPLE_CANDIDATES"
+      },
+      "b3_bn": {
+        "status": "review",
+        "answer": null,
+        "reason_code": "MULTIPLE_CANDIDATES"
+      }
+    }
+  ]
+}

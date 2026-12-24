@@ -52,3 +52,31 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
 - **Hardware:** NVIDIA L4 (colab)
 - **Key Findings:** Native 0–1000 boxes (`boxes`): **0/10** clean target enclosures (7/10 `[0,0,0,0]`, 3/10 template coordinates with 0.0 IoU). Connected-component margin IDs (`ids`): **0/10** clean enclosures (repeated `R1`/`R2` or `R12`/`R12`). Per predeclared protocol (`>=7/10` floor), **`B3E` and `B3ER` are cleanly disabled**.
 
+## 20261223_224024_test_batch_parity_bs8
+- **Timestamp (UTC):** 2026-12-23T22:40:24.023851+00:00 → 2026-12-23T22:40:24.025130+00:00 (0.0013s)
+- **Stage / Reader / Status:** `test` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-80GB (colab)
+- **Command:** `scripts/verify_batch_parity.py --batch-size 8`
+- **Note:** Batch parity bs=8: B3=8/8, speedup=2.46x, peak_vram=30.198GB, fallback=0
+
+## 20261223_234925_fit_b3r_fit
+- **Timestamp (UTC):** 2026-12-23T23:49:25.732845+00:00 → 2026-12-23T23:49:25.734832+00:00 (0.002s)
+- **Stage / Reader / Status:** `fit` / `patram` / `unavailable` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-80GB (colab)
+- **Command:** `scripts/colab_g4_pipeline.py --stage splits --batch-size 8`
+- **Note:** Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)
+
+## 20261223_234925_threshold_b3r_sweep
+- **Timestamp (UTC):** 2026-12-23T23:49:25.846885+00:00 → 2026-12-23T23:49:25.847988+00:00 (0.0011s)
+- **Stage / Reader / Status:** `threshold` / `patram` / `unavailable` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-80GB (colab)
+- **Command:** `scripts/colab_g4_pipeline.py --stage splits --batch-size 8`
+- **Note:** No B3R operating threshold qualified; B3R excluded from selection
+
+## 20261223_234925_select_compare_200
+- **Timestamp (UTC):** 2026-12-23T23:49:25.967994+00:00 → 2026-12-23T23:49:25.992414+00:00 (0.0244s)
+- **Stage / Reader / Status:** `select` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-80GB (colab)
+- **Command:** `scripts/colab_g4_pipeline.py --stage splits --batch-size 8`
+- **Note:** B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions
+

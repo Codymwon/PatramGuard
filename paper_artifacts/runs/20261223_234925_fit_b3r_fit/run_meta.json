@@ -1,0 +1,82 @@
+{
+  "code_provenance": {
+    "command": "scripts/colab_g4_pipeline.py --stage splits --batch-size 8",
+    "config": {
+      "path": "config/dev.json",
+      "sha256": "a311f33ed056828fd0e3c6364d823b56eebb26b29fb230fa10aabc6ab9ec4c65"
+    },
+    "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81",
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 0.002,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-23T23:49:25.734832+00:00",
+  "hardware": {
+    "compute_capability": "8.0",
+    "cuda_version": "13.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "packages": {
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "streamlit": "1.69.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.6"
+    },
+    "peak_vram_allocated_gb": 30.1978,
+    "peak_vram_reserved_gb": 33.4355,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "runtime_host": "colab",
+    "vram_total_gb": 79.251
+  },
+  "model_data_provenance": {},
+  "note": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)",
+  "output_manifest": [
+    {
+      "bytes": 894,
+      "path": "artifacts/risk_model.json",
+      "sha256": "e7d9832979dfd189d8529cb4dcb1f9c2ae63d6286d76ac1590ac91939602f538"
+    },
+    {
+      "bytes": 844,
+      "path": "artifacts/risk_model_notoken_ablation.json",
+      "sha256": "8d34299fee7657203e8a6f403cba1f34d134cea5da5e66d7b808a2cfaeccb471"
+    },
+    {
+      "bytes": 59,
+      "path": "command.txt",
+      "sha256": "d813187d3872b6edd8e32a60f5a0c549b0f41f835ae08617301054700ce682a1"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3878,
+      "path": "git_diff.patch",
+      "sha256": "a4041e22b4303e7568e4eb372f3274538c25ab92ecdf5976f6e169ceacbd90df"
+    },
+    {
+      "bytes": 1899,
+      "path": "metrics.json",
+      "sha256": "cf53e2c198aadb4cf85ee0ee4c1ece26f5d852ed0ca0d8dea2c80950b0dd3d99"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261223_234925_fit_b3r_fit",
+  "run_status": "unavailable",
+  "scientific_status": "dev",
+  "stage": "fit",
+  "started_at_utc": "2026-12-23T23:49:25.732845+00:00"
+}

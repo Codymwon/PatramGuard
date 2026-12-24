@@ -1,0 +1,24 @@
+diff --git a/paper_artifacts/EXPERIMENT_LOG.md b/paper_artifacts/EXPERIMENT_LOG.md
+index 98858fb..170a939 100644
+--- a/paper_artifacts/EXPERIMENT_LOG.md
++++ b/paper_artifacts/EXPERIMENT_LOG.md
+@@ -52,3 +52,10 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
+ - **Hardware:** NVIDIA L4 (colab)
+ - **Key Findings:** Native 0–1000 boxes (`boxes`): **0/10** clean target enclosures (7/10 `[0,0,0,0]`, 3/10 template coordinates with 0.0 IoU). Connected-component margin IDs (`ids`): **0/10** clean enclosures (repeated `R1`/`R2` or `R12`/`R12`). Per predeclared protocol (`>=7/10` floor), **`B3E` and `B3ER` are cleanly disabled**.
+ 
++## 20261223_224024_test_batch_parity_bs8
++- **Timestamp (UTC):** 2026-12-23T22:40:24.023851+00:00 → 2026-12-23T22:40:24.025130+00:00 (0.0013s)
++- **Stage / Reader / Status:** `test` / `patram` / `complete` (`dev`)
++- **Hardware:** NVIDIA A100-SXM4-80GB (colab)
++- **Command:** `scripts/verify_batch_parity.py --batch-size 8`
++- **Note:** Batch parity bs=8: B3=8/8, speedup=2.46x, peak_vram=30.198GB, fallback=0
++
+diff --git a/paper_artifacts/experiment_index.jsonl b/paper_artifacts/experiment_index.jsonl
+index f5b7303..37f14dd 100644
+--- a/paper_artifacts/experiment_index.jsonl
++++ b/paper_artifacts/experiment_index.jsonl
+@@ -4,3 +4,4 @@
+ {"duration_sec": 326.1952, "exit_code": 0, "git_commit": "1051c74c3288aa70bab0c6eb5e91561394d1111a", "git_dirty": true, "gpu_name": "NVIDIA L4", "invalidation_reason": "Superseded by Run 2 after aligning PatramReader to official examples/hf_examples.py and fixing dev prompt literal-example copying.", "note": "Colab L4 Run 1: 4-way format pilot (40 Patram calls). Confirmed B0C unavailable from hf_examples.py.", "path": "paper_artifacts/runs/20261223_212547_pilot_fmt4way", "reader": "patram", "run_id": "20261223_212547_pilot_fmt4way", "run_status": "complete", "scientific_status": "dev", "stage": "pilot", "started_at_utc": "2026-12-23T21:25:47.504747+00:00", "superseded_by": "20261223_214902_pilot_fmt4way_v2"}
+ {"duration_sec": 235.4583, "exit_code": 0, "git_commit": "8427dc06b06d9f97fbccff225bef70f7e29f18d7", "git_dirty": true, "gpu_name": "NVIDIA L4", "note": "Colab L4 Run 2 (official hf_examples.py adapter): A=json 10/10 0 parse errors (8/10 direct incl. 2/2 obscured abstentions, 8/8 token logprob alignments); B=json 10/10 0 parse errors & 10/10 summary_cut_off=false (vs table Summary cut off: unknown on 8/8 clean pages). Selected (json, json): 9/10 exact B3 dev, 0 silent errors.", "path": "paper_artifacts/runs/20261223_214902_pilot_fmt4way_v2", "reader": "patram", "run_id": "20261223_214902_pilot_fmt4way_v2", "run_status": "complete", "scientific_status": "dev", "stage": "pilot", "started_at_utc": "2026-12-23T21:49:02.416231+00:00"}
+ {"duration_sec": 222.5534, "exit_code": 0, "git_commit": "8427dc06b06d9f97fbccff225bef70f7e29f18d7", "git_dirty": true, "gpu_name": "NVIDIA L4", "note": "Localisation pilot on dev_loc_11..20 (20 calls): boxes=0/10, ids=0/10 clean target enclosures (<7/10 floor). Empirically disabled B3E and B3ER.", "path": "paper_artifacts/runs/20261223_215257_localisation_pilot_boxes_vs_ids", "reader": "patram", "run_id": "20261223_215257_localisation_pilot_boxes_vs_ids", "run_status": "complete", "scientific_status": "dev", "stage": "localisation_pilot", "started_at_utc": "2026-12-23T21:52:57.978973+00:00"}
++{"duration_sec": 0.0013, "exit_code": 0, "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81", "git_dirty": true, "gpu_name": "NVIDIA A100-SXM4-80GB", "note": "Batch parity bs=8: B3=8/8, speedup=2.46x, peak_vram=30.198GB, fallback=0", "path": "paper_artifacts/runs/20261223_224024_test_batch_parity_bs8", "reader": "patram", "run_id": "20261223_224024_test_batch_parity_bs8", "run_status": "complete", "scientific_status": "dev", "stage": "test", "started_at_utc": "2026-12-23T22:40:24.023851+00:00"}

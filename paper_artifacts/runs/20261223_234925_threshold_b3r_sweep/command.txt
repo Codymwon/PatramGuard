@@ -1,0 +1,1 @@
+scripts/colab_g4_pipeline.py --stage splits --batch-size 8

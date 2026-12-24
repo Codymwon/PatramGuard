@@ -1,0 +1,74 @@
+{
+  "code_provenance": {
+    "command": "scripts/colab_g4_pipeline.py --stage splits --batch-size 8",
+    "config": {},
+    "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81",
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 0.0244,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-23T23:49:25.992414+00:00",
+  "hardware": {
+    "compute_capability": "8.0",
+    "cuda_version": "13.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "packages": {
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "streamlit": "1.69.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.6"
+    },
+    "peak_vram_allocated_gb": 30.1978,
+    "peak_vram_reserved_gb": 33.4355,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "runtime_host": "colab",
+    "vram_total_gb": 79.251
+  },
+  "model_data_provenance": {},
+  "note": "B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions",
+  "output_manifest": [
+    {
+      "bytes": 3078,
+      "path": "artifacts/selection.json",
+      "sha256": "e0048a017ff961475b18e7eaea4bc9f0d348ba31840d16f6a8d14883ae36f903"
+    },
+    {
+      "bytes": 59,
+      "path": "command.txt",
+      "sha256": "d813187d3872b6edd8e32a60f5a0c549b0f41f835ae08617301054700ce682a1"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5732,
+      "path": "git_diff.patch",
+      "sha256": "1c74ec4207e4cf481ab4ec3cbfdad8cc48840463385496a184a99fd0d970d088"
+    },
+    {
+      "bytes": 3078,
+      "path": "metrics.json",
+      "sha256": "568009ac5ae94800a561a76e88c79d7dcf2900018acf309a69a82d8119735ad6"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261223_234925_select_compare_200",
+  "run_status": "complete",
+  "scientific_status": "dev",
+  "stage": "select",
+  "started_at_utc": "2026-12-23T23:49:25.967994+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "available": false,
+  "coefficients": [],
+  "expanded_columns": [],
+  "feature_names": [
+    "num_rows",
+    "num_alternative_numeric_rows",
+    "repeated_target_value_count",
+    "raw_punctuation_diff",
+    "has_arithmetic_support",
+    "reconciled_operands",
+    "is_balance_due_role",
+    "image_sharpness",
+    "token_logprob_mean",
+    "token_logprob_min"
+  ],
+  "fit_manifest_hash": "c7583ecd15bc21b2ba1ee0961113133d957b68a8090146f4274784c96c5f544c",
+  "include_token_features": true,
+  "intercept": 0.0,
+  "means": [],
+  "medians": {},
+  "model_hash": "b33e640a683cf1772dad2a1bd2668476b9a256b791bca71d01a2a05eeed8dd81",
+  "n_fit_correct": 667,
+  "n_fit_total": 667,
+  "n_fit_wrong": 0,
+  "scales": [],
+  "seed": 24122026,
+  "sharpness_version": "gray1024_laplacian_var_v1",
+  "unavailable_reason": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)"
+}

@@ -1,0 +1,74 @@
+{
+  "code_provenance": {
+    "command": "scripts/colab_g4_pipeline.py --stage splits --batch-size 8",
+    "config": {},
+    "git_commit": "3d5dd61e3f3f60fa9b50c4f2db54c8ba03314a81",
+    "git_dirty": true,
+    "policies": {},
+    "seed": 24122026
+  },
+  "cost_latency": {},
+  "duration_sec": 0.0011,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-23T23:49:25.847988+00:00",
+  "hardware": {
+    "compute_capability": "8.0",
+    "cuda_version": "13.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "packages": {
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "streamlit": "1.69.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.6"
+    },
+    "peak_vram_allocated_gb": 30.1978,
+    "peak_vram_reserved_gb": 33.4355,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "runtime_host": "colab",
+    "vram_total_gb": 79.251
+  },
+  "model_data_provenance": {},
+  "note": "No B3R operating threshold qualified; B3R excluded from selection",
+  "output_manifest": [
+    {
+      "bytes": 145,
+      "path": "artifacts/risk_threshold.json",
+      "sha256": "ed79199528d24c9a3104b08c49604bd54c523bff282d77e86481740bcd05d550"
+    },
+    {
+      "bytes": 59,
+      "path": "command.txt",
+      "sha256": "d813187d3872b6edd8e32a60f5a0c549b0f41f835ae08617301054700ce682a1"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4801,
+      "path": "git_diff.patch",
+      "sha256": "a4c7ffdb07c54fc501ddce940d064812185d28ac898a2532e7b60706be27f751"
+    },
+    {
+      "bytes": 69,
+      "path": "metrics.json",
+      "sha256": "2a3dfde6426d5c8d2f47b97a6448003e8c9bb25b7ba9e1abb82527b9750739d8"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261223_234925_threshold_b3r_sweep",
+  "run_status": "unavailable",
+  "scientific_status": "dev",
+  "stage": "threshold",
+  "started_at_utc": "2026-12-23T23:49:25.846885+00:00"
+}

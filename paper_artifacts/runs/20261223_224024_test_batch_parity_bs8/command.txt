@@ -1,0 +1,1 @@
+scripts/verify_batch_parity.py --batch-size 8

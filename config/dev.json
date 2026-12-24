@@ -52,7 +52,7 @@
     "enabled": false,
     "include_token_features": true,
     "token_alignment_pilot_rate": "8/8 found responses (100%)",
-    "reason": "Pending fit/threshold/compare execution on Colab G4"
+    "reason": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)"
   },
   "risk_model_path": null,
   "risk_threshold": null,

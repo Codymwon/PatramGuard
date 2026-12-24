@@ -1,0 +1,106 @@
+{
+  "b3_control": {
+    "A": 115,
+    "C": 115,
+    "N": 200,
+    "R": 66,
+    "U": 19,
+    "W": 0,
+    "abstention_share": 0.095,
+    "accepted_accuracy": 1.0,
+    "accepted_error": 0.0,
+    "amount_only": {
+      "A": 115,
+      "C": 115,
+      "N": 200,
+      "R": 66,
+      "U": 19,
+      "W": 0,
+      "abstention_share": 0.095,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "correct_yield": 0.575,
+      "coverage": 0.575,
+      "human_followup": 0.425,
+      "review_share": 0.33,
+      "silent_errors_per_100": 0.0,
+      "technical_failures": 10,
+      "upper_error_95": 0.025713475748387865
+    },
+    "available": true,
+    "correct_yield": 0.575,
+    "coverage": 0.575,
+    "human_followup": 0.425,
+    "latency_mean_sec": 1.9932,
+    "latency_p50_sec": 1.9838,
+    "latency_p95_sec": 2.1596,
+    "review_share": 0.33,
+    "silent_errors_per_100": 0.0,
+    "standalone_calls_per_page": 2.0,
+    "technical_failures": 10,
+    "upper_error_95": 0.025713475748387865
+  },
+  "candidates": {
+    "B3": {
+      "A": 115,
+      "C": 115,
+      "N": 200,
+      "R": 66,
+      "U": 19,
+      "W": 0,
+      "abstention_share": 0.095,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "amount_only": {
+        "A": 115,
+        "C": 115,
+        "N": 200,
+        "R": 66,
+        "U": 19,
+        "W": 0,
+        "abstention_share": 0.095,
+        "accepted_accuracy": 1.0,
+        "accepted_error": 0.0,
+        "correct_yield": 0.575,
+        "coverage": 0.575,
+        "human_followup": 0.425,
+        "review_share": 0.33,
+        "silent_errors_per_100": 0.0,
+        "technical_failures": 10,
+        "upper_error_95": 0.025713475748387865
+      },
+      "available": true,
+      "correct_yield": 0.575,
+      "coverage": 0.575,
+      "human_followup": 0.425,
+      "latency_mean_sec": 1.9932,
+      "latency_p50_sec": 1.9838,
+      "latency_p95_sec": 2.1596,
+      "review_share": 0.33,
+      "silent_errors_per_100": 0.0,
+      "standalone_calls_per_page": 2.0,
+      "technical_failures": 10,
+      "upper_error_95": 0.025713475748387865
+    },
+    "B3E": {
+      "available": false,
+      "unavailable_reason": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly."
+    },
+    "B3ER": {
+      "available": false,
+      "unavailable_reason": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly."
+    },
+    "B3R": {
+      "available": false,
+      "unavailable_reason": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)"
+    }
+  },
+  "reason": "B3 had 0 wrong approvals on the comparison split; no evidence of gain from extensions",
+  "rejected_policies": {
+    "B3E": "No error reduction possible (B3 W=0)",
+    "B3ER": "No error reduction possible (B3 W=0)",
+    "B3R": "No error reduction possible (B3 W=0)"
+  },
+  "selected_policy": "B3",
+  "selection_hash": "3d3fbd77ab17fd42e466193c46256689e02c266534b5188583b0c3ce1d3dcfb0"
+}

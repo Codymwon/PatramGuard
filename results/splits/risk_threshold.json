@@ -1,0 +1,5 @@
+{
+  "available": false,
+  "b3_coverage": 0.515,
+  "reason": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)"
+}
