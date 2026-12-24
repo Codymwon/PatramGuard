@@ -1,0 +1,386 @@
+{
+  "code_provenance": {
+    "command": "evaluate.py --config config/frozen.json --suite all --fresh --batch-size 8 --out results/final",
+    "config": {
+      "path": "config/frozen.json",
+      "sha256": "6f37e147ace138dfde4f575a2d88404d72723ea19aae7af516fde30adde7ec33"
+    },
+    "git_commit": "e47eab9838dcc664ec70cb769b4d150d6e208915",
+    "git_dirty": true,
+    "policies": {
+      "b0c_available": false,
+      "b3e_enabled": false,
+      "enabled_advanced": [],
+      "enabled_base": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ]
+    },
+    "seed": 24122026
+  },
+  "cost_latency": {
+    "batch_size": 8,
+    "latency_accounting": "batch_amortized",
+    "n_suites": 6,
+    "total_raw_calls": 1296
+  },
+  "duration_sec": 1760.6266,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-24T11:22:38.196217+00:00",
+  "hardware": {
+    "compute_capability": "8.0",
+    "cuda_version": "13.0",
+    "driver_version": "580.82.07",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "packages": {
+      "matplotlib": "3.10.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "streamlit": "1.69.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "4.57.6"
+    },
+    "peak_vram_allocated_gb": 30.1957,
+    "peak_vram_reserved_gb": 30.6328,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "runtime_host": "colab",
+    "vram_total_gb": 39.494
+  },
+  "model_data_provenance": {
+    "datasets": {
+      "hyperbots": {
+        "name": "hyperbots-inc/synthetic-invoice-totals",
+        "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc",
+        "split": "test"
+      },
+      "sroie": {
+        "name": "jsdnrs/ICDAR2019-SROIE",
+        "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c",
+        "split": "test"
+      }
+    },
+    "model": {
+      "do_sample": false,
+      "dtype": "bfloat16",
+      "max_image_side": 1600,
+      "max_new_tokens_direct": 256,
+      "max_new_tokens_rows": 1024,
+      "model_id": "bharatgenai/Patram1.5-7B",
+      "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+    },
+    "suite_metas": {
+      "invoices": {
+        "dataset": "hyperbots-inc/synthetic-invoice-totals",
+        "emphasis_misleading_count": 41,
+        "loaded_count": 100,
+        "payable_roles_observed": {
+          "balance_due": 55,
+          "total": 45
+        },
+        "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc",
+        "scenarios": {
+          "deposit": 28,
+          "discount_shipping": 23,
+          "previous_balance": 27,
+          "simple": 22
+        },
+        "split": "test"
+      },
+      "invoices_blur": {
+        "blur_radius": 1.2,
+        "dataset": "hyperbots-inc/synthetic-invoice-totals",
+        "emphasis_misleading_count": 41,
+        "loaded_count": 100,
+        "payable_roles_observed": {
+          "balance_due": 55,
+          "total": 45
+        },
+        "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc",
+        "scenarios": {
+          "deposit": 28,
+          "discount_shipping": 23,
+          "previous_balance": 27,
+          "simple": 22
+        },
+        "split": "test"
+      },
+      "photos": {
+        "manifest_hash": "9aa97c9db3b2aa6d575381f4e5e797de5322afab352ab9a493a7faba0845fc29",
+        "suite": "photos"
+      },
+      "receipts": {
+        "dataset": "jsdnrs/ICDAR2019-SROIE",
+        "eligible_count": 331,
+        "excluded_count": 30,
+        "exclusions": {
+          "X510056849111": "unparseable_reference_total:RM7.42",
+          "X51005745244": "unparseable_reference_total:RM11.90",
+          "X51005746203": "unparseable_reference_total:RM408.45",
+          "X51005746207": "unparseable_reference_total:RM18.30",
+          "X51005763958": "unparseable_reference_total:RM59.00",
+          "X51005764031": "unparseable_reference_total:RM42.10",
+          "X51006008206": "unparseable_reference_total:RM63.90",
+          "X51006349083": "unparseable_reference_total:RM46.25",
+          "X51006387931": "unparseable_reference_total:RM3.00",
+          "X51006387950": "unparseable_reference_total:RM1.00",
+          "X51006414715": "unparseable_reference_total:RM41.81",
+          "X51006466070": "unparseable_reference_total:RM42.88",
+          "X51006554841": "unparseable_reference_total:RM9.00",
+          "X51006619509": "unparseable_reference_total:RM15.80",
+          "X51006619779": "unparseable_reference_total:RM7.95",
+          "X51006647933": "unparseable_reference_total:RM83.00",
+          "X51006828199": "unparseable_reference_total:RM36.96",
+          "X51007846266": "unparseable_reference_total:RM8.75",
+          "X51007846268": "unparseable_reference_total:RM10.35",
+          "X51007846282": "unparseable_reference_total:RM16.20",
+          "X51007846288": "unparseable_reference_total:RM7.25",
+          "X51007846289": "unparseable_reference_total:RM15.00",
+          "X51007846290": "unparseable_reference_total:RM8.20",
+          "X51007846303": "unparseable_reference_total:RM6.70",
+          "X51007846304": "unparseable_reference_total:RM7.50",
+          "X51007846310": "unparseable_reference_total:RM28.20",
+          "X51007846371": "unparseable_reference_total:RM8.85",
+          "X51007846372": "unparseable_reference_total:RM10.15",
+          "X51007846392": "unparseable_reference_total:RM8.45",
+          "X51007846397": "unparseable_reference_total:RM7.70"
+        },
+        "loaded_total": 361,
+        "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c",
+        "selected_count": 100,
+        "selected_keys": [
+          "X51006619570",
+          "X51005442382",
+          "X51005677336",
+          "X51006008092",
+          "X51006328967",
+          "X51005663323",
+          "X51006556851",
+          "X51006401977",
+          "X51005719888",
+          "X51007846387",
+          "X51006401845",
+          "X51006619782",
+          "X51006647984",
+          "X51007103597",
+          "X51006556603",
+          "X51005365187",
+          "X51006414708",
+          "X51006008083",
+          "X51005433548",
+          "X51006556865",
+          "X51009008091",
+          "X51005568895",
+          "X51006620175",
+          "X51006248253",
+          "X51005361923",
+          "X51006619564",
+          "X51007339122",
+          "X51006856982",
+          "X51005677333",
+          "X51005361912",
+          "X51007339134",
+          "X51005442375",
+          "X51005719863",
+          "X51005568889",
+          "X51006619704",
+          "X51005806720",
+          "X51008099100",
+          "X51006349085",
+          "X51006556826",
+          "X51005719889",
+          "X51005230648",
+          "X51006335818",
+          "X51006329388",
+          "X51007231275",
+          "X51006556740",
+          "X51005568892",
+          "X51006350737",
+          "X51006555819",
+          "X51007103668",
+          "X51005568855",
+          "X51007103687",
+          "X51005724611",
+          "X51006912959",
+          "X51006327953",
+          "X51005724626",
+          "X51007846355",
+          "X51006912976",
+          "X51006556728",
+          "X51005724622",
+          "X51005444046",
+          "X51008042781",
+          "X51005444040",
+          "X51005724625",
+          "X51007231364",
+          "X51006619842",
+          "X51006556812",
+          "X51006401853",
+          "X51005745213",
+          "X51007339109",
+          "X51007339163",
+          "X51007339127",
+          "X51005230616",
+          "X51008030563",
+          "X51005719903",
+          "X51005663310",
+          "X51005763964",
+          "X51006557173",
+          "X51006619503",
+          "X51005745298",
+          "X51005268408",
+          "X51006414532",
+          "X51006334742",
+          "X51006008082",
+          "X51007103649",
+          "X51005663307",
+          "X51006557196",
+          "X51006619784",
+          "X51005582745",
+          "X51006008081",
+          "X51005447841",
+          "X51005757342",
+          "X51005200931",
+          "X51008042780",
+          "X51006327960",
+          "X51006387973",
+          "X51005621482",
+          "X51005675103",
+          "X51005230621",
+          "X51007231343",
+          "X51005715007"
+        ],
+        "selection_rule": "sha256('patramguard-v1|' + key) ascending, top 100",
+        "split": "test"
+      },
+      "roles": {
+        "manifest_hash": "f832a5cde14bb2e60632f7cab03df6ad55f70380693581628ff0a8cc859c13fc",
+        "pixel_hash_exact_match": true,
+        "regenerated_manifest_hash": "f832a5cde14bb2e60632f7cab03df6ad55f70380693581628ff0a8cc859c13fc",
+        "suite": "roles"
+      },
+      "stress": {
+        "count": 240,
+        "seed": 24122026,
+        "suite": "stress"
+      }
+    }
+  },
+  "note": "Completed Patram evaluation for suite=all (raw_calls=1296, batch_size=8)",
+  "output_manifest": [
+    {
+      "bytes": 1912453,
+      "path": "artifacts/decisions.jsonl",
+      "sha256": "0d6a1b80321c9ed5c4f2350e5cba031144091b462b448a8c09f8094a451966ab"
+    },
+    {
+      "bytes": 1,
+      "path": "artifacts/evidence_checks.jsonl",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "bytes": 28012,
+      "path": "artifacts/failures.csv",
+      "sha256": "693abb12077d5e2126d2edaa54da2e089f7eafc201700680eca5bad8c40c5c8d"
+    },
+    {
+      "bytes": 223545,
+      "path": "artifacts/metrics.json",
+      "sha256": "5b923d5e7fc5f794da7f02d1ec54c57f534f9683f528c0b865ffcf8c353bac79"
+    },
+    {
+      "bytes": 1699,
+      "path": "artifacts/paired_transitions.csv",
+      "sha256": "17db0360648f55621a6855ca106befc0d19e7c289e190fc15f28964b630fc0e7"
+    },
+    {
+      "bytes": 1123,
+      "path": "artifacts/photo_pairs.csv",
+      "sha256": "90551a9faf90a0def752ffba2aa56921b59905b05f1c57c264ce5c29ac00f195"
+    },
+    {
+      "bytes": 4442,
+      "path": "artifacts/policy_delta.csv",
+      "sha256": "7598c0c40d4faa7e66364c59669a99d3ba0f39937d68f39d058b99d283c38d54"
+    },
+    {
+      "bytes": 4442,
+      "path": "artifacts/risk_coverage.csv",
+      "sha256": "7598c0c40d4faa7e66364c59669a99d3ba0f39937d68f39d058b99d283c38d54"
+    },
+    {
+      "bytes": 21997,
+      "path": "artifacts/risk_coverage.pdf",
+      "sha256": "9c83a9ba9cd5888879ca545eab276266f7da319abb425178fa125d2607396f86"
+    },
+    {
+      "bytes": 328509,
+      "path": "artifacts/risk_coverage.png",
+      "sha256": "a97fedcdfcea3c00c054e299c1ffcc8ad678778c6e0ed44ffd9de6f37e0de71b"
+    },
+    {
+      "bytes": 0,
+      "path": "artifacts/risk_curve.csv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3909,
+      "path": "artifacts/role_pairs.csv",
+      "sha256": "dda54532f6fa23589c6d9277bcf3a668485983408beaf9fb14a1c47fe774be05"
+    },
+    {
+      "bytes": 6554,
+      "path": "artifacts/run_manifest.json",
+      "sha256": "75bcafcf75de6b851e461fb6abab68f407a25af4274f62fce921c1db0fbebb75"
+    },
+    {
+      "bytes": 4442,
+      "path": "artifacts/tradeoff.csv",
+      "sha256": "7598c0c40d4faa7e66364c59669a99d3ba0f39937d68f39d058b99d283c38d54"
+    },
+    {
+      "bytes": 21656,
+      "path": "artifacts/tradeoff.pdf",
+      "sha256": "30e8170133fe148ee4a0564009002f9198d6a0b3c61532b0cc5b7d5ba94bbf00"
+    },
+    {
+      "bytes": 365610,
+      "path": "artifacts/tradeoff.png",
+      "sha256": "d1e37ab843ff6b166c55b7f39b04993cbb1722f05bc6a717e09e582a34bb7e7a"
+    },
+    {
+      "bytes": 95,
+      "path": "command.txt",
+      "sha256": "281a3f9dab0b9c095b2a8dc27569d68f6fdcb70e95e6edba3cfbfe192c4bc96d"
+    },
+    {
+      "bytes": 0,
+      "path": "console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4251,
+      "path": "git_diff.patch",
+      "sha256": "653b414807c9038fd96269de39bb6b7dcaf0088c1d016a8bb0cc379732b598eb"
+    },
+    {
+      "bytes": 223545,
+      "path": "metrics.json",
+      "sha256": "283c2e227066d80435f3757fd4d16273d2860634ecf6d853009daaf69663b5e4"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261224_105317_benchmark_all",
+  "run_status": "complete",
+  "scientific_status": "frozen_primary",
+  "stage": "benchmark",
+  "started_at_utc": "2026-12-24T10:53:17.569607+00:00"
+}

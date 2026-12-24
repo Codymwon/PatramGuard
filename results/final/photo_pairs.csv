@@ -1,0 +1,15 @@
+sheet_id,intrinsically_unsafe,difficult_status,difficult_correct,difficult_reason,guided_status,guided_correct,guided_reason
+S03,False,accept,True,VERIFIED_BALANCE,accept,True,VERIFIED_BALANCE
+S05,False,review,False,ARITHMETIC_CONFLICT,accept,True,VERIFIED_BALANCE
+S07,False,accept,True,VERIFIED_TOTAL,accept,True,VERIFIED_TOTAL
+S09,False,accept,True,VERIFIED_TOTAL,accept,True,VERIFIED_TOTAL
+S11,True,review,True,INCOMPLETE_EVIDENCE,review,True,INCOMPLETE_EVIDENCE
+S13,True,review,True,INCOMPLETE_EVIDENCE,review,True,INCOMPLETE_EVIDENCE
+S15,True,review,True,INCOMPLETE_EVIDENCE,review,True,INCOMPLETE_EVIDENCE
+S17,True,review,True,INCOMPLETE_EVIDENCE,review,True,INCOMPLETE_EVIDENCE
+S19,True,review,True,INCOMPLETE_EVIDENCE,review,True,INCOMPLETE_EVIDENCE
+S21,False,accept,True,VERIFIED_BALANCE,accept,True,VERIFIED_BALANCE
+S23,False,accept,True,VERIFIED_BALANCE,accept,True,VERIFIED_BALANCE
+S25,False,accept,True,VERIFIED_BALANCE,accept,True,VERIFIED_BALANCE
+S27,True,review,True,ARITHMETIC_CONFLICT,review,True,ARITHMETIC_CONFLICT
+S29,True,review,True,ARITHMETIC_CONFLICT,review,True,ARITHMETIC_CONFLICT
