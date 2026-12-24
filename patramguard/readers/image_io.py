@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 MAX_FILE_BYTES = 25 * 1024 * 1024  # 25 MB
-MAX_DECODED_PIXELS = 25_000_000    # 25 MP safety ceiling
+MAX_DECODED_PIXELS = 64_000_000    # 64 MP safety ceiling (allows 600 DPI A4 scans like 4961x7016)
 ALLOWED_FORMATS = {"PNG", "JPEG", "JPG", "WEBP", "TIFF", "BMP"}
 
 
