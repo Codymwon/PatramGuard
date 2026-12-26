@@ -4,18 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "patramguard"
-version = "0.1.0"
+version = "0.2.0"
 description = "Verifiable invoice payable extraction and abstention pipeline for BharatGen Patram 1.5 (Track 3: Zero Silent Errors)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "pillow>=10.3.0,<12.0.0",
+    "reportlab==4.4.10", "pypdfium2==5.3.0",
+    "pyarrow>=15.0.0",
     "pydantic>=2.7.0,<3.0.0",
     "numpy>=1.26.0,<3.0.0",
     "scipy>=1.13.0,<2.0.0",
     "pandas>=2.2.0,<3.0.0",
     "matplotlib>=3.8.0,<4.0.0",
-    "streamlit>=1.35.0,<2.0.0",
+    "streamlit>=1.50.0,<2.0.0",
 ]
 
 [project.optional-dependencies]
@@ -25,9 +27,10 @@ dev = [
 risk = [
     "scikit-learn>=1.5.0,<2.0.0",
 ]
+guided = ["lm-format-enforcer==0.11.3"]
 gpu = [
-    "torch==2.10.0",
-    "torchvision==0.25.0",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
     "transformers==4.57.6",
     "accelerate>=1.0.0",
     "einops>=0.8.0",
@@ -36,8 +39,16 @@ gpu = [
     "safetensors>=0.4.0",
 ]
 
-[tool.setuptools.packages.find]
-include = ["patramguard*"]
+[tool.setuptools]
+packages = ["patramguard", "patramguard.tasks", "patramguard.benchmarks", "patramguard.expansion", "patramguard.readers", "patramguard.bundled_prompts"]
+
+[tool.setuptools.package-dir]
+"patramguard.bundled_prompts" = "prompts"
+
+[tool.setuptools.package-data]
+"patramguard.tasks" = ["*.txt"]
+patramguard = ["assets/fonts/*.ttf", "assets/fonts/*.txt"]
+"patramguard.bundled_prompts" = ["*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

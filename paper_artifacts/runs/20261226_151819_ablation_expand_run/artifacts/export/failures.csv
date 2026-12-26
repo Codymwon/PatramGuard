@@ -1,0 +1,4 @@
+reader,id,policy,task,status,expected,reason,category,secondary_reasons,shared_error,checks,technical
+fixture,56bdfadad545de5f2fe7cecb,quality,card_dob,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,7d386b190684a00644ed7d6e,direct,card_dob,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,7d386b190684a00644ed7d6e,quality,card_dob,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False

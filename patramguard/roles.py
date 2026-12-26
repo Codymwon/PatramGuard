@@ -60,7 +60,7 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
     (
         "cash_tendered",
         [
-            re.compile(r"\b(?:cash\s+tendered|amount\s+tendered|tendered|cash\s+received|cash\s+paid|cash)\b"),
+            re.compile(r"\b(?:cash\s+tendered|amount\s+tendered|tendered|cash\s+received|cash\s+paid|cash(?!\s+discount\b))\b"),
         ],
     ),
     (
@@ -73,7 +73,7 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
     (
         "subtotal",
         [
-            re.compile(r"\b(?:sub\s*-?\s*total|taxable\s+(?:value|amount|total)|assessable\s+value|net\s+value|base\s+(?:amount|charge|price|total)|total\s+before\s+tax|amount\s+before\s+tax|gross\s+before\s+tax|merchandise\s+total|item(?:s)?\s+total|bill\s+amount|net\s+charge|charges?)\b"),
+            re.compile(r"\b(?:sub\s*-?\s*total|taxable\s+(?:value|amount|total)|assessable\s+value|net\s+value|base\s+(?:amount|charge|price|total)|total\s+before\s+tax|amount\s+before\s+tax|gross\s+before\s+tax|merchandise\s+total|item(?:s)?\s+total|bill\s+amount|net\s+charge|^charges?$)\b"),
         ],
     ),
     # 3. Previous / carried balance — MUST precede balance_due
@@ -117,7 +117,7 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
     (
         "invoice_total",
         [
-            re.compile(r"\b(?:invoice\s+total|grand\s+total|bill\s+total|final\s+(?:invoice\s+)?(?:total|price|amount)|gross\s+(?:invoice\s+)?(?:total|amount)|total\s+invoice(?:\s+(?:value|amount))?|sale\s+total|receipt\s+total|total\s+amount(?:\s*\(?incl\.?\s*(?:of\s+)?(?:gst|tax|vat)\)?)?|total\s+payable|net\s+total|total\s*\(?(?:incl|inclusive)\.?(?:\s+of)?\s*(?:gst|tax|vat|all\s+taxes)?\)?)\b"),
+            re.compile(r"\b(?:invoice\s+total|grand\s+total|bill\s+total|final\s+(?:invoice\s+)?(?:total|price|amount)|gross\s+(?:invoice\s+)?(?:total|amount)|total\s+invoice(?:\s+(?:value|amount))?|sale\s+total|receipt\s+total|total\s+amount(?!\s+due\b)(?:\s*\(?incl\.?\s*(?:of\s+)?(?:gst|tax|vat)\)?)?|total\s+payable|net\s+total|total\s*\(?(?:incl|inclusive)\.?(?:\s+of)?\s*(?:gst|tax|vat|all\s+taxes)?\)?)\b"),
         ],
     ),
     # 9. Tax components (CGST, SGST, UTGST, CESS) — separate from combined tax_total (T09)

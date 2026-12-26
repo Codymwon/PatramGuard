@@ -127,3 +127,527 @@ Chronological record of every archived milestone, pilot, ablation, benchmark, an
 - **Note:** Clean independent reproduction of frozen `suite=all`: **3,240 / 3,240 bit-for-bit exact match** vs `20261224_105317_benchmark_all` (`n_differences=0`, `exact_reproduction=true`). Exported dual-format figures to `paper_artifacts/figures/` and LaTeX/CSV tables to `paper_artifacts/tables/`.
 
 
+## 20261224_121917_test_review_fixture
+- **Timestamp (UTC):** 2026-12-24T12:19:17.007220+00:00 → 2026-12-24T12:19:35.239590+00:00 (18.2323s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `uv --cache-dir .uv-cache run --no-sync python work/review_checks.py fixture`
+- **Note:** Offline fixture regression and focused verifier safety probes. See metrics for unexpected accepts. No Patram calls.
+
+## 20261224_122201_repro_review_saved_decisions
+- **Timestamp (UTC):** 2026-12-24T12:22:01.930591+00:00 → 2026-12-24T12:22:11.801971+00:00 (9.8714s)
+- **Stage / Reader / Status:** `repro` / `patram` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `uv --cache-dir .uv-cache run --no-sync python work/review_checks.py records`
+- **Note:** Post-hoc reconciliation of saved Patram decisions, counts, grouped paired diagnostics and provenance. No new inference or locked audit execution.
+
+## 20261224_122424_repro_review_outcomes
+- **Timestamp (UTC):** 2026-12-24T12:24:24.143023+00:00 → 2026-12-24T12:24:28.283014+00:00 (4.14s)
+- **Stage / Reader / Status:** `repro` / `patram` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `uv --cache-dir .uv-cache run --no-sync python work/review_figure.py`
+- **Note:** Six-suite post-hoc outcome breakdown from archived Patram counts. No new inference.
+
+### 2026-12-24 · Post-hoc review of the frozen comparison
+
+The [review and prioritized fixes](REVIEW_20261224.md) distinguish wrong numeric answers from approvals on cases requiring review. Across the six suites, B3 prevented 70 strict errors relative to B0 and withheld 177 correct answers. The strongest benefit was on conflicting evidence. Clean invoice coverage missed the proposal target. The three archived checks above used no new model calls. Scripted verifier counterexamples are fixture findings only. The selected policy and locked audit remain unchanged.
+## 20261224_145015_test_offline
+- **Timestamp (UTC):** 2026-12-24T14:50:15.349899+00:00 → 2026-12-24T14:50:17.513973+00:00 (2.1641s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/test_safety_v2.py tests/test_t01_t28_core.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261224_145405_smoke_infer
+- **Timestamp (UTC):** 2026-12-24T14:54:05.314731+00:00 → 2026-12-24T14:54:05.344705+00:00 (0.03s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image /tmp/pytest-of-aadith/pytest-12/test_cli_infer_fixture_and_no_0/examples/advance.png --task invoice_payable`
+- **Note:** unfinished_command
+
+## 20261224_145405_pilot_pilot
+- **Timestamp (UTC):** 2026-12-24T14:54:05.977444+00:00 → 2026-12-24T14:54:05.978280+00:00 (0.0008s)
+- **Stage / Reader / Status:** `pilot` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite pilot --reader fixture --out /tmp/pytest-of-aadith/pytest-12/test_evaluate_rejects_fixture_0/pilot`
+- **Note:** unfinished_command
+
+## 20261224_145406_benchmark_all
+- **Timestamp (UTC):** 2026-12-24T14:54:06.770517+00:00 → 2026-12-24T14:54:06.771334+00:00 (0.0008s)
+- **Stage / Reader / Status:** `benchmark` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out /tmp/pytest-of-aadith/pytest-12/test_evaluate_rejects_fixture_0/all`
+- **Note:** unfinished_command
+
+## 20261224_145354_test_offline
+- **Timestamp (UTC):** 2026-12-24T14:53:54.004579+00:00 → 2026-12-24T14:54:12.062889+00:00 (18.0583s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_095115_test_offline
+- **Timestamp (UTC):** 2026-12-26T09:51:15.313024+00:00 → 2026-12-26T09:51:26.214438+00:00 (10.9014s)
+- **Stage / Reader / Status:** `test` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/test_repro_v2.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_095137_test_offline
+- **Timestamp (UTC):** 2026-12-26T09:51:37.535558+00:00 → 2026-12-26T09:51:44.990923+00:00 (7.4554s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/test_repro_v2.py -k reviewer`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+### Streamlit regression check
+
+The UI probe in `20261226_095115_test_offline` failed before loading the reviewer because the test used a relative path. The corrected probe passed in `20261226_095137_test_offline`. Both fixture records are preserved. No model results were changed.
+## 20261226_095758_test_offline
+- **Timestamp (UTC):** 2026-12-26T09:57:58.840781+00:00 → 2026-12-26T09:58:05.754098+00:00 (6.9133s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/test_repro_v2.py -k 'escape_archive or signed_rows or receipt_export or source_release'`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_100147_smoke_infer
+- **Timestamp (UTC):** 2026-12-26T10:01:47.195794+00:00 → 2026-12-26T10:01:47.224707+00:00 (0.0289s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image '[PRIVATE_INPUT]' --task invoice_payable`
+- **Note:** command_rejected
+
+## 20261226_100147_pilot_pilot
+- **Timestamp (UTC):** 2026-12-26T10:01:47.910636+00:00 → 2026-12-26T10:01:47.911737+00:00 (0.0011s)
+- **Stage / Reader / Status:** `pilot` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite pilot --reader fixture --out /tmp/pytest-of-aadith/pytest-3/test_evaluate_rejects_fixture_0/pilot`
+- **Note:** command_rejected
+
+## 20261226_100148_benchmark_all
+- **Timestamp (UTC):** 2026-12-26T10:01:48.711978+00:00 → 2026-12-26T10:01:48.713204+00:00 (0.0012s)
+- **Stage / Reader / Status:** `benchmark` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out /tmp/pytest-of-aadith/pytest-3/test_evaluate_rejects_fixture_0/all`
+- **Note:** command_rejected
+
+## 20261226_100142_splits_phone_validate
+- **Timestamp (UTC):** 2026-12-26T10:01:42.048601+00:00 → 2026-12-26T10:01:52.288010+00:00 (10.2394s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.photos validate --manifest data/manifests/photos.json`
+- **Note:** Photo integrity check
+
+## 20261226_100136_test_offline
+- **Timestamp (UTC):** 2026-12-26T10:01:36.343384+00:00 → 2026-12-26T10:01:58.806974+00:00 (22.4636s)
+- **Stage / Reader / Status:** `test` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_100410_repro_source_release
+- **Timestamp (UTC):** 2026-12-26T10:04:10.084311+00:00 → 2026-12-26T10:04:10.777939+00:00 (0.6936s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/build_release.py`
+- **Note:** Local source-only export. No model calls or publishing.
+
+## 20261226_100416_smoke_infer
+- **Timestamp (UTC):** 2026-12-26T10:04:16.169611+00:00 → 2026-12-26T10:04:16.199451+00:00 (0.0298s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image '[PRIVATE_INPUT]' --task invoice_payable`
+- **Note:** command_rejected
+
+## 20261226_100416_pilot_pilot
+- **Timestamp (UTC):** 2026-12-26T10:04:16.898420+00:00 → 2026-12-26T10:04:16.899306+00:00 (0.0009s)
+- **Stage / Reader / Status:** `pilot` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite pilot --reader fixture --out /tmp/pytest-of-aadith/pytest-4/test_evaluate_rejects_fixture_0/pilot`
+- **Note:** command_rejected
+
+## 20261226_100417_benchmark_all
+- **Timestamp (UTC):** 2026-12-26T10:04:17.672464+00:00 → 2026-12-26T10:04:17.673536+00:00 (0.0011s)
+- **Stage / Reader / Status:** `benchmark` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out /tmp/pytest-of-aadith/pytest-4/test_evaluate_rejects_fixture_0/all`
+- **Note:** command_rejected
+
+## 20261226_100405_test_offline
+- **Timestamp (UTC):** 2026-12-26T10:04:05.059687+00:00 → 2026-12-26T10:04:28.334614+00:00 (23.2749s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_100612_repro_release_integrity
+- **Timestamp (UTC):** 2026-12-26T10:06:12.980980+00:00 → 2026-12-26T10:06:29.946598+00:00 (16.9656s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/release_check_100410.py`
+- **Note:** Rebuilt the source ZIP, checked wheel, clean offline tests, role pixels and original archive pins.
+
+
+## 2026-12-26 · Post-freeze software and release checks
+
+The v2 changes address the fixture counterexamples and the provenance gaps identified in the 24 December review. They carry a new parser and verifier version. No original benchmark, policy, manifest or audit result was replaced.
+
+- The full fixture run `20261226_100136_test_offline` had 106 passes and one diagnostic mismatch. The check rejected the altered seed before the policy hash comparison. The corrected check and additional tests passed in `20261226_100405_test_offline` (110/110). Both runs remain archived. Expected missing-model and forbidden-fixture subprocess exits are part of the test suite.
+- `20261226_100142_splits_phone_validate` validated the 28 stored views of 14 sheets without inference. The historical private mapping stays outside the source distribution.
+- `20261226_100410_repro_source_release` created a 77-file allowlisted source tree and checksum list. A fresh offline Python 3.11.15 environment installed from the unpacked ZIP passed dependency checks and 110/110 tests. A public v2 freeze succeeded and the five simulated cases produced three correct approvals, zero wrong, one review and one abstention.
+- `20261226_100612_repro_release_integrity` includes the separate clean-install summaries, the verification script and checksums. The ZIP rebuilt byte-for-byte, the wheel contained the expected code, prompts, fonts and licences, all 80 regenerated role images matched the pixel pins and the original primary, reproduction and audit output checksums matched. The recorded historical source mismatch remains unresolved.
+
+These are software and artifact checks only. There was no live GPU inference, Colab session, new audit or performance comparison. The original benchmark limitations and the need for independently held-out evidence still apply.
+## 20261226_102224_splits_expand_generate
+- **Timestamp (UTC):** 2026-12-26T10:22:24.017701+00:00 → 2026-12-26T10:23:00.144285+00:00 (36.1266s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --out work/expansion-development/render01`
+- **Note:** ValueError
+
+## 20261226_102314_splits_expand_generate
+- **Timestamp (UTC):** 2026-12-26T10:23:14.710055+00:00 → 2026-12-26T10:23:15.976352+00:00 (1.2663s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --dataset cards --out work/expansion-development/cards01`
+- **Note:** Research expansion X1.0.0 generate / fixture
+
+## 20261226_102316_splits_expand_generate
+- **Timestamp (UTC):** 2026-12-26T10:23:16.973508+00:00 → 2026-12-26T10:24:02.294557+00:00 (45.321s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --out work/expansion-development/render02`
+- **Note:** Research expansion X1.0.0 generate / fixture
+
+## 20261226_102701_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T10:27:01.260302+00:00 → 2026-12-26T10:27:03.092656+00:00 (1.8323s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/expansion-development/cards01/pack --out work/expansion-development/pilot01`
+- **Note:** KeyError
+
+## 20261226_102711_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T10:27:11.765886+00:00 → 2026-12-26T10:27:13.821708+00:00 (2.0558s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/expansion-development/cards01/pack --out work/expansion-development/pilot02`
+- **Note:** Research expansion X1.0.0 run / fixture
+
+## 20261226_102714_splits_expand_generate
+- **Timestamp (UTC):** 2026-12-26T10:27:14.586050+00:00 → 2026-12-26T10:27:21.900197+00:00 (7.3141s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --dataset study --out work/expansion-development/study01`
+- **Note:** Research expansion X1.0.0 generate / fixture
+
+## 20261226_102704_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T10:27:04.074371+00:00 → 2026-12-26T10:28:02.906303+00:00 (58.8319s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/expansion-development/render02/pack --out work/expansion-development/run01`
+- **Note:** Research expansion X1.0.0 run / fixture
+
+## 20261226_103224_test_offline
+- **Timestamp (UTC):** 2026-12-26T10:32:24.327052+00:00 → 2026-12-26T10:32:35.110018+00:00 (10.783s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/expansion`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_103329_test_offline
+- **Timestamp (UTC):** 2026-12-26T10:33:29.699470+00:00 → 2026-12-26T10:33:43.703251+00:00 (14.0038s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/expansion/test_workflow.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_150018_splits_expand_generate
+- **Timestamp (UTC):** 2026-12-26T15:00:18.018540+00:00 → 2026-12-26T15:01:03.163716+00:00 (45.1452s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --out work/x11-development`
+- **Note:** Research expansion X1.1.0 generate / fixture
+
+## 20261226_150103_splits_expand_generate
+- **Timestamp (UTC):** 2026-12-26T15:01:03.782288+00:00 → 2026-12-26T15:01:10.663343+00:00 (6.8811s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --dataset study --out work/x11-reserved`
+- **Note:** Research expansion X1.1.0 generate / fixture
+
+## 20261226_150111_test_expand_validate
+- **Timestamp (UTC):** 2026-12-26T15:01:11.283101+00:00 → 2026-12-26T15:01:23.736688+00:00 (12.4536s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand validate --pack work/x11-development/pack --out work/x11-validation`
+- **Note:** Research expansion X1.1.0 validate / fixture
+
+## 20261226_150630_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:06:30.719387+00:00 → 2026-12-26T15:07:32.550672+00:00 (61.8313s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture`
+- **Note:** TypeError
+
+## 20261226_150909_smoke_infer
+- **Timestamp (UTC):** 2026-12-26T15:09:09.409773+00:00 → 2026-12-26T15:09:09.442916+00:00 (0.0331s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image '[PRIVATE_INPUT]' --task invoice_payable`
+- **Note:** command_rejected
+
+## 20261226_150910_pilot_pilot
+- **Timestamp (UTC):** 2026-12-26T15:09:10.376249+00:00 → 2026-12-26T15:09:10.377380+00:00 (0.0011s)
+- **Stage / Reader / Status:** `pilot` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite pilot --reader fixture --out /tmp/pytest-of-aadith/pytest-7/test_evaluate_rejects_fixture_0/pilot`
+- **Note:** command_rejected
+
+## 20261226_150911_benchmark_all
+- **Timestamp (UTC):** 2026-12-26T15:09:11.454591+00:00 → 2026-12-26T15:09:11.455880+00:00 (0.0013s)
+- **Stage / Reader / Status:** `benchmark` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out /tmp/pytest-of-aadith/pytest-7/test_evaluate_rejects_fixture_0/all`
+- **Note:** command_rejected
+
+## 20261226_150846_test_offline
+- **Timestamp (UTC):** 2026-12-26T15:08:46.745424+00:00 → 2026-12-26T15:09:21.560045+00:00 (34.8146s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_150939_smoke_expand_inspect
+- **Timestamp (UTC):** 2026-12-26T15:09:39.337147+00:00 → 2026-12-26T15:09:39.348746+00:00 (0.0116s)
+- **Stage / Reader / Status:** `smoke` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand inspect`
+- **Note:** Research expansion X1.1.0 inspect / fixture
+
+## 20261226_150843_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:08:43.259436+00:00 → 2026-12-26T15:09:50.977184+00:00 (67.7177s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture`
+- **Note:** Research expansion X1.1.0 run / fixture
+
+## 20261226_150940_test_expand_parity
+- **Timestamp (UTC):** 2026-12-26T15:09:40.067646+00:00 → 2026-12-26T15:09:54.236246+00:00 (14.1686s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand parity --pack work/x11-development/pack --dataset cards --batch-size 2`
+- **Note:** Research expansion X1.1.0 parity / fixture
+
+## 20261226_150954_test_expand_validate
+- **Timestamp (UTC):** 2026-12-26T15:09:54.919155+00:00 → 2026-12-26T15:09:55.955261+00:00 (1.0361s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand validate --pack work/x11-reserved/pack`
+- **Note:** Research expansion X1.1.0 validate / fixture
+
+## 20261226_151000_repro_expand_report
+- **Timestamp (UTC):** 2026-12-26T15:10:00.362073+00:00 → 2026-12-26T15:10:17.864126+00:00 (17.5021s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand report --run results/expansion/X1.1.0/20261226_150843_ablation_expand_run`
+- **Note:** Research expansion X1.1.0 report / fixture
+
+## 20261226_150951_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:09:51.876340+00:00 → 2026-12-26T15:10:54.854578+00:00 (62.9782s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture`
+- **Note:** Research expansion X1.1.0 run / fixture
+
+## 20261226_151100_repro_expand_compare
+- **Timestamp (UTC):** 2026-12-26T15:11:00.235614+00:00 → 2026-12-26T15:11:01.548048+00:00 (1.3124s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand compare --run results/expansion/X1.1.0/20261226_150951_ablation_expand_run --baseline results/expansion/X1.1.0/20261226_150843_ablation_expand_run`
+- **Note:** Research expansion X1.1.0 compare / fixture
+
+## 20261226_151544_smoke_infer
+- **Timestamp (UTC):** 2026-12-26T15:15:44.690432+00:00 → 2026-12-26T15:15:44.720567+00:00 (0.0301s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image '[PRIVATE_INPUT]' --task invoice_payable`
+- **Note:** command_rejected
+
+## 20261226_151545_pilot_pilot
+- **Timestamp (UTC):** 2026-12-26T15:15:45.628770+00:00 → 2026-12-26T15:15:45.629674+00:00 (0.0009s)
+- **Stage / Reader / Status:** `pilot` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite pilot --reader fixture --out /tmp/pytest-of-aadith/pytest-8/test_evaluate_rejects_fixture_0/pilot`
+- **Note:** command_rejected
+
+## 20261226_151546_benchmark_all
+- **Timestamp (UTC):** 2026-12-26T15:15:46.717787+00:00 → 2026-12-26T15:15:46.719396+00:00 (0.0016s)
+- **Stage / Reader / Status:** `benchmark` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out /tmp/pytest-of-aadith/pytest-8/test_evaluate_rejects_fixture_0/all`
+- **Note:** command_rejected
+
+## 20261226_151523_test_offline
+- **Timestamp (UTC):** 2026-12-26T15:15:23.146297+00:00 → 2026-12-26T15:15:56.823686+00:00 (33.6774s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+
+## 20261226_151516_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:15:16.467794+00:00 → 2026-12-26T15:16:23.877359+00:00 (67.4096s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture`
+- **Note:** Research expansion X1.1.0 run / fixture
+
+## 20261226_151639_repro_source_release
+- **Timestamp (UTC):** 2026-12-26T15:16:39.665028+00:00 → 2026-12-26T15:16:40.026621+00:00 (0.3616s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/build_release.py`
+- **Note:** Local source-only export. No model calls or publishing.
+
+## 20261226_151635_repro_expand_report
+- **Timestamp (UTC):** 2026-12-26T15:16:35.554272+00:00 → 2026-12-26T15:16:51.146973+00:00 (15.5927s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand report --run results/expansion/X1.1.0/20261226_151516_ablation_expand_run`
+- **Note:** Research expansion X1.1.0 report / fixture
+
+## 20261226_151645_repro_expansion_install
+- **Timestamp (UTC):** 2026-12-26T15:16:45.360404+00:00 → 2026-12-26T15:17:27.473305+00:00 (42.1129s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/verify_expansion_release.py work/20261226_151639_repro_source_release/PatramGuard.zip work/expansion-development/original.sha256`
+- **Note:** Fresh offline uv install, isolated wheel import, regression and ZIP rebuild.
+
+## 20261226_151624_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:16:24.682289+00:00 → 2026-12-26T15:17:29.219338+00:00 (64.537s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture`
+- **Note:** Research expansion X1.1.0 run / fixture
+
+## 20261226_151734_repro_expand_compare
+- **Timestamp (UTC):** 2026-12-26T15:17:34.339651+00:00 → 2026-12-26T15:17:35.876925+00:00 (1.5373s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand compare --run results/expansion/X1.1.0/20261226_151624_ablation_expand_run --baseline results/expansion/X1.1.0/20261226_151516_ablation_expand_run`
+- **Note:** Research expansion X1.1.0 compare / fixture
+
+## 20261226_151817_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:18:17.118362+00:00 → 2026-12-26T15:18:18.630772+00:00 (1.5124s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `partial` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/resume_smoke.py`
+- **Note:** KeyboardInterrupt
+
+## 20261226_151819_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:18:19.129154+00:00 → 2026-12-26T15:18:20.315048+00:00 (1.1859s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/resume_smoke.py`
+- **Note:** Research expansion X1.1.0 run / fixture
+
+## 20261226_151820_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:18:20.799368+00:00 → 2026-12-26T15:18:21.494095+00:00 (0.6947s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/resume_smoke.py`
+- **Note:** Research expansion X1.1.0 run / fixture
+
+## 20261226_151821_repro_expand_compare
+- **Timestamp (UTC):** 2026-12-26T15:18:21.961076+00:00 → 2026-12-26T15:18:21.970499+00:00 (0.0094s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/resume_smoke.py`
+- **Note:** ValueError
+
+## 20261226_151816_test_x11_resume
+- **Timestamp (UTC):** 2026-12-26T15:18:16.810187+00:00 → 2026-12-26T15:18:22.117059+00:00 (5.3069s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/resume_smoke.py`
+- **Note:** Injected fixture interruption. Three reused predictions. Independent comparison refused as required.
+
+## 20261226_151830_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:18:30.949671+00:00 → 2026-12-26T15:18:33.428710+00:00 (2.479s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `unavailable` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-reserved/pack --reader fixture --fresh`
+- **Note:** Expansion gate unavailable
+
+## 20261226_151834_splits_expand_intake
+- **Timestamp (UTC):** 2026-12-26T15:18:34.488999+00:00 → 2026-12-26T15:18:34.492920+00:00 (0.0039s)
+- **Stage / Reader / Status:** `splits` / `fixture` / `unavailable` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand intake --source patrambench`
+- **Note:** Expansion gate unavailable
+
+## 20261226_151835_fit_expand_fit
+- **Timestamp (UTC):** 2026-12-26T15:18:35.547581+00:00 → 2026-12-26T15:18:39.808187+00:00 (4.2606s)
+- **Stage / Reader / Status:** `fit` / `fixture` / `unavailable` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand fit --run results/expansion/X1.1.0/20261226_151516_ablation_expand_run`
+- **Note:** Expansion gate unavailable
+
+## 20261226_151840_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T15:18:40.879402+00:00 → 2026-12-26T15:18:46.851425+00:00 (5.972s)
+- **Stage / Reader / Status:** `ablation` / `fixture` / `unavailable` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --config config/expansion/short.json --reader fixture --fresh`
+- **Note:** Expansion gate unavailable
+
+
+## 2026-12-26 · X1.1.0 software and fixture decision
+
+Reader = fixture. These runs check the experimental machinery. No GPU inference, independent language sign-off, camera data, real dataset scoring or holdout decisions were made. The original Track 3 reader and locked audit remain separate. The development question was whether two independent readings can recover a printed residual when an adjustment is missed. The simulated off-box omission is deliberately scripted. It does not estimate the frequency of such errors.
+
+Runs 151516 and 151624 independently produced 8,283 case-policy decisions on 607 synthetic requests. The comparison at 151734 matched all keys. There were 2,516 simulated calls in the first run and zero live model calls. The first complete diagnostic pair at 150843 and 150951 also matched under its own code hash. Use 151635 for final chart and table exports. Results include 286 separate policy cohorts, with descriptive exact bounds and paired family resampling. No pooled generalization claim.
+
+For the 46 scripted payable questions, direct accepted 28 correct and eight unsafe, with zero reviews and ten abstentions. X1 B3 accepted 26 correct, none unsafe, with 16 reviews and four abstentions. The guarded recovery policy accepted 28 correct, none unsafe, with 14 reviews and four abstentions. B4 accepted 18 correct with 24 reviews and four abstentions. The 240 bilingual variants and eight controls are distinct from the three fictional OCR examples. Four clear pilot DOBs were accepted correctly. Two conflicts were referred and two missing targets withheld. No threshold was fitted. Prior failure slices remain in their original archives. They were never used to tune this development exercise.
+
+The archived software suite at 151523 passed 166 tests. The 151645 offline installation passed 166 again, reproduced the 125-input ZIP byte for byte and matched all 355 pre-work historical file digests. The 151816 fault injection interrupted 151817 after three cases. The resumed run used 15 simulated reads versus 24 fresh, preserving the checkpoint and matching all 56 decisions. The deliberate 151821 comparison rejection confirms that a resumed run cannot serve as an independent replicate. The large study, unavailable PatramBench intake, fixture risk fit and constrained fixture decoding each exited unavailable in 151830 through 151840.
+
+**Decision** · Defer promotion for all tasks. Baseline and verifier losses, unverified Indic text, live transcript failures, low risk-class support, provider terms, real retakes and GPU parity remain open. No expansion is enabled by default. See docs/X1.md and docs/SOURCES.md for protocols and intake limits.
+
+### Append-only corrections
+
+- 20261226_102224_splits_expand_generate → 20261226_102314_splits_expand_generate · The draft PDF writer failed on an invalid colour. Repaired the palette before generating the pilot.
+- 20261226_102701_ablation_expand_run → 20261226_102711_ablation_expand_run · The nonfinancial fixture lacked the separate evidence key. Diagnostic evidence now explicitly repeats B for fixtures.
+- 20261226_102314_splits_expand_generate → 20261226_150018_splits_expand_generate · Replaced draft printable and script materials with the X1.1.0 development pack and embedded fonts.
+- 20261226_102316_splits_expand_generate → 20261226_150018_splits_expand_generate · Draft X1.0.0 excluded the separate scripted OCR checks and independent capture check. Retain as a development draft.
+- 20261226_102714_splits_expand_generate → 20261226_150103_splits_expand_generate · Draft study booklet replaced by the versioned X1.1.0 generation. Neither is eligible for scoring.
+- 20261226_102704_ablation_expand_run → 20261226_151516_ablation_expand_run · Draft financial task scope and provisional batch logging. X1.1.0 isolates gross verification from residual-only adjustments, logs each case and adds the OCR cohort.
+- 20261226_102711_ablation_expand_run → 20261226_151820_ablation_expand_run · Replaced provisional per-batch diagnostic nesting with individual case logs, using the X1.1.0 pilot.
+- 20261226_150630_ablation_expand_run → 20261226_150843_ablation_expand_run · Scoring failed on per-batch search diagnostics. Each prediction now keeps the log for that request only.
+- 20261226_151000_repro_expand_report → 20261226_151635_repro_expand_report · The original chart could hide coincident policy points. Updated figures display each policy on its own row. Counts are unchanged.
+## 20261226_152052_repro_x11_delivery
+- **Timestamp (UTC):** 2026-12-26T15:20:52.037214+00:00 → 2026-12-26T15:20:52.295369+00:00 (0.2582s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/delivery.py`
+- **Note:** FileNotFoundError
+
+## 20261226_152101_repro_x11_delivery
+- **Timestamp (UTC):** 2026-12-26T15:21:01.910940+00:00 → 2026-12-26T15:21:06.540101+00:00 (4.6292s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/delivery.py`
+- **Note:** Fixture delivery checked against run manifests, release and original file digests.
+
+## 20261226_152131_repro_x11_delivery
+- **Timestamp (UTC):** 2026-12-26T15:21:31.789864+00:00 → 2026-12-26T15:21:35.791724+00:00 (4.0019s)
+- **Stage / Reader / Status:** `repro` / `fixture` / `complete` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' work/expansion-development/delivery.py`
+- **Note:** Fixture delivery checked against run manifests, release and original file digests.
+
+
+## 26 December 2026 · Final delivery cross-check
+
+Reader = fixture. The final bundle is 20261226_152131_repro_x11_delivery. Source ZIP and experimental archives are unchanged by these packaging corrections.
+
+- 20261226_152052_repro_x11_delivery → 20261226_152131_repro_x11_delivery · Delivery check included its still-open run folder. Exclude it by run ID.
+- 20261226_152101_repro_x11_delivery → 20261226_152131_repro_x11_delivery · Delivery prose overstated withheld answerable requests. The saved recovery counts give 30 answerable minus 28 accepted, so two were withheld. The raw results and source ZIP did not change.

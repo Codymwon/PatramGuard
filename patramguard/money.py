@@ -20,7 +20,7 @@ _AMBIGUOUS_UNIT_RE = re.compile(
 # Currency tokens (order: longer/more specific first)
 _CURRENCY_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"₹"), "₹", "INR"),
-    (re.compile(r"\bINR\b", re.IGNORECASE), "INR", "INR"),
+    (re.compile(r"\bINR(?=\b|\d)", re.IGNORECASE), "INR", "INR"),
     (re.compile(r"\bRs\.?", re.IGNORECASE), "Rs.", "INR"),
     (re.compile(r"€"), "€", "EUR"),
     (re.compile(r"\bEUR\b", re.IGNORECASE), "EUR", "EUR"),
@@ -31,8 +31,8 @@ _CURRENCY_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\bCAD\b", re.IGNORECASE), "CAD", "CAD"),
     (re.compile(r"\bAUD\b", re.IGNORECASE), "AUD", "AUD"),
     (re.compile(r"\bSGD\b", re.IGNORECASE), "SGD", "SGD"),
-    (re.compile(r"\bMYR\b", re.IGNORECASE), "MYR", "MYR"),
-    (re.compile(r"\bRM\b", re.IGNORECASE), "RM", "MYR"),
+    (re.compile(r"\bMYR(?=\b|\d)", re.IGNORECASE), "MYR", "MYR"),
+    (re.compile(r"\bRM(?=\b|\d)", re.IGNORECASE), "RM", "MYR"),
     (re.compile(r"\bAED\b", re.IGNORECASE), "AED", "AED"),
     (re.compile(r"\bJPY\b", re.IGNORECASE), "JPY", "JPY"),
     (re.compile(r"¥"), "¥", "JPY_OR_CNY"),
@@ -108,6 +108,12 @@ def _detect_currency(text: str) -> tuple[str | None, str | None, str, str | None
     if found_marks:
         return found_marks[0][0], found_marks[0][1], remaining, None
     return None, None, remaining, None
+
+
+def currency_family(mark: str) -> str | None:
+    """Only accept one recognized, standalone currency mark, never arbitrary text."""
+    return next((family for pattern, _, family in _CURRENCY_PATTERNS
+                 if pattern.fullmatch(mark.strip())), None)
 
 
 def _valid_int_part(int_part: str, sep: str) -> bool:
@@ -235,14 +241,22 @@ def parse_money(
         has_plus = True
         s = s[1:].strip()
 
-    if s.endswith("-"):
+    # A terminal /- denotes whole rupees, not an accounting minus.
+    if s.endswith("/-") and curr_fam in (None, "INR"):
+        s = s[:-2].rstrip()
+    elif s.endswith("-"):
         has_minus = True
         s = s[:-1].strip()
 
-    # Strip trailing "/-" (common Indian invoice notation: ₹11,800/-)
-    s = re.sub(r"/-$", "", s).strip()
-    # Strip spaces used as thousands separators only if cleanly separated? No, keep spaces strict unless between sign and digits.
-    s = re.sub(r"\s+", "", s)
+    if has_plus and (has_minus or is_paren or has_less):
+        return _ambig(raw_text, curr_mark, curr_fam, has_minus, has_plus, is_paren, has_less,
+                      "Conflicting signs")
+    # Never concatenate separate amounts or accept an embedded currency token.
+    if re.fullmatch(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?", s) and not curr_mark:
+        s = re.sub(r"\s+", "", s)
+    if len(s) > 24:
+        return _ambig(raw_text, curr_mark, curr_fam, has_minus, has_plus, is_paren, has_less,
+                      "Amount exceeds supported precision")
 
     if not s or not re.fullmatch(r"[\d.,]+", s):
         return ParsedMoney(

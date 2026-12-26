@@ -1,0 +1,4 @@
+20261226_102314_splits_expand_generate fixture
+Pack [HOME]/Hackathon Projects/PatramGuard/local_traces/20261226_102314_splits_expand_generate/pack
+Output work/expansion-development/cards01
+{"requests": 8, "routes": {"cards": {"abstain": 2, "accept": 4, "review": 2}}, "shaping": {"freetype2": "2.13.3", "harfbuzz": "11.2.1", "raqm": "0.10.1"}, "reader": "fixture"}

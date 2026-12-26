@@ -1,0 +1,26 @@
+{
+  "version": "X1.1.0",
+  "seed": 24122026,
+  "dataset": "all",
+  "model": {
+    "model_id": "bharatgenai/Patram1.5-7B",
+    "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "dtype": "bfloat16",
+    "do_sample": false,
+    "max_image_side": 1600,
+    "max_new_tokens_direct": 256,
+    "max_new_tokens_rows": 1024
+  },
+  "policies": ["direct", "transcript", "agreement", "B3", "evidence", "quality", "random"],
+  "financial": ["original","amount","no_role","no_arithmetic","no_currency","no_completeness","no_uniqueness","B4","short","margin","recovery","guided"],
+  "bootstrap": 2000,
+  "unavailable": {
+    "B0C":"No verified native target confidence",
+    "B3E":"Original localisation pilot failed. X1 evidence is a separate read.",
+    "B3R":"No validated task and language specific ranker",
+    "B3ER":"Evidence and risk promotion criteria not met",
+    "constrained":"Requires explicit Patram run with lm-format-enforcer installed",
+    "study":"Pending human and pilot photo review",
+    "promotion":"No separately sized, predeclared and reviewed holdout"
+  }
+}

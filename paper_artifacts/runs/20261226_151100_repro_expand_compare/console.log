@@ -1,0 +1,3 @@
+20261226_151100_repro_expand_compare fixture
+Output results/expansion/X1.1.0/20261226_151100_repro_expand_compare
+{"keys": 8283, "different": [], "exact_reproduction": true, "cross_hardware": false, "runs": ["20261226_150951_ablation_expand_run", "20261226_150843_ablation_expand_run"], "reader": "fixture"}

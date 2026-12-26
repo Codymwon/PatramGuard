@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/verify_expansion_release.py work/20261226_151639_repro_source_release/PatramGuard.zip work/expansion-development/original.sha256

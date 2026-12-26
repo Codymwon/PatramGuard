@@ -1,0 +1,8 @@
+reader,dataset,task,lang,policy,N,C,W,A,R,U,accepted_accuracy,coverage,answerable_coverage,upper_error_95,accepted_error,review_share,abstention_share,correct_yield,technical_failures
+fixture,tables,table_cell,en,direct,10,4,1,5,3,2,0.8,0.5,1.0,0.6574083180011376,0.2,0.3,0.2,0.4,0
+fixture,tables,table_cell,en,transcript,10,4,0,4,4,2,1.0,0.4,1.0,0.5271291954984121,0.0,0.4,0.2,0.4,0
+fixture,tables,table_cell,en,agreement,10,4,0,4,4,2,1.0,0.4,1.0,0.5271291954984121,0.0,0.4,0.2,0.4,0
+fixture,tables,table_cell,en,B3,10,4,0,4,4,2,1.0,0.4,1.0,0.5271291954984121,0.0,0.4,0.2,0.4,0
+fixture,tables,table_cell,en,evidence,10,4,0,4,4,2,1.0,0.4,1.0,0.5271291954984121,0.0,0.4,0.2,0.4,0
+fixture,tables,table_cell,en,quality,10,3,1,4,4,2,0.75,0.4,0.75,0.7513953742698184,0.25,0.4,0.2,0.3,0
+fixture,tables,table_cell,en,random,10,3,1,4,4,2,0.75,0.4,0.75,0.7513953742698184,0.25,0.4,0.2,0.3,0

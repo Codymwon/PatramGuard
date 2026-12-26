@@ -36,41 +36,25 @@ def main() -> int:
     if args.batch_size < 2:
         raise ValueError("--batch-size must be >= 2 for parity comparison")
 
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        try:
-            from google.colab import userdata  # type: ignore
+    if Path("/content").exists() or "COLAB_GPU" in os.environ:
+        from patramguard.colab import setup_drive
+        setup_drive()
+    with RunArchiver(stage="test", tag=f"batch_parity_bs{args.batch_size}", reader="patram") as arch:
+        return _check(args, arch)
 
-            token = userdata.get("HF_TOKEN")
-            if token:
-                os.environ["HF_TOKEN"] = token
-        except Exception:
-            pass
-    if not token:
-        raise RuntimeError("HF_TOKEN missing from env / Colab Secrets.")
 
-    drive_root = Path("/content/drive/MyDrive/PatramGuard_Artifacts")
-    if Path("/content/drive/MyDrive").exists():
-        drive_root.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("PATRAMGUARD_DRIVE_MIRROR", str(drive_root))
-        hf_home = drive_root / "hf_cache"
-        hf_home.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("HF_HOME", str(hf_home))
-
+def _check(args, arch):
+    from patramguard.integrity import reader_config, validate_frozen
     cfg_path = Path(args.config)
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     direct_fmt = cfg["pilot"]["selected_direct_format"]
     rows_fmt = cfg["pilot"]["selected_rows_format"]
 
-    reader = PatramReader(
-        PatramConfig(
-            model_id=cfg["model"]["model_id"],
-            revision=cfg["model"]["revision"],
-            direct_format=direct_fmt,
-            rows_format=rows_fmt,
-        )
-    )
-
+    arch.configure(cfg_path, cfg)
+    if cfg.get("frozen"):
+        validate_frozen(cfg)
+    reader = PatramReader(reader_config(cfg))
+    arch.accounting.attach(reader)
     specs = generate_dev_and_pilot_specs()[: args.n_pages]
     images = []
     case_ids = []
@@ -83,14 +67,16 @@ def main() -> int:
         case_ids.append(spec.case_id)
 
     # Warmup 1 call so CUDA compilation doesn't distort batch=1 timing
-    _ = run_base_reads(images[0], "invoice_payable", reader, direct_format=direct_fmt, rows_format=rows_fmt, need_rows=True)
+    warmup = run_base_reads(images[0], "invoice_payable", reader, direct_format=direct_fmt, rows_format=rows_fmt, need_rows=True)
 
+    arch.record_case("warmup", case_ids[0], warmup, {})
     print(f"\n[parity] Running {len(images)} pages with batch_size=1...", flush=True)
     t0 = time.perf_counter()
-    traces_b1 = [
-        run_base_reads(img, "invoice_payable", reader, direct_format=direct_fmt, rows_format=rows_fmt, need_rows=True)
-        for img in images
-    ]
+    traces_b1 = []
+    for cid, img in zip(case_ids, images, strict=True):
+        trace = run_base_reads(img, "invoice_payable", reader, direct_format=direct_fmt, rows_format=rows_fmt)
+        arch.record_case("single", cid, trace, {"B3": decide("invoice_payable", trace.direct, trace.rows, "B3")})
+        traces_b1.append(trace)
     sec_b1 = time.perf_counter() - t0
 
     print(f"[parity] Running {len(images)} pages with batch_size={args.batch_size}...", flush=True)
@@ -108,6 +94,8 @@ def main() -> int:
                 need_rows=True,
             )
         )
+        for cid, trace in zip(case_ids[start:start+len(chunk)], traces_bn[start:], strict=True):
+            arch.record_case("batched", cid, trace, {"B3": decide("invoice_payable", trace.direct, trace.rows, "B3")})
     sec_bn = time.perf_counter() - t1
 
     n = len(images)
@@ -136,7 +124,7 @@ def main() -> int:
         parsed_b_match += int(b_parsed_eq)
         b3_exact_match += int(b3_eq)
         actual_bs = int(t_n.token_stats.get("batch_size", 1))
-        if actual_bs <= 1 and len(images) > 1:
+        if t_n.token_stats.get("batch_fallback") or (actual_bs <= 1 and len(images) > 1):
             fallback_count += 1
 
         lp1 = (t_1.token_stats.get("direct") or {}).get("aligned_amount_logprob_mean")
@@ -187,8 +175,7 @@ def main() -> int:
         "per_case": per_case,
     }
 
-    arch = RunArchiver(stage="test", tag=f"batch_parity_bs{args.batch_size}", reader="patram", scientific_status="dev")
-    out_path = Path("results/batch_parity_report.json")
+    out_path = Path("work") / arch.run_id / "batch_parity_report.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     arch.copy_into_artifacts(out_path)

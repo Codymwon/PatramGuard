@@ -1,0 +1,4 @@
+20261226_150103_splits_expand_generate fixture
+Pack [HOME]/Hackathon Projects/PatramGuard/local_traces/20261226_150103_splits_expand_generate/pack
+Output work/x11-reserved
+{"requests": 100, "routes": {"study": {"abstain": 30, "accept": 50, "review": 20}}, "shaping": {"freetype2": "2.13.3", "harfbuzz": "11.2.1", "raqm": "0.10.1"}, "reader": "fixture"}

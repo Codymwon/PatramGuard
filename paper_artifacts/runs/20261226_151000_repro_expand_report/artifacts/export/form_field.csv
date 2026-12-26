@@ -1,0 +1,8 @@
+reader,dataset,task,lang,policy,N,C,W,R,U,accepted_accuracy,coverage,accepted_error,review_share,abstention_share
+fixture,forms,form_field,en,direct,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5
+fixture,forms,form_field,en,transcript,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5
+fixture,forms,form_field,en,agreement,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5
+fixture,forms,form_field,en,B3,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5
+fixture,forms,form_field,en,evidence,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5
+fixture,forms,form_field,en,quality,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5
+fixture,forms,form_field,en,random,4,2,0,0,2,1.0,0.5,0.0,0.0,0.5

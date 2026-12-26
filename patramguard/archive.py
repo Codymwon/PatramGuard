@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import io
+import shlex
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
+from patramguard.telemetry import Accounting
 import importlib.metadata
 import json
 import os
@@ -44,7 +48,9 @@ _SECRET_PATTERNS = [
 
 def scrub_secrets(text: str) -> str:
     """Remove tokens or secret values before writing logs or artifacts."""
-    cleaned = text
+    cleaned = text.replace(str(Path.home()) + "/", "[HOME]/")
+    cleaned = re.sub(r"(?i)((?:api[_-]?key|access[_-]?token|password|secret|hf_token)[\x22\x27]*\s*[=:]\s*[\x22\x27]*)([^\s\x22\x27,}]+)",
+                     r"\1[REDACTED]", cleaned)
     hf_tok = os.environ.get("HF_TOKEN")
     if hf_tok and len(hf_tok) >= 6:
         cleaned = cleaned.replace(hf_tok, "[REDACTED_HF_TOKEN]")
@@ -82,6 +88,11 @@ def _pkg_version(name: str) -> str | None:
 
 def _git_info(repo_root: Path) -> tuple[str | None, bool, str]:
     try:
+        git_root = subprocess.check_output(
+            ["git", "rev-parse", "--show-toplevel"], cwd=repo_root, stderr=subprocess.DEVNULL, text=True
+        ).strip()
+        if Path(git_root).resolve() != repo_root.resolve():
+            return None, False, ""
         commit = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=repo_root, stderr=subprocess.DEVNULL, text=True
         ).strip()
@@ -98,7 +109,8 @@ def _git_info(repo_root: Path) -> tuple[str | None, bool, str]:
     if dirty:
         try:
             diff_text = subprocess.check_output(
-                ["git", "diff"], cwd=repo_root, stderr=subprocess.DEVNULL, text=True
+                ["git", "diff", "HEAD", "--", "patramguard", "tests", "prompts", "evaluate.py",
+                 "app.py", "pyproject.toml", "scripts", "config/dev.json", ":(exclude)scripts/process_phone_drive.py"], cwd=repo_root, stderr=subprocess.DEVNULL, text=True
             )
         except Exception:
             diff_text = ""
@@ -197,6 +209,30 @@ def save_dual_figure(
     return saved
 
 
+class _Tee:
+    def __init__(self, stream, buffer):
+        self.stream, self.buffer = stream, buffer
+
+    def write(self, text):
+        self.buffer.write(text)
+        return self.stream.write(text)
+
+    def flush(self):
+        self.stream.flush()
+
+    def __getattr__(self, key):
+        return getattr(self.stream, key)
+
+
+def source_hashes(root: Path) -> dict[str, str]:
+    """Include staged and untracked source in provenance, never private captures."""
+    return {str(p.relative_to(root)): sha256_file(p)
+            for glob in ("*.py", "pyproject.toml", "requirements.lock", "constraints-gpu.txt",
+                         "patramguard/**/*.py", "scripts/*.py",
+                         "tests/**/*.py", "config/expansion/*.json", "notebooks/*.ipynb", "prompts/*.txt", "patramguard/assets/fonts/*.ttf")
+            for p in sorted(root.glob(glob)) if p.is_file() and not p.is_symlink()}
+
+
 @dataclass
 class RunArchiver:
     """Manages an immutable archived run directory under paper_artifacts/runs/."""
@@ -217,12 +253,118 @@ class RunArchiver:
     started_at_utc: str = field(init=False)
     _t0: float = field(init=False)
 
+    accounting: Accounting = field(default_factory=Accounting, init=False)
+    config_info: dict[str, Any] = field(default_factory=dict, init=False)
+    model_info: dict[str, Any] = field(default_factory=dict, init=False)
+    policies: dict[str, Any] = field(default_factory=dict, init=False)
+    _console: io.StringIO = field(default_factory=io.StringIO, init=False)
+    _closed: bool = field(default=False, init=False)
+
+    def __enter__(self):
+        self._stack = ExitStack()
+        self._stack.enter_context(redirect_stdout(_Tee(sys.stdout, self._console)))
+        self._stack.enter_context(redirect_stderr(_Tee(sys.stderr, self._console)))
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self._stack.close()
+        if not self._closed:
+            reason = exc_type.__name__ if exc_type else "command_rejected"
+            if exc_type:
+                self._console.write(f"Stopped with {reason}. See the private diagnostic for details.\n")
+                import traceback
+                self.append_local_trace("errors.jsonl", {"traceback": "".join(traceback.format_exception(exc_type, exc, tb))})
+            interrupted = exc_type in (KeyboardInterrupt, SystemExit)
+            self.finalize(exit_code=130 if interrupted else 2,
+                          run_status="partial" if interrupted else "failed",
+                          metrics={"failure_type": reason}, note=reason, log_milestone=True)
+
+    def configure(self, path: Path, cfg: dict[str, Any]):
+        self.seed = cfg.get("seed", self.seed)
+        self.config_info.update(path=str(path), sha256=sha256_file(path), policy_hash=cfg.get("policy_hash"))
+        self.model_info.update(image_preprocessing={"pillow": _pkg_version("pillow"), "max_pixels": 64000000,
+                                                  "max_image_side": cfg.get("model", {}).get("max_image_side")},
+                               decoding_formats={k: v for k, v in cfg.get("pilot", {}).items() if k.startswith("selected_")})
+        self.model_info.update(model=cfg.get("model"), datasets=cfg.get("datasets"),
+                               blur_radius=cfg.get("blur_radius"), manifest_hashes=cfg.get("manifest_hashes", {}))
+        self.policies.update({k: cfg.get(k) for k in ("enabled_base_policies", "enabled_advanced_policies",
+                             "selected_policy", "b0c_available", "b0c_unavailable_reason", "b3e", "b3r")})
+
+    def checkpoint(self, payload: dict[str, Any]):
+        """Caller passes only redacted, structured fields. Append once per request."""
+        self._require_open()
+        line = scrub_secrets(json.dumps({"reader": self.reader, **payload}, default=str)) + "\n"
+        paths = [self.artifacts_dir / "progress.jsonl"]
+        if self.drive_mirror:
+            paths.append(self.drive_mirror / "paper_artifacts/runs" / self.run_id / "artifacts/progress.jsonl")
+        for p in paths:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open("a", encoding="utf-8") as f:
+                f.write(line)
+
+    def record_read(self, stage, case_id, fmt, metrics, failed):
+        self.accounting.counts["logical_calls"] += 1
+        self.accounting.counts["raw_model_calls"] += 1
+        self.accounting.counts["technical_failures"] += int(failed)
+        if metrics:
+            self.accounting.stages[stage].append(metrics.latency_sec)
+            for field in ("input_tokens", "output_tokens"):
+                value = getattr(metrics, field, None)
+                if value is not None:
+                    self.accounting.tokens[field].append(value)
+        self.checkpoint({"stage": stage, "case_id": case_id, "format": fmt, "failed": failed})
+
+    def record_case(self, suite, case_id, trace, decisions, evidence=None, reference=None):
+        issues = self.accounting.add(trace, decisions, evidence)
+        self.append_local_trace("raw_responses.jsonl", {
+            "suite": suite, "case_id": case_id, "direct": trace.direct_raw, "rows": trace.rows_raw,
+            "logprobs": trace.logprobs, "tokens": trace.token_stats,
+            "direct_sec": trace.latency_direct_sec, "rows_sec": trace.latency_rows_sec,
+            "retries": [trace.retries_direct, trace.retries_rows], "stage_wall_sec": trace.stage_wall_sec})
+        self.append_local_trace("case_traces.jsonl", {
+            "suite": suite, "case_id": case_id, "reference": reference, "trace_hash": trace.trace_hash,
+            "image_sha256": trace.image_hash, "task": trace.task,
+            "decisions": {p: d.model_dump() for p, d in decisions.items()},
+            "evidence": evidence.model_dump() if evidence else None})
+        if reference is not None:
+            from patramguard.metrics import is_decision_correct
+            for policy, decision in decisions.items():
+                ok, category = is_decision_correct(decision.to_public_dict(), reference,
+                                                   strict_role=trace.task != "receipt_total")
+                if not ok:
+                    self.append_local_trace("case_errors.jsonl", {
+                        "suite": suite, "case_id": case_id, "policy": policy, "category": category,
+                        "expected": reference, "predicted": decision.model_dump(),
+                        "reads_agree_on_wrong_approval": (decision.status == "accept"
+                            and decision.checks.amount_match is True and decision.checks.role_match is True),
+                        "read_diagnostics": issues,
+                    })
+        self.checkpoint({"suite": suite, "case_id": case_id, "read_diagnostics": issues,
+                         "decisions": {p: d.to_publication_dict() for p, d in decisions.items()},
+                         "elapsed_sec": [trace.latency_direct_sec, trace.latency_rows_sec]})
+
+    def _require_open(self):
+        if self._closed:
+            raise RuntimeError("Archived runs are immutable")
+
     def __post_init__(self) -> None:
         self.repo_root = Path(self.repo_root).resolve()
         if self.drive_mirror is None:
             env_mirror = os.environ.get("PATRAMGUARD_DRIVE_MIRROR")
             if env_mirror:
                 self.drive_mirror = Path(env_mirror)
+        self._git = _git_info(self.repo_root)
+        self._sources = source_hashes(self.repo_root)
+        self.model_info.update(live_inference=False if self.reader == "fixture" else None)
+        self._extra_patch = ""
+        if self._git[1]:
+            for name in self._sources:
+                if not name.endswith(".py") or name == "scripts/process_phone_drive.py":
+                    continue
+                if subprocess.run(["git", "ls-files", "--error-unmatch", "--", name], cwd=self.repo_root,
+                                  capture_output=True).returncode == 1:
+                    self._extra_patch += subprocess.run(["git", "diff", "--no-index", "/dev/null", name],
+                                                       cwd=self.repo_root, capture_output=True, text=True).stdout
         now = datetime.now(timezone.utc)
         self.started_at_utc = now.isoformat()
         self._t0 = time.perf_counter()
@@ -233,7 +375,9 @@ class RunArchiver:
         # Never overwrite an existing run directory
         candidate = base_id
         suffix = 1
-        while (runs_root / candidate).exists():
+        while ((runs_root / candidate).exists() or (self.repo_root / "local_traces" / candidate).exists()
+               or (self.drive_mirror and any((self.drive_mirror / parent / candidate).exists()
+                   for parent in ("paper_artifacts/runs", "local_traces")))):
             candidate = f"{base_id}_{suffix:02d}"
             suffix += 1
         self.run_id = candidate
@@ -241,29 +385,52 @@ class RunArchiver:
         self.artifacts_dir = self.run_dir / "artifacts"
         self.artifacts_dir.mkdir(parents=True, exist_ok=False)
         self.local_trace_dir = self.repo_root / "local_traces" / self.run_id
-        self.local_trace_dir.mkdir(parents=True, exist_ok=True)
+        self.local_trace_dir.mkdir(parents=True, exist_ok=False)
         if not self.command:
-            self.command = " ".join(sys.argv)
+            args = list(sys.orig_argv)
+            for i, arg in enumerate(args):
+                if arg in ("--image", "--raw-dir", "--log", "--intake") and i+1 < len(args):
+                    args[i+1] = "[PRIVATE_INPUT]"
+                elif arg.startswith(("--image=", "--raw-dir=", "--log=", "--intake=")):
+                    args[i] = arg.split("=")[0] + "=[PRIVATE_INPUT]"
+            self.command = shlex.join(args)
+        if self.drive_mirror:
+            for parent in ("paper_artifacts/runs", "local_traces"):
+                (self.drive_mirror / parent / self.run_id).mkdir(parents=True, exist_ok=False)
         (self.run_dir / "command.txt").write_text(
             scrub_secrets(self.command) + "\n", encoding="utf-8"
         )
 
+        if self.drive_mirror:
+            self._sync_to_drive()
+
+    @staticmethod
+    def _child(root: Path, name: str) -> Path:
+        target = root / name
+        if Path(name).is_absolute() or ".." in Path(name).parts or not target.resolve().is_relative_to(root.resolve()):
+            raise ValueError("Archive paths must be relative to the current run")
+        return target
+
     def write_artifact_json(self, rel_name: str, payload: Any) -> Path:
-        path = self.artifacts_dir / rel_name
+        self._require_open()
+        path = self._child(self.artifacts_dir, rel_name)
         path.parent.mkdir(parents=True, exist_ok=True)
         text = scrub_secrets(json.dumps(payload, indent=2, sort_keys=True, default=str))
         path.write_text(text + "\n", encoding="utf-8")
         return path
 
     def copy_into_artifacts(self, src: Path, rel_name: str | None = None) -> Path:
-        dest = self.artifacts_dir / (rel_name or src.name)
+        self._require_open()
+        dest = self._child(self.artifacts_dir, rel_name or src.name)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
         return dest
 
     def append_local_trace(self, filename: str, record: dict[str, Any]) -> Path:
         """Append incremental JSONL trace (and mirror to Drive if configured)."""
-        path = self.local_trace_dir / filename
+        self._require_open()
+        path = self._child(self.local_trace_dir, filename)
+        path.parent.mkdir(parents=True, exist_ok=True)
         line = scrub_secrets(json.dumps(record, default=str)) + "\n"
         with path.open("a", encoding="utf-8") as f:
             f.write(line)
@@ -289,19 +456,23 @@ class RunArchiver:
         log_milestone: bool = False,
         inspect_torch: bool = False,
     ) -> dict[str, Any]:
+        self._require_open()
+        from patramguard.contracts import VERIFIER_VERSION, PARSER_VERSION
+        from patramguard.prompts import all_prompt_hashes
         finished_at_utc = datetime.now(timezone.utc).isoformat()
         duration_sec = round(time.perf_counter() - self._t0, 4)
 
-        commit, dirty, diff_text = _git_info(self.repo_root)
-        if dirty and diff_text:
+        commit, dirty, diff_text = self._git
+        if dirty:
+            diff_text += self._extra_patch
             (self.run_dir / "git_diff.patch").write_text(
                 scrub_secrets(diff_text), encoding="utf-8"
             )
         (self.run_dir / "console.log").write_text(
-            scrub_secrets(console_log), encoding="utf-8"
+            scrub_secrets(self._console.getvalue() + console_log), encoding="utf-8"
         )
-        if metrics is not None:
-            (self.run_dir / "metrics.json").write_text(
+        metrics = {**(metrics or {}), "reader": self.reader}
+        (self.run_dir / "metrics.json").write_text(
                 scrub_secrets(json.dumps(metrics, indent=2, sort_keys=True, default=str)) + "\n",
                 encoding="utf-8",
             )
@@ -316,6 +487,15 @@ class RunArchiver:
                         "sha256": sha256_file(p),
                     }
                 )
+
+        costs = {**self.accounting.summary(), **(cost_latency or {})}
+        if self.model_info.get("live_inference") is None:
+            self.model_info["live_inference"] = bool(costs["generation_attempts"] or costs["raw_model_calls"])
+        if self.reader == "fixture":
+            costs["simulated_calls"] = costs["raw_model_calls"]
+            costs["raw_model_calls"] = costs["generation_attempts"] = 0
+            if "total_raw_calls" in costs:
+                costs["total_raw_calls"] = 0
 
         meta: dict[str, Any] = {
             "run_id": self.run_id,
@@ -332,12 +512,14 @@ class RunArchiver:
                 "git_commit": commit,
                 "git_dirty": dirty,
                 "seed": self.seed,
-                "config": config_info or {},
-                "policies": policies or {},
+                "config": {**self.config_info, **(config_info or {})},
+                "policies": {**self.policies, **(policies or {})},
+                "parser_version": PARSER_VERSION, "verifier_version": VERIFIER_VERSION,
+                "prompt_hashes": all_prompt_hashes(), "source_sha256": self._sources,
             },
-            "model_data_provenance": model_info or {},
+            "model_data_provenance": {**self.model_info, **(model_info or {})},
             "hardware": collect_hardware_telemetry(inspect_torch=inspect_torch),
-            "cost_latency": cost_latency or {},
+            "cost_latency": costs,
             "output_manifest": output_manifest,
             "note": scrub_secrets(note),
         }
@@ -348,6 +530,7 @@ class RunArchiver:
             encoding="utf-8",
         )
 
+        self._closed = True
         # Append compact index record
         index_path = self.repo_root / "paper_artifacts" / "experiment_index.jsonl"
         index_path.parent.mkdir(parents=True, exist_ok=True)
@@ -366,8 +549,10 @@ class RunArchiver:
             "note": scrub_secrets(note),
             "path": str(self.run_dir.relative_to(self.repo_root)),
         }
-        with index_path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(index_entry, sort_keys=True) + "\n")
+        for root in (self.repo_root, self.drive_mirror):
+            if root:
+                with (root / "paper_artifacts/experiment_index.jsonl").open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(index_entry, sort_keys=True) + "\n")
 
         if log_milestone:
             self._append_experiment_log(meta)
@@ -396,8 +581,10 @@ class RunArchiver:
             f"- **Command:** `{meta['code_provenance']['command']}`\n"
             f"- **Note:** {meta['note'] or '—'}\n\n"
         )
-        with log_path.open("a", encoding="utf-8") as f:
-            f.write(entry)
+        for root in (self.repo_root, self.drive_mirror):
+            if root:
+                with (root / "paper_artifacts/EXPERIMENT_LOG.md").open("a", encoding="utf-8") as f:
+                    f.write(entry)
 
     def _sync_to_drive(self) -> None:
         if self.drive_mirror is None:
@@ -405,9 +592,3 @@ class RunArchiver:
         dest = self.drive_mirror / "paper_artifacts" / "runs" / self.run_id
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(self.run_dir, dest, dirs_exist_ok=True)
-        for name in ("experiment_index.jsonl", "EXPERIMENT_LOG.md"):
-            src = self.repo_root / "paper_artifacts" / name
-            if src.exists():
-                m_dst = self.drive_mirror / "paper_artifacts" / name
-                m_dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, m_dst)

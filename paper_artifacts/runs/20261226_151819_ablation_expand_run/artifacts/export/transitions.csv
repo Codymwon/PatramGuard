@@ -1,0 +1,8 @@
+dataset,task,policy,family,reader,pair,lang,condition,both_correct,same_amount_both,any_wrong_approval,withheld,correct_to_wrong,wrong_to_correct,retake_requested,rescued,new_unsafe
+cards,card_dob,direct,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,True,True,False,False,False,False,False,False,False
+cards,card_dob,transcript,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,True,True,False,False,False,False,False,False,False
+cards,card_dob,agreement,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,True,True,False,False,False,False,False,False,False
+cards,card_dob,B3,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,True,True,False,False,False,False,False,False,False
+cards,card_dob,evidence,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,True,True,False,False,False,False,False,False,False
+cards,card_dob,quality,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,False,False,False,True,False,False,False,False,False
+cards,card_dob,random,f020debded4d559e662ea46f,fixture,A1-A2,en-ml,A1,True,True,False,False,False,False,False,False,False

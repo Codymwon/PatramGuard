@@ -1,0 +1,56 @@
+{"reader": "fixture", "stage": "Pass A", "case_id": "1d74cd1e15f26193638b4d4e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "56bdfadad545de5f2fe7cecb", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "1d74cd1e15f26193638b4d4e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "56bdfadad545de5f2fe7cecb", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "1d74cd1e15f26193638b4d4e", "digest": "4e046a111b8cdee0eaa00333c33faac9b185ef7600267aae4106883aed35d371", "stage": "prediction"}
+{"reader": "fixture", "request_id": "56bdfadad545de5f2fe7cecb", "digest": "3ac8fbbf305e0d859d8451c40f506fdc21dd99fd1ec09e4cda7d3ad7fb66c642", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "6b1f57303478da9b55269422", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "6b1f57303478da9b55269422", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "6b1f57303478da9b55269422", "digest": "636de1904b4674b96cc2f72dd573a26f4aaf1af3dd8096e80d38be408a7414cf", "stage": "prediction"}
+{"reader": "fixture", "request_id": "3fe1e1cc0cdcb09a52b87f15", "digest": "bf5a970eb7fc5803f58d203b275ec7bbabd409d238110f6967ab6de4f18b453b", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "f0a4f88597457add22c198d1", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "7d386b190684a00644ed7d6e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "f0a4f88597457add22c198d1", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "7d386b190684a00644ed7d6e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f0a4f88597457add22c198d1", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "7d386b190684a00644ed7d6e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f0a4f88597457add22c198d1", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "7d386b190684a00644ed7d6e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f0a4f88597457add22c198d1", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "7d386b190684a00644ed7d6e", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f0a4f88597457add22c198d1", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "7d386b190684a00644ed7d6e", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "f0a4f88597457add22c198d1", "digest": "1e487984d14a2ca47e9e9a3a3fa069e661e1de468f717308bf7072a4772a88cb", "stage": "prediction"}
+{"reader": "fixture", "request_id": "7d386b190684a00644ed7d6e", "digest": "2b197b77d852d7521fac3e469c31813d578862eab42e241b7f22d1e95b285a0b", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "acb8f1536ae47de7078756a2", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "f46f26c058361991e2d40d46", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "acb8f1536ae47de7078756a2", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass A", "case_id": "f46f26c058361991e2d40d46", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "acb8f1536ae47de7078756a2", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f46f26c058361991e2d40d46", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "acb8f1536ae47de7078756a2", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f46f26c058361991e2d40d46", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "acb8f1536ae47de7078756a2", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f46f26c058361991e2d40d46", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "acb8f1536ae47de7078756a2", "format": "evidence", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f46f26c058361991e2d40d46", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "acb8f1536ae47de7078756a2", "digest": "9a17da68889944f1f7605f4bdad62fae9f7ee13a0e1e6d8735b8f8b98b3ab84d", "stage": "prediction"}
+{"reader": "fixture", "request_id": "f46f26c058361991e2d40d46", "digest": "0ff90508c92d79d866af845ca275e634b467559b0ee76169b839e792f9011a68", "stage": "prediction"}

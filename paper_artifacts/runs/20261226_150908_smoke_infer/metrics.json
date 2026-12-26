@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "amount_match": true,
+    "arithmetic": "pass",
+    "role_match": true
+  },
+  "decision_sha256": "3dd9a898e20d379b1e7c5fef3dad328659385773b751215f02320cc2060af159",
+  "policy": "B3",
+  "reader": "fixture",
+  "reason_code": "VERIFIED_BALANCE",
+  "role": "balance_due",
+  "status": "accept",
+  "task": "invoice_payable"
+}

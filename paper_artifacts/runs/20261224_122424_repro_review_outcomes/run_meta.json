@@ -1,0 +1,263 @@
+{
+  "code_provenance": {
+    "command": "uv --cache-dir .uv-cache run --no-sync python work/review_figure.py",
+    "config": {
+      "contract_version": "1.0.0",
+      "parser_version": "1.0.0",
+      "path": "config/frozen.json",
+      "policy_hash": "b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96",
+      "prompt_sha256": {
+        "prompts/crop_transcribe.txt": "30cd20ff722001854ed48ebe9b86f75187b8e7f3eda0158d455cffcfacc30360",
+        "prompts/direct_invoice_json.txt": "b584e74c1113280e3c92955f5626571d2f2eb984ffaef1277ead4be1c3e58958",
+        "prompts/direct_invoice_plain.txt": "bebde401346d0424ee003b4a8b8338b7f67e3382fb7e879e501551e39fc21ba3",
+        "prompts/direct_receipt_json.txt": "a5aea6830159993afc0997ecd6f309b9db78adcc7558e09769156d99a1287eec",
+        "prompts/direct_receipt_plain.txt": "3a231b74007550494780da19177d79848c9e9a7b7306df900c86ebc64cdb795b",
+        "prompts/locate_boxes.txt": "36a6cdc0133b0fba242dfd5577b581e29afe173b6380bb69163620c841ffd8f9",
+        "prompts/locate_ids.txt": "55d834e930255e8c5abdd7d2fe7c71b7e85a6f29133cfdfe5adaa7dfd5cbfaf6",
+        "prompts/rows_json.txt": "865d05084cb3a583136de9eef20c83272b9f23b96d55893036a8146aa1dd0b5c",
+        "prompts/rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50"
+      },
+      "script_sha256": "52125c148ab9391c324747b0836a68be50917c2c8625db5c47b3843af94b9011",
+      "sha256": "6f37e147ace138dfde4f575a2d88404d72723ea19aae7af516fde30adde7ec33",
+      "use": "source run reference, no model execution"
+    },
+    "git_commit": "77303e95a9ea6018bdbeb98444637b7a2ee47a32",
+    "git_dirty": true,
+    "policies": {
+      "disabled": {
+        "B0C": "Verified unavailable during Milestone 2 pilot: pinned bharatgenai/Patram1.5-7B (02bef1fe7f87ee19288aacca852a7314567e3d96) examples/hf_examples.py returns plain text via processor.post_process_image_text_to_text with no documented per-value confidence score interface.",
+        "B3E": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly.",
+        "B3ER": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly. Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)",
+        "B3R": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)"
+      },
+      "enabled": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "selected_policy": "B3"
+    },
+    "seed": 24122026
+  },
+  "cost_latency": {
+    "accounting": "Plot only from aggregate archived Patram counts. No inference, replay, or additional verifier calls.",
+    "cached_trace_reuses": 0,
+    "input_tokens": {
+      "max": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "logical_calls": 0,
+    "output_tokens": {
+      "max": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "raw_model_calls": 0,
+    "retries": 0,
+    "saved_decisions_examined": 0,
+    "stage_wall_sec": {
+      "Control Mask": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Crop": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Locate": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass A": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass B": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Risk Scorer": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Target Mask": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Verifier": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      }
+    },
+    "technical_failures": 0
+  },
+  "duration_sec": 4.14,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-24T12:24:28.283014+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": null,
+    "gpu_name": "CPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {
+    "PATRAM_REVISION": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "actual_counts": {
+      "points": 30,
+      "request_policy_pairs": 3240
+    },
+    "datasets": {
+      "hyperbots": {
+        "name": "hyperbots-inc/synthetic-invoice-totals",
+        "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc",
+        "split": "test"
+      },
+      "sroie": {
+        "name": "jsdnrs/ICDAR2019-SROIE",
+        "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c",
+        "split": "test"
+      }
+    },
+    "expected_counts": {
+      "points": 30,
+      "request_policy_pairs": 3240
+    },
+    "frozen_manifest_hashes": {
+      "audit": "a56f35ffaad6467d1b9b93a90fb7242998a7060b5c7fcd696b0834c5308fa8d8",
+      "compare": "43defe903bc2cffddd7a045da86851f2e83d4bc624662aa9f7e49faa2c3d12e9",
+      "fit": "cf63d534da26d04255b8097ce709430c5c7aa6420702b277a32203a788c67c5e",
+      "photos": "f370dfcca43d479c8563cabacc8e8867a0f3910e8242292a310da38597e52893",
+      "roles": "15f67ea2930c261f9f02a66cc8678de5a539014f069049c984a3035ce2f02bb1",
+      "threshold": "cef8b1d47f46f25a45bcddd1ee1ee386876c5ff64eb8e8199402c4c1057e8207"
+    },
+    "image_preprocessing": {
+      "blur_radius": 1.2,
+      "max_image_side": 1600,
+      "max_pixels": 64000000,
+      "pillow_local": "11.3.0"
+    },
+    "live_inference": false,
+    "model": {
+      "do_sample": false,
+      "dtype": "bfloat16",
+      "max_image_side": 1600,
+      "max_new_tokens_direct": 256,
+      "max_new_tokens_rows": 1024,
+      "model_id": "bharatgenai/Patram1.5-7B",
+      "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+    },
+    "source_metrics_hash": "6a453454744694e20ded53c1852fb22b2ba5fae3357a5c0f3b3f4303ee9fc7f6",
+    "source_runs": {
+      "audit": "20261224_095457_audit_audit",
+      "final": "20261224_105317_benchmark_all",
+      "repro": "20261224_112314_benchmark_all"
+    },
+    "source_sha256": {
+      "results/audit/audit.json": "9a999b57215320fa725eea9bd842cf7bca316950050a0730f2550294825591f2",
+      "results/final/decisions.jsonl": "0d6a1b80321c9ed5c4f2350e5cba031144091b462b448a8c09f8094a451966ab",
+      "results/final/failures.csv": "693abb12077d5e2126d2edaa54da2e089f7eafc201700680eca5bad8c40c5c8d",
+      "results/final/metrics.json": "5b923d5e7fc5f794da7f02d1ec54c57f534f9683f528c0b865ffcf8c353bac79",
+      "results/final/run_manifest.json": "75bcafcf75de6b851e461fb6abab68f407a25af4274f62fce921c1db0fbebb75",
+      "results/localisation_pilot/localisation_pilot.json": "ff1c7da0b349148f16998a81036a4d7dd3ca46f11b148c6fde2f9da9380333b2",
+      "results/pilot_v2/pilot_results.json": "a555a98dab2671fb18549dbfb21c1078961ac78c6b758790e717134c1e6ca831",
+      "results/repro/decisions.jsonl": "0d6a1b80321c9ed5c4f2350e5cba031144091b462b448a8c09f8094a451966ab",
+      "results/repro/failures.csv": "693abb12077d5e2126d2edaa54da2e089f7eafc201700680eca5bad8c40c5c8d",
+      "results/repro/metrics.json": "9624d782bb6d3f6fc3f3e3531b84a48f75018542ade238bce5993414f22de325",
+      "results/repro/repro_diff_report.json": "cd9fbc1a4ad7e06e69cccccb1e907563575f478a19974dabe6040051e0d5b693",
+      "results/repro/run_manifest.json": "b4866ab40711a38345bc1dcd415fa933c1a9f13297f75053979338c50422de0a",
+      "results/splits/selection.json": "e0048a017ff961475b18e7eaea4bc9f0d348ba31840d16f6a8d14883ae36f903",
+      "results/t01_t05_real/t01_t04_t05_live.json": "e139e83c31e8a2ea39fe55a3dee5e507ae72ba2de2b16c5cf4f2cb85ac4ad607"
+    }
+  },
+  "note": "Six-suite post-hoc outcome breakdown from archived Patram counts. No new inference.",
+  "output_manifest": [
+    {
+      "bytes": 5751,
+      "path": "artifacts/policy_outcomes.csv",
+      "sha256": "0c9799fbc5131b8897512dc26822ac648b9c4462eb4bc941782c0e2d6edabe14"
+    },
+    {
+      "bytes": 44041,
+      "path": "artifacts/policy_outcomes.pdf",
+      "sha256": "a65dc39fcf94b59a5ffa028530d70dbac1ee5752f1c03acaba6a94af62d25cd7"
+    },
+    {
+      "bytes": 591490,
+      "path": "artifacts/policy_outcomes.png",
+      "sha256": "9c59124d40d97414984c37e762a3718e4853f1fca26f062b12d0734268160d00"
+    },
+    {
+      "bytes": 6734,
+      "path": "artifacts/review_figure.py",
+      "sha256": "52125c148ab9391c324747b0836a68be50917c2c8625db5c47b3843af94b9011"
+    },
+    {
+      "bytes": 68,
+      "path": "command.txt",
+      "sha256": "c4abe6dd8d592fadda5ae0cc1efc7fd66268e2eb06c1a0bf746197c5b4e5b6c8"
+    },
+    {
+      "bytes": 96,
+      "path": "console.log",
+      "sha256": "eb9c2359c595085760c7464e09e8ab634a8c8822d099f7dfc3d5bc59114a5adf"
+    },
+    {
+      "bytes": 4852,
+      "path": "git_diff.patch",
+      "sha256": "378fd8ae2e2d9b400e04eaeea83de007e98ba81b7b04ec16fcdf9891d8847da1"
+    },
+    {
+      "bytes": 67647,
+      "path": "metrics.json",
+      "sha256": "1cbf1123c39a6d43d759e03cfa6bf62d39ef3a17e6d8e39131f0c7464feb5ac3"
+    }
+  ],
+  "reader": "patram",
+  "run_id": "20261224_122424_repro_review_outcomes",
+  "run_status": "complete",
+  "scientific_status": "exploratory_post_hoc",
+  "stage": "repro",
+  "started_at_utc": "2026-12-24T12:24:24.143023+00:00"
+}

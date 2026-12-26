@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out /tmp/pytest-of-aadith/pytest-3/test_evaluate_rejects_fixture_0/all

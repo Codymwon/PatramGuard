@@ -1,0 +1,20 @@
+{"reader": "fixture", "request_id": "1d74cd1e15f26193638b4d4e", "pixels": ["d1bf3615205dd690d329b12ea699710b02bdf553f0490ca7e00eb047c43a79fb"], "stage": "render"}
+{"reader": "fixture", "request_id": "56bdfadad545de5f2fe7cecb", "pixels": ["c6b699ec2f7fe9fc500b64ea6c6abf89b3432bac5ef5951e819843c9c7ed26f5"], "stage": "render"}
+{"reader": "fixture", "request_id": "6b1f57303478da9b55269422", "pixels": ["a3de7c8efb5526cac9138d76bd4e676a22f305ac47fce47f31ead2971e930f12"], "stage": "render"}
+{"reader": "fixture", "request_id": "3fe1e1cc0cdcb09a52b87f15", "pixels": ["1b9395a2c8af508adb3ffd951b872a89818b271c87ef757f55975a6cb24936c2"], "stage": "render"}
+{"reader": "fixture", "request_id": "f0a4f88597457add22c198d1", "pixels": ["6bb64025f4e409a4e83e5d7e1cc6b0b694201d6b9fd3074de44234743b7d1279"], "stage": "render"}
+{"reader": "fixture", "request_id": "7d386b190684a00644ed7d6e", "pixels": ["a2599e5b97b70eeb68d64fa11b304a16e55bc8e664aefef44078d51b42e6037f"], "stage": "render"}
+{"reader": "fixture", "request_id": "acb8f1536ae47de7078756a2", "pixels": ["af5462d754d55b58e98ae79523f1fe05c9005f0e93a72b2385fb04868a4d5b9e"], "stage": "render"}
+{"reader": "fixture", "request_id": "f46f26c058361991e2d40d46", "pixels": ["d2e2c49050cd50619e18783833b7aa00b64af6305319b1be973b08a3c725b874"], "stage": "render"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "1d74cd1e15f26193638b4d4e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "1d74cd1e15f26193638b4d4e", "digest": "d2736ce3d99d26382c528aa91771e8e807c67b7204fa6b5de4b2d9628460b28c", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "56bdfadad545de5f2fe7cecb", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "56bdfadad545de5f2fe7cecb", "digest": "3ed7de7c0e35c6ecb26e00376f3f8212a1b80e60fb1cd1f91cef61889f20ac08", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "6b1f57303478da9b55269422", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "6b1f57303478da9b55269422", "digest": "2088d7f0430372a953a8aee8a0bf5339480ae7bb07297a91f2cf07fae4e95e8f", "stage": "prediction"}

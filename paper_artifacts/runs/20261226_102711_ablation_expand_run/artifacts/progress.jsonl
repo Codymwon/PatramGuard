@@ -1,0 +1,33 @@
+{"reader": "fixture", "stage": "Pass A", "case_id": "1d74cd1e15f26193638b4d4e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "1d74cd1e15f26193638b4d4e", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "1d74cd1e15f26193638b4d4e", "digest": "02b1dda727f09f0f16fcbd8f289563a0eda00fa4e3ef3b2dba7c6216418ec7b3", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "56bdfadad545de5f2fe7cecb", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "56bdfadad545de5f2fe7cecb", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "56bdfadad545de5f2fe7cecb", "digest": "8c8b3cb3232c5645ebd1e54b79ab2061352939a63135ad30794ef1072759e9b2", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "6b1f57303478da9b55269422", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "6b1f57303478da9b55269422", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "6b1f57303478da9b55269422", "digest": "0505b62e95e45ff9f658e14e2b4bbb4e0cb13d22f2f954589e9ca2a5a7064dc0", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "3fe1e1cc0cdcb09a52b87f15", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "3fe1e1cc0cdcb09a52b87f15", "digest": "cbc9cff08a7d8d87a2d313a0dc76344b309c9c2ebf6c3c358e8bdfd15c6faff7", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "f0a4f88597457add22c198d1", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f0a4f88597457add22c198d1", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f0a4f88597457add22c198d1", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "f0a4f88597457add22c198d1", "digest": "022aeb1be685708f95abc8e538d512eda9fd01dbb0d477a5156e4e72c2da0a75", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "7d386b190684a00644ed7d6e", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "7d386b190684a00644ed7d6e", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "7d386b190684a00644ed7d6e", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "7d386b190684a00644ed7d6e", "digest": "0fbe802d7b4cfc79a85fedd5f8c4ab747edadd139ad8a7459ebf0571d9619fcc", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "acb8f1536ae47de7078756a2", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "acb8f1536ae47de7078756a2", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "acb8f1536ae47de7078756a2", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "acb8f1536ae47de7078756a2", "digest": "b1173ef6ccb0e45ed108f534e6f218f3dd08bb54acd5387cee43cd5422e87e90", "stage": "prediction"}
+{"reader": "fixture", "stage": "Pass A", "case_id": "f46f26c058361991e2d40d46", "format": "A", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f46f26c058361991e2d40d46", "format": "B", "failed": false}
+{"reader": "fixture", "stage": "Pass B", "case_id": "f46f26c058361991e2d40d46", "format": "evidence", "failed": false}
+{"reader": "fixture", "request_id": "f46f26c058361991e2d40d46", "digest": "4d956df32db24ff20d0becc44955747f191fc8dd9507a3a1294bee25bdd5e516", "stage": "prediction"}
+{"reader": "fixture", "stage": "sealed", "sha256": "2cb10c7462436bf5800cfcdef53d62c936a7f0cfb8edf45482ac87afee076e26"}

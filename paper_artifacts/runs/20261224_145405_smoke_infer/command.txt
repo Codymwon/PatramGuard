@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image /tmp/pytest-of-aadith/pytest-12/test_cli_infer_fixture_and_no_0/examples/advance.png --task invoice_payable

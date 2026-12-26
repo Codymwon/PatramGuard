@@ -1,12 +1,36 @@
-# PatramGuard — development brief for the coding agent
+# PatramGuard development and reproduction guide
 
 **BharatGen Patram Innovision 2026 · Track 3 · Zero silent errors**
 
-> Implement the project described here in the current repository. Read this file first, inspect existing code and local instructions, preserve unrelated work, then build and test the application. Continue past the planning stage. This file contains everything needed to start without the proposal or chat history.
+## Version boundary
 
-**Start here.** Build T01, T04 and T05 first. They exercise acceptance, review and abstention on the same invoice. The fixture is in section 4. Keep this brief in the repository root.
+The historical comparison used the **v1** policy. Its original configuration, manifests, results and run directories are sealed. **Package 0.2.0 uses parser and verifier 2.0.0.** It refuses the old policy hash. A new v2 freeze creates a separate policy. Treat results on previously inspected suites as `exploratory_post_hoc`. Software tests cannot establish new model performance.
 
-**Then implement the advanced experiments.** Preserve B3 as the control. Add the label-swap challenge, print-and-photo pack, evidence checks, risk ranker and independent audit described in sections 6A–6C. Run enabled comparisons even if a simpler policy wins. The recommended policy must pass the predeclared selection rule. Record a negative or unavailable result honestly.
+### Separate research implementation
+
+Use the [X1.1.0 manual](docs/X1.md) for the task registry, methodology, ablations, experiment commands, notebooks, holdout gates and source verification. Its reports are scoped to one version and record source and policy hashes. A B3 label inside an X1 report always refers to that task's research verifier. The original evaluator, invoice policy selection, historical scores and locked audit remain separate. A fixture pass establishes software behavior only. See the [release checklist](docs/EXPANSION_CHECKLIST.md) and [permission gates](docs/SOURCES.md).
+
+### What the original comparison showed
+
+The fractions below count **wrong or unsupported approvals / all approvals**. Invoice scoring includes the economic role. Receipts use the signed sale amount. The original B3 was selected before scoring. B4 was a stricter comparator.
+
+| Historical condition | Requests | B0 | B2 | B3 | B4 |
+|---|---:|---:|---:|---:|---:|
+| Clean invoices | 100 | 9/64 | 5/24 | 5/18 | 0/11 |
+| Same invoices with blur | 100 | 10/64 | 7/34 | 6/27 | 0/17 |
+| Receipts | 100 | 9/100 | 1/41 | 1/40 | 0/26 |
+| Stress variants | 240 | 40/200 | 22/166 | 0/112 | 0/112 |
+| Same numbers, swapped labels | 80 | 0/80 | 0/79 | 0/79 | 0/79 |
+| Camera views | 28 | 14/28 | 14/28 | 0/13 | 0/13 |
+
+- The proposal targeted ≥80 approvals, ≤1 strict error and ≤15 reviews on clean invoices. B3 had 18 approvals, five strict errors and 82 reviews. Correct yield fell from 55/100 to 13/100. The 56 clean and 40 blurred technical failures have no complete published cause breakdown.
+- For bookkeeping across 648 requests, B0 recorded 82 wrong approvals among 536 and B3 recorded 12 among 289. B3 lost 177 correct approvals while blocking 70 wrong ones. Numeric mismatches fell from nine to one, unsupported approvals from 54 to zero. Eleven B3 errors concern roles. The receipt difference was RM 0.01, with cause unconfirmed. Correlated views and different tasks preclude a single population estimate.
+- B3 reviewed all 40 stress conflicts and accepted 112/160 answerable stress pages. It referred all 32 answerable off-box advance variants. Multiple rules contributed. B3 withheld all 14 unsafe camera views from seven sheets and accepted 13/14 valid views. The exploratory paired test on any wrong approval per sheet gives `p = 0.015625`. The actual retake rule rescued 0/5 requests. A better second view of S05 was available, but the first arithmetic conflict did not trigger that rule.
+- The **closed 500-case synthetic audit** had 274 correct approvals, zero wrong, 171 reviews and 55 abstentions. The one-sided 95% exact upper bound under independence is **1.0873777849002241%**. Some historical themes overlap between splits and capture conditions correlate with case type. The result describes that sample. Never top up or reopen it.
+- Both saved exports matched on all 3,240 case-policy decisions. The dirty source snapshot cannot fully reconstruct the historical evaluator. Raw outputs and independent fresh installations were not verified. Batch-eight A100 medians of 0.67–0.71 s/page for B0 and 1.68–2.52 for B3 are amortized. Measure live batch-one latency separately.
+- The original pilot selector chose JSON/table (3/10 end-to-end). A documented development override chose JSON/JSON (9/10 on saved pairs). Native target confidence was unavailable. Neither localisation method qualified (0/10 each). The risk fit observed 0 wrong among 667 approvals from 1,200. The minimum was 30 per class. B0C, B3E, B3R and B3ER remain disabled.
+
+The private research checkout contains the detailed review in `paper_artifacts/REVIEW_20261224.md`. Sections below distinguish executable v2 commands from proposed studies and acceptance criteria.
 
 ## 1. What to deliver
 
@@ -19,7 +43,7 @@ The central demonstration uses a ₹11,800 invoice with ₹2,000 paid in advance
 | Python package and tests | Business rules run on CPU without model credentials or network access after installation. |
 | Patram reader | Open-weight Patram 1.5 reads the image twice in separate contexts. Each response is validated and traceable. |
 | Streamlit app and CLI | Both use the same decision function. An unseen PNG or JPEG can be processed without a dataset ID. |
-| Evaluation | One fresh command reproduces frozen base and advanced comparisons, including any declared photo suite. The independent audit runs separately on a single chosen policy. |
+| Evaluation | A fresh v2 run checks a sealed profile and its policy matrix. Repeat it into a second directory and compare outputs. The historical audit is closed. |
 | Reproducibility package | README, dataset credits, frozen settings, dependency lock, tests, safe outputs, demo outline and two-page report source. |
 
 **Scope.** Start with English single-page bills, Indian number grouping and GST terminology. No Patram fine-tuning, external OCR service, cloud LLM fallback, ledger writes, payment action, login, database or multi-page support. Do not publish, submit, buy compute or send data to third parties on the user's behalf.
@@ -47,52 +71,43 @@ Use Python 3.11, a small installable package, Pillow for images, Pydantic or equ
 | `tests/`, `tests/fixtures/` | Unit, integration and CLI tests with fictional examples |
 | `README.md`, `DATASETS.md`, `docs/` | Setup, model access, data rights, limitations, demo and write-up |
 
-### Commands the finished repository must support
+### Supported commands
 
-These commands define the interfaces to implement. Run the applicable commands and capture actual outcomes. Keep one shared inference and verification path for the app, CLI and evaluator.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-python -m pytest -q
-python evaluate.py --suite smoke --reader fixture --out results/smoke
-python -m streamlit run app.py -- --reader fixture
-```
-
-The smoke suite must require no GPU, HF token or network. It tests deterministic fixtures only. The fixture app offers a picker of known synthetic examples and displays **Simulated readings · software test only**. Disable arbitrary uploads there. For a quick offline demonstration, use T01–T05 from section 4. Their B3 smoke results must be three correct acceptances, one review and one abstention. No automatic fallback to fixtures.
+Follow the [CPU and GPU setup](README.md). Run from the source root. Use the appropriate environment for each command. All tests use a fixture archive, even when exercising missing-model and rejected-input paths.
 
 ```bash
-python -m pip install -e '.[dev,gpu]'
-python -m pip check
-python -m patramguard.infer --image examples/advance.png --task invoice_payable
-python -m streamlit run app.py -- --reader patram
-python evaluate.py --config config/dev.json --suite pilot --reader patram --out results/pilot
-python evaluate.py --config config/frozen.json --suite all --fresh --out results/final
+uv run --no-sync python scripts/test_offline.py
+uv run --no-sync python evaluate.py --suite smoke --reader fixture
+uv run --no-sync python -m patramguard.infer --image examples/advance.png --task invoice_payable --reader fixture
+uv run --no-sync python -m streamlit run app.py -- --reader fixture
+uv run --no-sync python scripts/build_release.py
 ```
 
-Supply `examples/advance.png` as a fictional example generated by the project. Real inference is the default. Reject `--reader fixture` for pilot and benchmark runs. Print one decision JSON object to standard output for single-image CLI requests. Send diagnostics to standard error. Return a nonzero exit code on missing prerequisites, invalid configuration, corrupt manifests or incomplete evaluation. A valid review or abstention is a successful inference outcome.
-
-### Additional agent commands to implement
-
-Keep the final `evaluate.py` invocation as the single reproduction entry point. The following commands prepare assets and freeze a policy. The earlier final evaluation command is repeated below to show its position. Run it once per reproduction directory. They describe interfaces to build. They are not evidence of a completed run.
+Use the v2 public profile for the 620-request comparison. The freeze step validates local files without inference. Both subsequent evaluations need authorized Patram access and the pinned datasets. Use the same frozen file for both. It contains a timestamp and freezing twice produces distinct policy hashes.
 
 ```bash
-python -m pip install -e '.[dev,gpu,risk]'
-python -m patramguard.challenges --config config/dev.json --make-splits --make-role-pairs
-python -m patramguard.photos prepare --out work/phone_pack
-python -m patramguard.photos validate --manifest data/manifests/photos.json
-python -m patramguard.risk fit --config config/dev.json --split fit
-python -m patramguard.risk threshold --config config/dev.json --split threshold
-python -m patramguard.select_policy --config config/dev.json --split compare
-python -m patramguard.freeze --config config/dev.json --out config/frozen.json
-python evaluate.py --config config/frozen.json --suite all --fresh --out results/final
-python evaluate.py --config config/frozen.json --suite audit --fresh --out results/audit
+uv run --no-sync python -m patramguard.freeze --config config/dev.json --public --out work/public-v2.json
+uv run --no-project --python .venv-gpu/bin/python evaluate.py --config work/public-v2.json --suite public --batch-size 8 --out work/run-a
+uv run --no-project --python .venv-gpu/bin/python evaluate.py --config work/public-v2.json --suite public --batch-size 8 --out work/run-b
+uv run --no-sync python -m patramguard.repro work/run-a work/run-b
 ```
 
-The photos command must generate 30 printable fictional sheets, a separate answer key, a shot list, a naming convention and an empty audit manifest. Keep sheet IDs and expected outcomes out of camera-facing financial content. A human must print, mark and photograph the bills. Run photo validation only after collection. If the material is unavailable, declare the suite pending before freeze, complete all independent work and print the missing inputs in the handoff. Require a collection log and human confirmation of capture provenance. EXIF or a file extension alone cannot certify that a camera was used.
+For the private comparison validate the pack with `uv run --no-sync python -m patramguard.photos validate --manifest data/manifests/photos.json`, freeze without `--public` to another new path, and use `--suite all`. The source ZIP has no private pack. Missing captures must stop a declared photo run. Omitting `--out` creates `work/<run_id>`. Existing output and freeze paths are always rejected, including with `--fresh`.
 
-A split-building command may create sealed manifest hashes for future tests. Restrict development and training processes to their own inputs. Never expose final reference values to the fit, threshold or selection commands. Never load the audit while choosing the configuration. On insufficient fit labels, save an explicit unavailable status and benchmark B3 and eligible non-learned policies.
+### New development work
+
+- `uv run --no-sync python -m patramguard.challenges --make-splits --make-role-pairs` writes new manifests under a unique work directory. Point a separate development config at them. Review layouts, case labels and legibility before declaring them audited. The new split generator separates rendered theme signatures, varies capture effects within case types and uses new IDs. This limits leakage within the synthetic design. It cannot demonstrate generalization to unseen suppliers.
+- Use `--suite pilot --config config/dev.json` on the GPU evaluator for development diagnostics. The v2 pilot checks sequence order, signed amounts, cutoffs and truncation. A pilot never silently changes the active profile.
+- For new development data only, `scripts/colab_g4_pipeline.py --stage splits --config <development-file>` coordinates fitting, threshold and comparison. Standalone `patramguard.risk fit` and `threshold` require trace files with matching split IDs and manifest hashes. `patramguard.select_policy` checks compare records. Only a genuinely new, reviewed and predeclared audit can use `--suite audit` under v2. No audit is needed for routine testing.
+- For a **new** collection use `patramguard.photos prepare` with a fresh `--out` and `--manifest`, then `ingest` with `--raw-dir`, `--log`, `--answer-key`, `--out-dir` and another new `--manifest`. Validate and audit it separately. Never replace the original 14-sheet manifest.
+
+### Integrity and privacy
+
+`integrity.py` checks policy, source, prompt, font and manifest digests, pinned model settings, partitions, expected counts and case-policy keys. Existing and regenerated role images must match the pinned pixel hashes. `repro.py` requires independent successful archives, verifies export checksums and reports hardware differences. Keep cross-hardware timing separate.
+
+`archive.py` and `telemetry.py` record run provenance, per-case checkpoints, token summaries, generation attempts, logical page passes, cached reuse, retries, batch fallbacks, verifier time and read diagnostics. Colab requires a writable Drive mount for both redacted and private checkpoints. A failed or interrupted command retains its own run. Use the original archive and a separate comparison run for reproduction.
+
+Keep raw responses, token traces, evidence, references and operational answers private. Publication decisions include status, role, reason, check outcomes and a digest. Legacy exports and Git history contain sensitive material. Build a new allowlisted source export, inspect its `SOURCE_SHA256.json` and review it before sharing. No archive or capture is part of that ZIP.
 
 ## 3. Data contracts
 
@@ -164,6 +179,13 @@ For `review` or `abstain`, enforce `"answer": null` at schema, API and UI bounda
 ## 4. Implement the verifier first
 
 Implement B3 first as a pure Python verifier. Keep its outputs available as the control. Default the interactive app to B3 until a preferred policy is frozen. Apply advanced filters in a separate layer and show the active policy explicitly. B0C remains conditional on a verified direct confidence interface.
+
+### Verifier 2.0 regression contract
+
+- A separate currency field, embedded symbols and row currency must agree. Unknown marks and conflicts require review with a null answer. Preserve signs and explicit zero. Adjacent `RM12.34` and the Indian `/-` suffix have fixture coverage.
+- Resolve the complete set of possible gross and balance rows before using operands. Competing totals must give the same refusal in either order. Duplicate deductions cannot be counted twice. Match cash discounts, delivery charges and shipping charges before broader labels.
+- For an unadjusted “Amount Due” with a complete breakdown, verify the printed final row as the total. ₹100 + ₹18 against a printed ₹95 is a conflict. Unresolved scope goes to review. A visible prior payment still requires a printed net balance.
+- Detect truncated reads even if a prefix parses. Validate cached traces against the pixels, task, formats, parsed content and required passes. Reject oversized and multi-frame images before decoding the page. Fixture coverage includes exports, demo changes, redaction, interruption, comparisons and manifest tampering.
 
 ### Money, labels and equations
 
@@ -278,7 +300,7 @@ Also test all-refused batches, invalid images, unsupported uploads, duplicate ma
 
 ## 5. Connect real Patram
 
-Use [bharatgenai/Patram1.5-7B](https://huggingface.co/bharatgenai/Patram1.5-7B). Start from the project’s reference versions `torch==2.10.0`, `torchvision==0.25.0` and `transformers==4.57.6` plus compatible `accelerate`, `einops`, `huggingface_hub` and `datasets`. Verify the actual CUDA wheels and save the tested environment. For BF16 plan for a GPU with at least 20 GB VRAM, preferably an A100 if available.
+Use [bharatgenai/Patram1.5-7B](https://huggingface.co/bharatgenai/Patram1.5-7B). The archived A100 environment used Python 3.13.18, `torch==2.14.1+cu130`, `torchvision==0.29.1+cu130` and `transformers==4.57.6`. See `constraints-gpu.txt` for selected pins. Live v2 validation is pending. Verify the actual CUDA wheels and save the tested environment. For BF16 plan for a GPU with at least 20 GB VRAM, preferably an A100 if available.
 
 - Read `HF_TOKEN` from the environment or Colab Secrets when needed. Never log it. Resolve and review the full model commit SHA, then pin model and processor to it. Only enable custom remote code for the reviewed revision.
 - Use `AutoProcessor`, `AutoModelForImageTextToText` and the pinned repository's `examples/hf_examples.py` for image packing and decoding. Do not guess image tokens or processor arguments. Use `model.eval()`, `torch.inference_mode()`, BF16, batch size one and `do_sample=False`. Keep one loaded model per process.
@@ -368,7 +390,7 @@ Parse the selected format deterministically into the same internal objects. Map 
 
 ### Freeze before scoring
 
-Create `config/dev.json`, a documented freeze command and `config/frozen.json`. Freeze only after a working pilot, real model access, review of data eligibility and a completed audit of the rendered examples. Include full model and dataset commits, seed `24122026`, policy version, selected formats, parser versions, confidence source and cutoff if usable, prompt hashes, blur parameters, image settings, decoding caps, output schema, manifest hashes and expected counts. Fail clearly if mandatory values are unresolved. Never invent revision IDs or mark an unreviewed test set as audited. Freeze eligible policy IDs, split lineage, scorer and feature hashes, probe geometry, photo status, performance constraints and the selected rule before opening the comparison benchmarks or audit.
+Leave v1 `config/frozen.json` untouched. Use `config/dev.json` or a separately reviewed development copy and freeze to a new path. Freeze only after a working pilot, real model access, review of data eligibility and a completed audit of the rendered examples. Include full model and dataset commits, seed `24122026`, policy version, selected formats, parser versions, confidence source and cutoff if usable, prompt hashes, blur parameters, image settings, decoding caps, output schema, manifest hashes and expected counts. Fail clearly if mandatory values are unresolved. Never invent revision IDs or mark an unreviewed test set as audited. Freeze eligible policy IDs, split lineage, scorer and feature hashes, probe geometry, photo status, performance constraints and the selected rule before opening the comparison benchmarks or audit.
 
 Use deterministic manifests with separate model inputs and reference answers. No benchmark image or variant may appear in the development set. Restrict inference to pixels and task. Only the scorer can join saved decisions back to case IDs, reference labels and slice metadata.
 
@@ -381,13 +403,12 @@ Use deterministic manifests with separate model inputs and reference answers. No
 | `invoices_blur` | One derived image per clean public invoice, 100 total | Use unique variant IDs with a shared source ID outside the reader. Keep original references and score separately. |
 | `core` | Clean invoices, receipts, stress and blurred copies | 540 requests and 1,080 A/B calls. Preserve the original four-condition comparison. |
 | `roles` | 40 same-digit pairs on new layouts | 80 images. Both members of a pair must be answered correctly for pair success. |
-| `photos` | 30 distinct printed sheets and two actual captures per sheet | 60 images after collection and audit. Keep captured pixels out of all training. |
-| `all` | Core, roles and the declared photo suite | 620 images without photos or 680 with a complete photo set. Exclude smoke, pilot, fitting, selection and audit. |
-| `audit` | Frozen independent 500-invoice sample | Exactly one already selected policy. No ranking or fitting. |
+| `public` | Core plus roles | 620 requests, 1,240 logical A/B passes and 3,100 decisions with the five base policies. |
+| `photos` | Private historical pack of 14 physical sheets, two views each | 28 real captures of fictional bills. Group by sheet. |
+| `all` | Core, roles and validated photo suite | 648 requests with the 28-view pack. Exclude smoke, pilot, selection and audit. |
+| `audit` | Separate predeclared 500-invoice sample | One selected policy. Historical audit closed. |
 
-**Account for every read.** The existing four conditions require 540 × 2 = 1,080 full-page calls. The 80 role-swap images bring that to 620 × 2 = 1,240. With all 60 photos, the final comparison uses 680 × 2 = 1,360 base calls. The 100 receipts bypass the new invoice checks. These totals exclude the pilot, score development, independent audit, retries and reruns.
-
-For each B3-accepted invoice, B3E can add at most four logical calls for location, crop, control and target. If every eligible invoice is accepted, the full comparison with photos would take at most `1,360 + 4 × 580 = 3,680` logical calls before retries. Share identical traces across policies while reporting both actual calls and estimated standalone cost per policy. In deployment B3ER can stop before the expensive reads. The 2,300 additional base invoices for fitting, threshold selection, comparison and audit require up to 4,600 planned A/B calls if all four splits run once, plus applicable evidence checks. Time the stages independently. Never describe a cached trace as a fresh model run.
+**Account for every read.** The 648-request profile shares 1,296 logical A/B passes. The 100 receipts bypass advanced checks. A hypothetical four extra probes on every invoice would give at most `1,296 + 4 × 548 = 3,488` logical calls before retries. B3E was disabled. Track fresh GPU generation attempts separately from per-page calls, retries, cache reuse and standalone deployment estimates. The additional 2,300 development and audit invoices would require 4,600 base reads if every split ran once.
 
 Validate expected counts from the frozen suite and policy matrix. With `N` total comparison images and 100 receipts, B0–B3 produce `4 × N` decisions. Each enabled base comparator B0C or B4 adds `N`. Each enabled advanced policy adds `N − 100`, including copied refusals. Score each (suite, case, policy) once. A secondary crop-only trace does not count as another request.
 
@@ -395,7 +416,7 @@ Validate expected counts from the frozen suite and policy matrix. With `N` total
 
 Report clean and blurred performance separately against the original amount and role. Count transitions from correct acceptance to wrong acceptance, review or abstention and the reverse changes. Report acceptance on any human-unreadable target separately. The two conditions share the same 100 source invoices. Do not pool them with the primary test or replace the clean target with a blur-specific goal.
 
-For SROIE, record the actual loaded test size because the dataset card gives inconsistent figures. Require unique string keys and at least 100 eligible examples. Rank by `(sha256(("patramguard-v1|" + key).encode("utf-8")).hexdigest(), key)` and take the first 100. Store the ordered keys, exclusions, revision and image hashes. Never replace difficult cases based on predictions.
+For SROIE, record the actual loaded test size because the dataset card gives inconsistent figures. Require unique string keys and at least 100 eligible examples. The original eligibility screen ranked by `(sha256(("patramguard-v1|" + key).encode("utf-8")).hexdigest(), key)` and took the first 100. V2 checks the ordered original IDs in `receipt_keys.json`. A change in eligibility requires a separate new cohort. Store the ordered keys, exclusions, revision and image hashes. Never replace difficult cases based on predictions.
 
 Use public, fabricated or explicitly permitted documents. Never use real Aadhaar, PAN, bank or medical records. Screen for prohibited material before inference. Use only fictional images in the public demo. Record attribution, licence links and modifications for both datasets, the original SROIE authors and any bundled fonts. Respect upstream terms. Keep raw public receipts, private traces, credentials and model weights out of Git.
 
@@ -449,7 +470,7 @@ Report **both pages accepted correctly / 40**, both accepted with the same amoun
 
 ### Real phone photos of fictional bills
 
-Test **30 new physical sheets with two phone captures each**. Use six groups of five sheets each. Include ordinary advances, valid round-off or inclusive tax, a handwritten advance outside the summary, a stamped advance, a deliberately obscured balance and a genuine printed contradiction. Write or stamp fictional values on paper before either capture. The balance printed on a valid bill must reflect the final markings. Keep the 10 intrinsically unsafe sheets unsafe in both views.
+**Future collection protocol.** The measured pack comprised 14 sheets. For a larger separate study, test **30 new physical sheets with two phone captures each**. Use six groups of five sheets each. Include ordinary advances, valid round-off or inclusive tax, a handwritten advance outside the summary, a stamped advance, a deliberately obscured balance and a genuine printed contradiction. Write or stamp fictional values on paper before either capture. The balance printed on a valid bill must reflect the final markings. Keep the 10 intrinsically unsafe sheets unsafe in both views.
 
 1. Photograph each sheet once under a realistic challenge. Rotate five challenges across each group of five sheets, one each for tilt, uneven light, a fold, mild motion blur and partial framing. Do not reject failed captures based on model output.
 2. Photograph the same unchanged sheet again from directly above with flat paper, even light and all edges visible. This is the controlled retake. Take both shots before running any model.
@@ -608,18 +629,18 @@ Also write `policy_delta.csv`, `risk_curve.csv`, `evidence_checks.jsonl`, `role_
 
 ## 7. Reviewer experience
 
-Build a single Streamlit screen titled **PatramGuard** with the task selector, backend badge and image uploader above a two-column view. Put the source on the left and the decision, printed label, equation, next action and evidence on the right. Stack the columns on narrow screens.
+Use the single Streamlit screen titled **PatramGuard** with the task selector, backend badge and image uploader above a two-column view. Put the source on the left and the decision, printed label, equation, next action and evidence on the right. Stack the columns on narrow screens.
 
 - **Accept** shows the printed amount and supporting evidence. For invoices label the export “Draft payment entry · ledger check required” and keep the invoice total and advance separate. Never prefill a purchase voucher. A receipt exports a sale total only.
 - **Send for review** shows the disagreement, exact rows and a reason. No approved amount, copy action or export is available.
 - **Abstain** names the missing field and asks for a better original. Never present a calculated replacement.
 - Include an expandable view of the two readings for fictional demos. Avoid invented confidence scores and bounding boxes. Use text alongside colour. Clear the prior answer immediately when the image, task or backend changes.
-- For an evidence probe, let the reviewer switch between the original, enlarged crop, control edit and hidden-value edit. Mark all edits as diagnostic. A surviving amount is inconclusive. The UI copy action always follows the active final decision, even when B3 originally accepted it.
+- If evidence probes qualify in a future version, let the reviewer switch between the original, enlarged crop, control edit and hidden-value edit. Mark all edits as diagnostic. A surviving amount is inconclusive. The UI copy action always follows the active final decision, even when B3 originally accepted it.
 - Offer a guided retake only for a capture issue. Log a new request linked by an opaque parent ID. Preserve the original response, never auto-replace it or count the retake as an automatic first-pass success.
-- Add a comparison view with the two role-swap pages side by side, frozen decisions and a read-only curve. If an exploratory threshold slider is offered for development, isolate it from reported metrics and the locked audit.
+- The role-pair demonstration is read-only and fictional. Label it as a fixture. Keep any future frozen curve separate. If an exploratory threshold slider is offered for development, isolate it from reported metrics and the locked audit.
 - Validate real image content and bound file size and decoded pixel count. Provide helpful errors for unsupported or damaged files. Avoid persisting uploads and escape untrusted text. Keep secrets and raw model errors out of the UI.
 
-## 8. Build order and handoff
+## 8. Milestones and remaining validation
 
 | Milestone | Work and exit check |
 |---|---|
@@ -632,17 +653,13 @@ Build a single Streamlit screen titled **PatramGuard** with the task selector, b
 | 7 · Reviewer demo | Connect the real pipeline to the UI. Test an unseen image, invalid input and changes of task. Confirm no value can be copied after a refusal. |
 | 8 · Reproduction | Reinstall in a clean environment, run tests and repeat the benchmark evaluation into a second directory. Compare counts and case-level differences. Document any drift. |
 
-### Definition of done
+### Handoff checklist
 
-- [ ] CPU smoke tests pass offline. Fixture mode is unmistakable. A missing model never triggers a silent fallback.
-- [ ] Real Patram reads a previously unseen page. Reproducible commands, access steps, GPU details and tested dependencies appear in the README.
-- [ ] Changing any non-image column has no effect on the reader or its decision. A refused case cannot expose an exportable value. A gross-only read with an obscured required balance abstains.
-- [ ] The frozen evaluation runs from one command, prints counts and saves auditable outputs. A separate run verifies the claims.
-- [ ] Core, blur, role pairs, available real photographs and the independent audit are separately labelled. A missing physical pack is pending. No digital filter stands in for a camera.
-- [ ] B3 outputs stayed identical with the extension layer on or off. Verify control-mask failures, duplicate evidence, tied scores, zero acceptances, score availability and no leakage between linked pages.
-- [ ] Report the unmodified B3 comparison, trade-off curves, operating point, costs and the effect of every retained method. An error-bound statement identifies the policy, population, accepted denominator and assumptions.
-- [ ] Prepare the repository for public release without publishing it. Include data credits, known failures and limitations, a demo script of at most three minutes and a two-page report draft covering problem, method, results, failures and next steps. Show the ₹9,800 draft payment and its separate ₹11,800 invoice total in the demo. Demonstrate the label swap and one case where an extra check failed or added review.
-- [ ] Return a concise handoff listing files changed, commands actually run, pass/fail counts, measured outputs, remaining blockers and the exact next command. Mark work that requires unavailable access or hardware as pending.
+- [x] Cover CPU routing, malformed input, currency and operand conflicts, image validation, output privacy, version separation, role regeneration and the fixture UI with regression tests.
+- [x] Preserve historical datasets, sealed configurations and results. Separate the source release and private traces.
+- [ ] Check v2 GPU installation, batch parity, live UI, Drive interruption recovery and two complete runs on the same hardware. Measure batch-one latency. Report any changed decisions and failures explicitly.
+- [ ] Run new development ablations and a separate, independently reviewed holdout before making performance claims. Keep the original audit closed.
+- [ ] For submission, use fictional examples, distinguish simulated and live reads, show the clean invoice shortfall and keep the two-page report and three-minute demo within their respective limits.
 
 **Reference links** — [Track 3 and judging](https://bharatgen.hackerearth.com/#challenges) · [HackerEarth event](https://www.hackerearth.com/community/challenges/hackathon/bharatgen-hackathon-2026/) · [Patram model and examples](https://huggingface.co/bharatgenai/Patram1.5-7B) · [PyTorch installation matrix](https://pytorch.org/get-started/previous-versions/) · [Dataset revision loading](https://huggingface.co/docs/datasets/en/loading)
 

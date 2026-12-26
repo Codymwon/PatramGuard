@@ -46,6 +46,8 @@ class BaseReadTrace:
     retries_rows: int = 0
     raw_calls: int = 0
     token_stats: dict[str, Any] = field(default_factory=dict)
+    stage_wall_sec: dict[str, float] = field(default_factory=dict)
+    logprobs: dict[str, list[float] | None] = field(default_factory=dict)
 
 
 def _call_with_one_retry(fn: Any, *args: Any, **kwargs: Any) -> tuple[str | None, float, int, str | None]:
@@ -93,7 +95,10 @@ def run_base_reads(
     if direct_read.state == "found" and direct_read.value_text and hasattr(reader, "align_last_direct_substring"):
         reader.align_last_direct_substring(direct_read.value_text)
     last_cm = getattr(reader, "last_call_metrics", None)
-    if last_cm is not None:
+    logprobs = {"direct": getattr(reader, "_last_gen_token_lps", None) if not err_a else None}
+    if last_cm is not None and not err_a:
+        if last_cm.truncated:
+            direct_read.parse_error = "Truncated Pass A"
         token_stats["direct"] = {
             "input_tokens": last_cm.input_tokens,
             "output_tokens": last_cm.output_tokens,
@@ -120,7 +125,10 @@ def run_base_reads(
         else:
             row_read = parse_rows_response(raw_b, fmt=rows_format)
         last_cm_b = getattr(reader, "last_call_metrics", None)
-        if last_cm_b is not None:
+        if last_cm_b is not None and not err_b:
+            logprobs["rows"] = getattr(reader, "_last_gen_token_lps", None)
+            if last_cm_b.truncated:
+                row_read.parse_error = "Truncated Pass B"
             token_stats["rows"] = {
                 "input_tokens": last_cm_b.input_tokens,
                 "output_tokens": last_cm_b.output_tokens,
@@ -149,7 +157,7 @@ def run_base_reads(
         retries_direct=ret_a,
         retries_rows=ret_b,
         raw_calls=raw_calls,
-        token_stats=token_stats,
+        token_stats=token_stats, logprobs=logprobs,
     )
 
 
@@ -210,6 +218,7 @@ def run_base_reads_batch(
 
         group_imgs = [clean_imgs[i] for i in idxs]
         try:
+            previous_fallbacks = getattr(reader, "batch_fallbacks", 0)
             a_items = reader.direct_batch(group_imgs, task)  # type: ignore[attr-defined]
             b_items = reader.rows_batch(group_imgs, task) if need_rows else [None] * len(idxs)  # type: ignore[attr-defined]
             if len(a_items) != len(idxs) or len(b_items) != len(idxs):
@@ -225,6 +234,7 @@ def run_base_reads_batch(
                     rows_format=rows_format,
                     need_rows=need_rows,
                 )
+                traces[i].token_stats["batch_fallback"] = True
             continue
 
         for pos, orig_idx in enumerate(idxs):
@@ -241,9 +251,12 @@ def run_base_reads_batch(
             ):
                 reader.align_item_substring(item_a, direct_read.value_text)  # type: ignore[attr-defined]
 
+            if cm_a.truncated:
+                direct_read.parse_error = "Truncated Pass A"
             batch_sz = int(getattr(cm_a, "batch_size", len(idxs)))
             token_stats: dict[str, Any] = {
                 "batch_size": batch_sz,
+                "batch_fallback": getattr(reader, "batch_fallbacks", 0) > previous_fallbacks,
                 "latency_mode": "batch_amortized" if batch_sz > 1 else "single_request",
                 "direct": {
                     "input_tokens": cm_a.input_tokens,
@@ -266,6 +279,8 @@ def run_base_reads_batch(
                 cm_b = item_b.metrics
                 lat_b = float(cm_b.latency_sec)
                 row_read = parse_rows_response(raw_b, fmt=rows_format)
+                if cm_b.truncated:
+                    row_read.parse_error = "Truncated Pass B"
                 raw_calls += 1
                 token_stats["rows"] = {
                     "input_tokens": cm_b.input_tokens,
@@ -295,8 +310,12 @@ def run_base_reads_batch(
                 retries_rows=0,
                 raw_calls=raw_calls,
                 token_stats=token_stats,
+                logprobs={"direct": getattr(item_a, "gen_token_lps", None),
+                          "rows": getattr(b_items[pos], "gen_token_lps", None)},
             )
 
+    if any(t is None for t in traces):
+        raise RuntimeError("Incomplete batch")
     return [t for t in traces if t is not None]
 
 
@@ -317,6 +336,11 @@ def evaluate_policies_for_image(
     existing_trace: BaseReadTrace | None = None,
 ) -> tuple[dict[Policy, Decision], BaseReadTrace, EvidenceResult | None, RiskResult | None]:
     """Run shared base reads once, then compute every requested policy deterministically."""
+    supported = {"B0", "B0C", "B1", "B2", "B3", "B4", "B3E", "B3R", "B3ER"}
+    if (not policies or len(set(policies)) != len(policies) or not set(policies) <= supported
+            or task not in ("invoice_payable", "receipt_total")
+            or (task == "receipt_total" and set(policies) & {"B3E", "B3R", "B3ER"})):
+        raise ValueError("Expected unique policies supported for this task")
     clean_img = sanitize_pil_image(image)
     need_rows = any(p not in ("B0", "B0C") for p in policies)
     trace = existing_trace or run_base_reads(
@@ -328,6 +352,16 @@ def evaluate_policies_for_image(
         need_rows=need_rows,
     )
 
+    if existing_trace is not None:
+        expected = sha256_json({"image_hash": image_sha256(clean_img), "task": task,
+                                "direct": trace.direct.model_dump(),
+                                "rows": trace.rows.model_dump() if trace.rows is not None else None})
+        if (trace.task != task or trace.image_hash != image_sha256(clean_img)
+                or trace.trace_hash != expected or (need_rows and trace.rows is None)
+                or trace.direct.raw_format not in (direct_format, "native_refusal")
+                or (trace.rows and trace.rows.raw_format != rows_format)):
+            raise ValueError("Cached trace does not match current pixels, task, formats or parsed reads")
+    start = time.perf_counter()
     decisions: dict[Policy, Decision] = {}
     base_pols = [p for p in policies if p in ("B0", "B0C", "B1", "B2", "B3", "B4")]
     ext_pols = [p for p in policies if p in ("B3E", "B3R", "B3ER")]
@@ -359,6 +393,7 @@ def evaluate_policies_for_image(
         ).model_copy(update={"trace_hash": trace.trace_hash})
         decisions[p] = dec
 
+    trace.stage_wall_sec = {"Verifier": time.perf_counter() - start}
     ev_res: EvidenceResult | None = None
     risk_res: RiskResult | None = None
 
@@ -366,9 +401,11 @@ def evaluate_policies_for_image(
         # Compute risk score on B3-accepted invoices (zero model calls)
         if any(p in ("B3R", "B3ER") for p in ext_pols):
             if b3_dec.status == "accept" and risk_scorer is not None:
+                start = time.perf_counter()
                 risk_res = risk_scorer.score_case(
                     clean_img, trace.direct, trace.rows, b3_dec, trace.token_stats
                 )
+                trace.stage_wall_sec["Risk Scorer"] = time.perf_counter() - start
             elif b3_dec.status == "accept":
                 risk_res = RiskResult(
                     task=task,
@@ -410,4 +447,6 @@ def evaluate_policies_for_image(
             )
             decisions[p] = extend(b3_dec, p, ev_res, risk_res, spec)
 
+    if set(decisions) != set(policies):
+        raise ValueError("Missing policy decisions for this task")
     return decisions, trace, ev_res, risk_res

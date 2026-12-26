@@ -1,0 +1,47 @@
+reader,run_id,status,exit_code,command
+fixture,20261226_102224_splits_expand_generate,failed,2,uv run --no-sync python -m patramguard.expand generate --out work/expansion-development/render01
+fixture,20261226_102314_splits_expand_generate,complete,0,uv run --no-sync python -m patramguard.expand generate --dataset cards --out work/expansion-development/cards01
+fixture,20261226_102316_splits_expand_generate,complete,0,uv run --no-sync python -m patramguard.expand generate --out work/expansion-development/render02
+fixture,20261226_102701_ablation_expand_run,failed,2,uv run --no-sync python -m patramguard.expand run --pack work/expansion-development/cards01/pack --out work/expansion-development/pilot01
+fixture,20261226_102704_ablation_expand_run,complete,0,uv run --no-sync python -m patramguard.expand run --pack work/expansion-development/render02/pack --out work/expansion-development/run01
+fixture,20261226_102711_ablation_expand_run,complete,0,uv run --no-sync python -m patramguard.expand run --pack work/expansion-development/cards01/pack --out work/expansion-development/pilot02
+fixture,20261226_102714_splits_expand_generate,complete,0,uv run --no-sync python -m patramguard.expand generate --dataset study --out work/expansion-development/study01
+fixture,20261226_103224_test_offline,complete,0,uv run --no-sync python scripts/test_offline.py tests/expansion
+fixture,20261226_103329_test_offline,complete,0,uv run --no-sync python scripts/test_offline.py tests/expansion/test_workflow.py
+fixture,20261226_150018_splits_expand_generate,complete,0,uv run --no-sync python -m patramguard.expand generate --out work/x11-development
+fixture,20261226_150103_splits_expand_generate,complete,0,uv run --no-sync python -m patramguard.expand generate --dataset study --out work/x11-reserved
+fixture,20261226_150111_test_expand_validate,complete,0,uv run --no-sync python -m patramguard.expand validate --pack work/x11-development/pack --out work/x11-validation
+fixture,20261226_150630_ablation_expand_run,failed,2,uv run --no-sync python -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture
+fixture,20261226_150843_ablation_expand_run,complete,0,uv run --no-sync python -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture
+fixture,20261226_150846_test_offline,complete,0,uv run --no-sync python scripts/test_offline.py
+fixture,20261226_150908_smoke_infer,complete,0,Child process of scripts/test_offline.py
+patram,20261226_150909_smoke_infer,failed,2,Child process of scripts/test_offline.py
+fixture,20261226_150910_pilot_pilot,failed,2,Child process of scripts/test_offline.py
+fixture,20261226_150911_benchmark_all,failed,2,Child process of scripts/test_offline.py
+fixture,20261226_150939_smoke_expand_inspect,complete,0,uv run --no-sync python -m patramguard.expand inspect
+fixture,20261226_150940_test_expand_parity,complete,0,uv run --no-sync python -m patramguard.expand parity --pack work/x11-development/pack --dataset cards --batch-size 2
+fixture,20261226_150951_ablation_expand_run,complete,0,uv run --no-sync python -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture
+fixture,20261226_150954_test_expand_validate,complete,0,uv run --no-sync python -m patramguard.expand validate --pack work/x11-reserved/pack
+fixture,20261226_151000_repro_expand_report,complete,0,uv run --no-sync python -m patramguard.expand report --run results/expansion/X1.1.0/20261226_150843_ablation_expand_run
+fixture,20261226_151100_repro_expand_compare,complete,0,uv run --no-sync python -m patramguard.expand compare --run results/expansion/X1.1.0/20261226_150951_ablation_expand_run --baseline results/expansion/X1.1.0/20261226_150843_ablation_expand_run
+fixture,20261226_151516_ablation_expand_run,complete,0,uv run --no-sync python -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture
+fixture,20261226_151523_test_offline,complete,0,uv run --no-sync python scripts/test_offline.py
+fixture,20261226_151543_smoke_infer,complete,0,Child process of scripts/test_offline.py
+patram,20261226_151544_smoke_infer,failed,2,Child process of scripts/test_offline.py
+fixture,20261226_151545_pilot_pilot,failed,2,Child process of scripts/test_offline.py
+fixture,20261226_151546_benchmark_all,failed,2,Child process of scripts/test_offline.py
+fixture,20261226_151624_ablation_expand_run,complete,0,uv run --no-sync python -m patramguard.expand run --pack work/x11-development/pack --fresh --reader fixture
+fixture,20261226_151635_repro_expand_report,complete,0,uv run --no-sync python -m patramguard.expand report --run results/expansion/X1.1.0/20261226_151516_ablation_expand_run
+fixture,20261226_151639_repro_source_release,complete,0,uv run --no-sync python scripts/build_release.py
+fixture,20261226_151645_repro_expansion_install,complete,0,uv run --no-sync python scripts/verify_expansion_release.py work/20261226_151639_repro_source_release/PatramGuard.zip work/expansion-development/original.sha256
+fixture,20261226_151734_repro_expand_compare,complete,0,uv run --no-sync python -m patramguard.expand compare --run results/expansion/X1.1.0/20261226_151624_ablation_expand_run --baseline results/expansion/X1.1.0/20261226_151516_ablation_expand_run
+fixture,20261226_151816_test_x11_resume,complete,0,uv run --no-sync python work/expansion-development/resume_smoke.py
+fixture,20261226_151817_ablation_expand_run,partial,130,uv run --no-sync python work/expansion-development/resume_smoke.py
+fixture,20261226_151819_ablation_expand_run,complete,0,uv run --no-sync python work/expansion-development/resume_smoke.py
+fixture,20261226_151820_ablation_expand_run,complete,0,uv run --no-sync python work/expansion-development/resume_smoke.py
+fixture,20261226_151821_repro_expand_compare,failed,2,uv run --no-sync python work/expansion-development/resume_smoke.py
+fixture,20261226_151830_ablation_expand_run,unavailable,3,uv run --no-sync python -m patramguard.expand run --pack work/x11-reserved/pack --reader fixture --fresh
+fixture,20261226_151834_splits_expand_intake,unavailable,3,uv run --no-sync python -m patramguard.expand intake --source patrambench
+fixture,20261226_151835_fit_expand_fit,unavailable,3,uv run --no-sync python -m patramguard.expand fit --run results/expansion/X1.1.0/20261226_151516_ablation_expand_run
+fixture,20261226_151840_ablation_expand_run,unavailable,3,uv run --no-sync python -m patramguard.expand run --config config/expansion/short.json --reader fixture --fresh
+fixture,20261226_152052_repro_x11_delivery,failed,2,Child process of scripts/test_offline.py

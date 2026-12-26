@@ -108,7 +108,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--config", required=True)
     parser.add_argument("--split", default="compare")
     parser.add_argument("--summary", required=False, help="JSON mapping policy -> summary counts")
-    parser.add_argument("--out", default="work/selection.json")
+    parser.add_argument("--out")
     args = parser.parse_args(argv)
 
     if args.split != "compare":
@@ -118,15 +118,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("Missing --summary JSON from compare split evaluation.", file=sys.stderr)
         return 2
 
-    summaries = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+    with RunArchiver(stage="select", tag=args.split, reader="patram", scientific_status="dev") as run:
+        return _select(args, run)
+
+
+def _select(args, archiver):
+    from patramguard.integrity import validate_split_inputs, validate_development, put_new
+    cfg = json.loads(Path(args.config).read_text())
+    archiver.configure(Path(args.config), cfg)
+    validate_development(cfg)
+    payload = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+    if payload.get("split") != "compare":
+        raise ValueError("A comparison summary with per-case split membership is required")
+    validate_split_inputs(cfg, "compare", payload["cases"])
+    summaries = payload["summaries"]
+    if any(s.get("available", True) and s.get("N") != len(payload["cases"]) for s in summaries.values()):
+        raise ValueError("Comparison population mismatch")
     result = select_preferred_policy(summaries)
     result["selection_hash"] = sha256_json(result)
 
-    out_path = Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-    archiver = RunArchiver(stage="select", tag=args.split, reader="patram", scientific_status="dev")
+    out_path = Path(args.out) if args.out else Path("work") / archiver.run_id / "selection.json"
+    put_new(out_path, result)
     archiver.copy_into_artifacts(out_path)
     archiver.finalize(
         exit_code=0,

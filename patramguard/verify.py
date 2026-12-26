@@ -23,7 +23,7 @@ from patramguard.contracts import (
 )
 from patramguard.money import (
     ParsedMoney,
-    detect_currency_conflict,
+    currency_family,
     format_decimal,
     infer_page_convention,
     parse_money,
@@ -130,7 +130,10 @@ def _decide_b0(task: Task, direct: DirectRead, policy: Policy = "B0") -> Decisio
             next_action=NEXT_ACTION_REVIEW,
         )
     parsed = parse_money(direct.value_text)
-    if parsed.ambiguous or parsed.value is None or parsed.magnitude is None:
+    explicit = currency_family(direct.currency_mark) if direct.currency_mark else None
+    bad_currency = bool(direct.currency_mark and
+                        (not explicit or parsed.currency_family not in (None, explicit)))
+    if bad_currency or parsed.ambiguous or parsed.value is None or parsed.magnitude is None:
         return Decision(
             task=task,
             policy=policy,
@@ -279,8 +282,15 @@ def _analyze_rows(
         else:
             relevant_parsed.append(direct_parsed)
 
-    curr_conflict, curr_fams = detect_currency_conflict(relevant_parsed)
-    if curr_conflict:
+    families = {p.currency_family for p in relevant_parsed if p.currency_family}
+    if direct.currency_mark:
+        family = currency_family(direct.currency_mark)
+        if family is None:
+            format_issues.append("Unknown Pass A currency mark")
+        else:
+            families.add(family)
+    curr_fams = sorted(families)
+    if len(curr_fams) > 1:
         format_issues.append(f"Incompatible currencies on page: {curr_fams}")
 
     return analyzed, direct_parsed, bool(format_issues), format_issues, curr_fams
@@ -294,6 +304,24 @@ def _evaluate_equations(
 ) -> tuple[CheckStatus, str | None, dict[str, Any]]:
     """Evaluate all applicable visible financial equations in exact Decimal arithmetic."""
     obs: dict[str, Any] = {}
+
+    # A duplicated operand cannot be silently counted twice. Payment and
+    # discount magnitudes are deductions even when already printed negative.
+    seen_operands: set[tuple[str, str]] = set()
+    for row in analyzed:
+        role = row.classified.role
+        if role in ("other", "future_deposit_request", "ambiguous_adjustment"):
+            continue
+        if row.parsed and row.parsed.is_explicitly_negative and role not in (
+            "discount", "payment", "advance", "credit", "rounding",
+        ):
+            return "incomplete", None, {"unsupported_negative_operand": role}
+        if role in ("invoice_total", "balance_due"):
+            continue
+        key = (role, row.classified.normalized if role in ("tax_component", "shipping") else "")
+        if key in seen_operands:
+            return "incomplete", None, {"duplicate_operand": role}
+        seen_operands.add(key)
 
     if task == "receipt_total":
         cash_rows = [r for r in analyzed if r.classified.role == "cash_tendered"]
@@ -328,6 +356,17 @@ def _evaluate_equations(
     tax_totals = [r for r in analyzed if r.classified.role == "tax_total"]
     tax_comps = [r for r in analyzed if r.classified.role == "tax_component"]
     roundings = [r for r in analyzed if r.classified.role == "rounding"]
+
+    if not requires_balance and not inv_totals and target_row is not None:
+        # Unadjusted “Amount Due” can be the printed gross result. A bare
+        # residual balance, without its gross or adjustment, is unresolved.
+        if "balance" in target_row.classified.normalized:
+            return "incomplete", None, {"unresolved_balance": True}
+        inv_totals = [target_row]
+        if not subtotals:
+            return "incomplete", None, {"unresolved_due": True}
+    if any(not r.legible or not r.parsed for r in inv_totals):
+        return "incomplete", None, {"unreadable_gross": True}
 
     eq_a_status: CheckStatus = "not_applicable"
     eq_a_str: str | None = None
@@ -543,7 +582,9 @@ def _decide_b1(task: Task, direct: DirectRead, rows: RowRead | None) -> Decision
             next_action=NEXT_ACTION_REVIEW,
         )
     analyzed, direct_parsed, _, _, _ = _analyze_rows(direct, rows)
-    assert direct_parsed is not None and direct_parsed.magnitude is not None
+    if not direct_parsed or direct_parsed.magnitude is None:
+        return b0.model_copy(update={"status": "review", "answer": None,
+                                     "reason_code": "AMBIGUOUS_FORMAT", "next_action": NEXT_ACTION_REVIEW})
     legible_amounts = {
         r.parsed.magnitude
         for r in analyzed
@@ -758,6 +799,17 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
     direct_credible, direct_gross_only = _direct_is_credible_target(
         task, direct, direct_parsed, requires_balance
     )
+
+    # A competing gross result remains unsafe even with one agreed net.
+    # Never pick the last readable operand to make an equation pass.
+    for role in ("invoice_total", "balance_due"):
+        values = {r.parsed.value for r in analyzed if r.classified.role == role
+                  and r.parsed and r.parsed.value is not None}
+        if len(values) > 1:
+            return Decision(task=task, policy=policy, status="review", answer=None,
+                            evidence=evidence, checks=Checks(arithmetic="incomplete",
+                            observed={"competing_role": role, "competing_values": sorted(map(str, values))}),
+                            reason_code="MULTIPLE_CANDIDATES", next_action=NEXT_ACTION_REVIEW)
 
     # Compute equation status early so observed checks are ALWAYS preserved
     primary_b_target = legible_b[-1] if legible_b else None
@@ -1003,7 +1055,7 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
         )
 
     # Order 8: Target is visible & agreed, but necessary supporting inputs are unreadable/incomplete/cropped (T15)
-    if arith_status == "incomplete" or rows.summary_cut_off:
+    if arith_status == "incomplete" or rows.summary_cut_off or unreadable_b:
         return Decision(
             task=task,
             policy=policy,
@@ -1024,7 +1076,7 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
     # Order 9: One printed target, matching role and amount, all applicable checks pass -> accept
     chosen_row = matching_amount_rows[-1]
     if task == "invoice_payable":
-        if requires_balance or chosen_row.classified.role == "balance_due":
+        if requires_balance:
             ans_role = "balance_due"
             reason_code = "VERIFIED_BALANCE"
         else:
@@ -1034,10 +1086,8 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
         ans_role = "sale_total"
         reason_code = "VERIFIED_TOTAL"
 
-    # Prefer direct.role when it agrees cleanly with unadjusted total/balance
-    if task == "invoice_payable" and not requires_balance and direct.role in ("balance_due", "total"):
-        ans_role = direct.role
-        reason_code = "VERIFIED_BALANCE" if ans_role == "balance_due" else "VERIFIED_TOTAL"
+    observed["printed_row_role"] = chosen_row.classified.role
+    observed["direct_role"] = direct.role
 
     return Decision(
         task=task,

@@ -32,7 +32,13 @@ models/
 # Large generated scratch / working outputs
 work/
 Cresults/
+/results/
 tmp/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Locally built packages and return bundles
+/build/
+/dist/
+/return_bundle*.zip

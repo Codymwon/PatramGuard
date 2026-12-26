@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/work/20261226_100410_repro_source_release/reinstalled/PatramGuard/.venv/bin/python' -m patramguard.freeze --config config/dev.json --public --out work/public-v2.json

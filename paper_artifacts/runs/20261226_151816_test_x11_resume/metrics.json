@@ -1,0 +1,9 @@
+{
+  "checkpoint_preserved": true,
+  "excluded_from_reproduction": true,
+  "interrupted_id": "20261226_151817_ablation_expand_run",
+  "matched": 56,
+  "reader": "fixture",
+  "reference_reads": 24,
+  "resumed_reads": 15
+}

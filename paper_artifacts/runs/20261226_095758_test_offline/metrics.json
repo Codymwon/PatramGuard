@@ -1,0 +1,16 @@
+{
+  "pytest": {
+    "cases": [
+      "test_fixture_cannot_escape_archive_or_claim_gpu_calls",
+      "test_pilot_requires_signed_rows_in_order",
+      "test_receipt_export_separates_raw_and_scored_data",
+      "test_source_release_includes_runtime_but_excludes_private_files"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "passed": 4,
+    "skipped": 0,
+    "tests": 4
+  },
+  "reader": "fixture"
+}

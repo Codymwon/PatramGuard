@@ -1,0 +1,11 @@
+{
+  "cross_hardware": false,
+  "different": [],
+  "exact_reproduction": true,
+  "keys": 8283,
+  "reader": "fixture",
+  "runs": [
+    "20261226_151624_ablation_expand_run",
+    "20261226_151516_ablation_expand_run"
+  ]
+}

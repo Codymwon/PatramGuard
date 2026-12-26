@@ -11,6 +11,8 @@ from typing import Any, Sequence
 
 from patramguard.archive import RunArchiver, sha256_file, sha256_json
 from patramguard.audit import evaluate_locked_audit
+from patramguard.integrity import (COUNTS, check_keys, reader_config, validate_cases,
+                                   validate_frozen, validate_partitions)
 from patramguard.contracts import DirectFormat, Policy, RowsFormat, Task, parse_direct_response, parse_rows_response
 from patramguard.data import (
     BLUR_RADIUS,
@@ -65,6 +67,7 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
             "expected_role": spec.expected_role,
             "amount_or_null": spec.amount_or_null,
         }
+        archiver.record_case("smoke", spec.case_id, trace, decs, reference=ref)
         for p in policies:
             dec_dict = decs[p].to_public_dict()
             st_calls = 1 if p == "B0" else 2
@@ -79,7 +82,7 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
                 "standalone_latency_sec": st_lat,
             }
             all_records_by_pol[p].append(rec)
-            decisions_jsonl.append({"suite": "smoke", "case_id": spec.case_id, **dec_dict})
+            decisions_jsonl.append({"reader": "fixture", "suite": "smoke", "case_id": spec.case_id, **dec_dict})
 
     metrics_by_pol = {p: score_policy_records(all_records_by_pol[p], strict_role=True) for p in policies}
     b3_m = metrics_by_pol["B3"]
@@ -89,7 +92,7 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
 
     out_dir.mkdir(parents=True, exist_ok=True)
     summary_rows = [
-        {"suite": "smoke", "policy": p, **{k: v for k, v in m.items() if k not in ("wrong_approvals_detail", "amount_only")}}
+        {"reader": "fixture", "suite": "smoke", "policy": p, **{k: v for k, v in m.items() if k not in ("wrong_approvals_detail", "amount_only")}}
         for p, m in metrics_by_pol.items()
     ]
     paired_b0_b3 = compute_paired_policy_comparison(all_records_by_pol["B0"], all_records_by_pol["B3"])
@@ -105,10 +108,10 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
         "\n".join(json.dumps(d, ensure_ascii=False) for d in decisions_jsonl) + "\n", encoding="utf-8"
     )
     write_csv_rows(out_dir / "policy_delta.csv", summary_rows)
-    write_csv_rows(out_dir / "failures.csv", [f for m in metrics_by_pol.values() for f in m["wrong_approvals_detail"]])
+    write_csv_rows(out_dir / "failures.csv", [{"reader": "fixture", **f} for m in metrics_by_pol.values() for f in m["wrong_approvals_detail"]])
     write_csv_rows(
         out_dir / "paired_transitions.csv",
-        [{"suite": "smoke", "transition": k, "count": v} for k, v in paired_b0_b3["transitions"].items()],
+        [{"reader": "fixture", "suite": "smoke", "transition": k, "count": v} for k, v in paired_b0_b3["transitions"].items()],
     )
     plots = generate_tradeoff_and_risk_plots(summary_rows, out_dir, title_suffix=" [FIXTURE]")
 
@@ -143,6 +146,7 @@ def _compare_ordered_rows(
     lost_signs = 0
     exact_matches = 0
     used_pred: set[int] = set()
+    matched_indices = []
 
     for gr in gold_rows:
         g_role = classify_label(gr.label).role
@@ -164,13 +168,14 @@ def _compare_ordered_rows(
                 p_pm = parse_money(pr.value_text) if (pr.legible and pr.value_text) else None
                 if p_pm and g_pm and p_pm.magnitude == g_pm.magnitude:
                     found_idx = idx
-                    if g_neg and not p_pm.is_explicitly_negative:
+                    if g_neg != p_pm.is_explicitly_negative:
                         lost_signs += 1
                     else:
                         exact_matches += 1
                     break
         if found_idx is not None:
             used_pred.add(found_idx)
+            matched_indices.append(found_idx)
         else:
             dropped += 1
 
@@ -178,6 +183,7 @@ def _compare_ordered_rows(
     exact_seq = (
         dropped == 0
         and invented == 0
+        and matched_indices == sorted(matched_indices)
         and lost_signs == 0
         and exact_matches == len(gold_rows)
     )
@@ -200,13 +206,14 @@ def _run_pilot_suite(
     from patramguard.readers.patram import PatramConfig, PatramReader
     from patramguard.verify import decide
 
-    revision = os.environ.get("PATRAM_REVISION") or cfg.get("model", {}).get("revision", "")
+    revision = reader_config(cfg).revision
     model_id = cfg.get("model", {}).get("model_id", "bharatgenai/Patram1.5-7B")
     pilot_specs = [s for s in generate_dev_and_pilot_specs() if s.metadata.get("in_format_pilot")]
     assert len(pilot_specs) == 10
 
     if reader is None:
-        reader = PatramReader(PatramConfig(model_id=model_id, revision=revision, direct_format="plain", rows_format="table"))
+        reader = PatramReader(reader_config(cfg))
+    archiver.accounting.attach(reader)
     results_a: dict[str, list[dict[str, Any]]] = {"plain": [], "json": []}
     results_b: dict[str, list[dict[str, Any]]] = {"table": [], "json": []}
     parsed_a_cache: dict[tuple[str, str], Any] = {}
@@ -229,6 +236,8 @@ def _run_pilot_suite(
             if parsed.state == "found" and parsed.value_text:
                 lp_mean, lp_min = reader.align_last_direct_substring(parsed.value_text)
             cm = reader.last_call_metrics
+            if cm and cm.truncated:
+                parsed.parse_error = "Truncated Pass A"
             parsed_a_cache[(spec.case_id, fmt_a)] = parsed
             dec = decide("invoice_payable", parsed, None, "B0")
             ok, cause = is_decision_correct(dec.to_public_dict(), ref, strict_role=True)
@@ -237,22 +246,21 @@ def _run_pilot_suite(
                 "expected_action": spec.expected_action,
                 "expected_amount": spec.amount_or_null,
                 "format": fmt_a,
-                "raw_output": raw,
                 "status": dec.status,
                 "predicted_amount": dec.answer.amount if dec.answer else None,
                 "predicted_role": dec.answer.role if dec.answer else None,
                 "correct": ok,
                 "cause": cause,
-                "parse_error": parsed.parse_error,
+                "parse_error": "invalid" if parsed.parse_error else None,
                 "latency_sec": cm.latency_sec if cm else None,
                 "output_tokens": cm.output_tokens if cm else None,
                 "token_scores_available": cm.token_scores_available if cm else False,
                 "aligned_amount_logprob_mean": lp_mean,
                 "aligned_amount_logprob_min": lp_min,
                 "confidence": parsed.confidence,
-                "reason": parsed.reason,
             }
             results_a[fmt_a].append(rec)
+            archiver.record_read("Pass A", spec.case_id, fmt_a, cm, parsed.parse_error is not None)
             archiver.append_local_trace("pilot_raw_a.jsonl", {"case_id": spec.case_id, "format": fmt_a, "raw": raw, "parsed": parsed.model_dump()})
 
         for fmt_b in ("table", "json"):
@@ -260,6 +268,8 @@ def _run_pilot_suite(
             raw_b = reader.rows(pix.image, "invoice_payable")
             cm_b = reader.last_call_metrics
             parsed_b = parse_rows_response(raw_b, fmt=fmt_b)  # type: ignore[arg-type]
+            if cm_b and cm_b.truncated:
+                parsed_b.parse_error = "Truncated Pass B"
             parsed_b_cache[(spec.case_id, fmt_b)] = parsed_b
             expected_n = len(spec.summary_rows)
             row_cmp = (
@@ -276,16 +286,17 @@ def _run_pilot_suite(
             rec_b = {
                 "case_id": spec.case_id,
                 "format": fmt_b,
-                "raw_output": raw_b,
-                "parse_error": parsed_b.parse_error,
+                "parse_error": "invalid" if parsed_b.parse_error else None,
                 "n_rows_pred": len(parsed_b.rows),
                 "n_rows_gold": expected_n,
                 "row_count_match": (parsed_b.parse_error is None and len(parsed_b.rows) == expected_n),
                 **row_cmp,
+                "summary_cut_off": parsed_b.summary_cut_off,
                 "latency_sec": cm_b.latency_sec if cm_b else None,
                 "output_tokens": cm_b.output_tokens if cm_b else None,
             }
             results_b[fmt_b].append(rec_b)
+            archiver.record_read("Pass B", spec.case_id, fmt_b, cm_b, parsed_b.parse_error is not None)
             archiver.append_local_trace("pilot_raw_b.jsonl", {"case_id": spec.case_id, "format": fmt_b, "raw": raw_b, "parsed": parsed_b.model_dump()})
 
     def _score_a(lst: list[dict[str, Any]]) -> tuple[int, int, int, int]:
@@ -296,8 +307,9 @@ def _run_pilot_suite(
         return (correct, -wrong_app, -parse_err, pref_plain)
 
     def _score_b(lst: list[dict[str, Any]]) -> tuple[int, int, int, int, int]:
-        exact_seq = sum(1 for x in lst if x["exact_sequence_match"])
-        exact_rows = sum(int(x["exact_row_matches"]) for x in lst)
+        usable = [x for x in lst if not x["summary_cut_off"] and not x["parse_error"]]
+        exact_seq = sum(1 for x in usable if x["exact_sequence_match"])
+        exact_rows = sum(int(x["exact_row_matches"]) for x in usable)
         parse_err = sum(1 for x in lst if x["parse_error"] is not None)
         invented = sum(int(x["invented_rows"]) for x in lst)
         pref_table = 1 if (lst and lst[0]["format"] == "table") else 0
@@ -377,7 +389,8 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
         return blur_recs, meta
     if suite_name == "receipts":
         rev = cfg["datasets"]["sroie"]["revision"]
-        return load_sroie_receipts(rev, n=100)
+        keys = json.loads(Path(cfg["manifests"]["receipt_keys"]).read_text())
+        return load_sroie_receipts(rev, n=100, pinned_keys=keys)
     if suite_name == "stress":
         seed = int(cfg.get("seed", 24122026))
         specs = generate_stress_specs(seed=seed)
@@ -406,39 +419,28 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
     if suite_name == "roles":
         m_path = Path(cfg.get("manifests", {}).get("roles", "data/manifests/roles.json"))
         seed = int(cfg.get("seed", 24122026))
-        if not m_path.exists():
-            from patramguard.challenges import generate_role_swap_suite
+        from decimal import Decimal
+        from patramguard.challenges import render_role_swap_pair
 
-            generate_role_swap_suite(Path("work/roles"), m_path, n_pairs=40, seed=seed)
         m = json.loads(m_path.read_text(encoding="utf-8"))
-        # Recreate deterministic PNGs from seed on a clean clone if work/roles/ is absent
-        pinned_hash = m.get("manifest_hash")
-        regen_hash = pinned_hash
-        pixel_exact = True
-        if m["cases"] and not Path(m["cases"][0]["image_path"]).exists():
-            from patramguard.challenges import generate_role_swap_suite
-
-            regen_manifest_path = Path("work/roles/roles_regen.json")
-            regen = generate_role_swap_suite(Path("work/roles"), regen_manifest_path, n_pairs=40, seed=seed)
-            regen_hash = regen.get("manifest_hash")
-            if pinned_hash and regen_hash != pinned_hash:
-                # Allow OS FreeType/Pillow anti-aliasing diffs on image_sha256 ONLY if all semantic specs match exactly
-                def _semantic_cases(cases_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
-                    return [{k: v for k, v in c.items() if k != "image_sha256"} for c in cases_list]
-
-                if _semantic_cases(regen["cases"]) != _semantic_cases(m["cases"]) or regen.get("pairs") != m.get("pairs"):
-                    raise ValueError("Regenerated roles manifest semantic mismatch against pinned manifest!")
-                pixel_exact = False
-                print(
-                    f"[roles] Verified exact semantic match (80 cases, 40 pairs); "
-                    f"pixel image_sha256 differs due to host FreeType/Pillow rendering "
-                    f"(pinned={pinned_hash[:12]}..., regen={str(regen_hash)[:12]}...).",
-                    flush=True,
-                )
-            m = regen
+        pinned_hash = m["manifest_hash"]
+        if pinned_hash != sha256_json({k: v for k, v in m.items() if k != "manifest_hash"}):
+            raise ValueError("Role manifest integrity failure")
+        pairs = {pair["pair_id"]: (i, pair) for i, pair in enumerate(m["pairs"])}
         recs = []
         for c in m["cases"]:
-            img = load_sanitized_image(Path(c["image_path"]))
+            path = Path(c["image_path"])
+            if path.is_file():
+                img = load_sanitized_image(path)
+            else:
+                idx, pair = pairs[c["pair_id"]]
+                a, b, _ = render_role_swap_pair(
+                    pair_idx=idx, layout_id=pair["layout_id"], seed=seed,
+                    invoice_total=Decimal(pair["invoice_total"]),
+                    val_middle=Decimal(pair["middle_amount"]), val_bottom=Decimal(pair["bottom_amount"]))
+                img = a if c["member"] == "A" else b
+            if image_sha256(img) != c["image_sha256"]:
+                raise ValueError("Role pixels differ from the pin. Check Pillow, FreeType, fonts and cache.")
             recs.append(
                 {
                     "case_id": c["case_id"],
@@ -457,8 +459,7 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
         return recs, {
             "suite": "roles",
             "manifest_hash": pinned_hash,
-            "regenerated_manifest_hash": regen_hash,
-            "pixel_hash_exact_match": pixel_exact,
+            "pixel_hash_exact_match": True,
             "pairs": m["pairs"],
         }
     if suite_name == "photos":
@@ -492,14 +493,14 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PatramGuard reproducible evaluation runner")
-    parser.add_argument("--config", default=None, help="Path to config/dev.json or config/frozen.json")
+    parser.add_argument("--config", default=None, help="Development config for pilot or separate frozen v2 config")
     parser.add_argument(
         "--suite",
         required=True,
-        choices=["smoke", "pilot", "invoices", "invoices_blur", "receipts", "stress", "core", "roles", "photos", "all", "audit"],
+        choices=["smoke", "pilot", "invoices", "invoices_blur", "receipts", "stress", "core", "public", "roles", "photos", "all", "audit"],
     )
     parser.add_argument("--reader", default="patram", choices=["patram", "fixture"])
-    parser.add_argument("--out", required=True, help="Output directory")
+    parser.add_argument("--out", help="New output directory, defaults to work/<run_id>")
     parser.add_argument("--fresh", action="store_true", help="Ignore caches and refuse to overwrite completed output dir")
     parser.add_argument(
         "--batch-size",
@@ -512,14 +513,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("Error: --batch-size must be >= 1.", file=sys.stderr)
         return 2
 
-    out_dir = Path(args.out)
-    if args.fresh and ((out_dir / "run_manifest.json").exists() or (out_dir / "audit.json").exists()):
-        print(
-            f"Error: --fresh refuses to overwrite existing completed run at {out_dir}. Choose a new output path.",
-            file=sys.stderr,
-        )
+    stage = {"smoke": "smoke", "pilot": "pilot", "audit": "audit"}.get(args.suite, "benchmark")
+    kind = "fixture" if args.suite == "smoke" else args.reader
+    status = "dev" if stage in ("pilot", "smoke") else "exploratory_post_hoc"
+    try:
+        with RunArchiver(stage=stage, tag=args.suite, reader=kind, scientific_status=status) as run:
+            out_dir = Path(args.out) if args.out else Path("work") / run.run_id
+            print(f"[evaluate] run={run.run_id} out={out_dir}")
+            if out_dir.exists():
+                raise FileExistsError("Refusing to reuse an output directory. Choose a new path.")
+            out_dir.mkdir(parents=True, exist_ok=False)
+            return _evaluate(args, out_dir, run)
+    except (ValueError, OSError, RuntimeError, KeyError) as exc:
+        print(f"Evaluation stopped ({type(exc).__name__}). Check inputs and the run log.", file=sys.stderr)
         return 2
 
+
+def _evaluate(args, out_dir, archiver):
     # Strictly reject fixture reader for non-smoke suites
     if args.suite != "smoke" and args.reader == "fixture":
         print(
@@ -530,7 +540,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     if args.suite == "smoke":
-        archiver = RunArchiver(stage="smoke", tag="smoke_fixture", reader="fixture", scientific_status="dev")
+        archiver.model_info.update(expected_cases=5, actual_cases=5, live_inference=False)
         metrics_payload, rc = _run_smoke_suite(out_dir, archiver)
         archiver.finalize(
             exit_code=rc,
@@ -549,8 +559,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg_path = Path(args.config)
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
 
+    archiver.configure(cfg_path, cfg)
     if args.suite == "pilot":
-        archiver = RunArchiver(stage="pilot", tag="fmt4way", reader="patram", scientific_status="dev")
         res, rc = _run_pilot_suite(cfg, out_dir, archiver)
         archiver.finalize(
             exit_code=rc,
@@ -564,29 +574,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps({"selected_direct_format": res["selected_direct_format"], "selected_rows_format": res["selected_rows_format"]}, indent=2))
         return rc
 
-    # Benchmark suites & locked audit require real Patram and frozen config
-    if args.suite in ("all", "audit") and not cfg.get("frozen", False):
-        print(f"Error: suite '{args.suite}' requires a frozen configuration (run patramguard.freeze first).", file=sys.stderr)
-        return 2
+    from patramguard.readers.patram import PatramReader
 
-    from patramguard.readers.patram import PatramConfig, PatramReader
-
-    revision = os.environ.get("PATRAM_REVISION") or cfg.get("model", {}).get("revision", "")
-    direct_fmt: DirectFormat = cfg.get("pilot", {}).get("selected_direct_format", "json")
-    rows_fmt: RowsFormat = cfg.get("pilot", {}).get("selected_rows_format", "json")
-
-    reader = PatramReader(
-        PatramConfig(
-            model_id=cfg.get("model", {}).get("model_id", "bharatgenai/Patram1.5-7B"),
-            revision=revision,
-            direct_format=direct_fmt,
-            rows_format=rows_fmt,
-        )
-    )
-
-    stage = "audit" if args.suite == "audit" else "benchmark"
-    sci_status = "frozen_primary" if cfg.get("frozen") else "dev"
-    archiver = RunArchiver(stage=stage, tag=args.suite, reader="patram", scientific_status=sci_status)
+    validate_frozen(cfg)
+    seen = validate_partitions(cfg, new_audit=args.suite == "audit")
+    if args.suite in ("photos", "all"):
+        if cfg["photos"]["status"] != "audited":
+            raise ValueError("Use --suite public for the explicit 620-request profile")
+        photo_info = validate_photos_manifest(Path(cfg["manifests"]["photos"]), declared=True)
+        if photo_info["n_photos"] != cfg["photos"]["n_photos"]:
+            raise ValueError("Photo count mismatch")
+    model = reader_config(cfg)
+    direct_fmt, rows_fmt = model.direct_format, model.rows_format
+    reader = None
+    if args.suite == "audit":
+        reader = PatramReader(model)
+        archiver.accounting.attach(reader)
 
     if args.suite == "audit":
         # Locked independent audit on single preselected policy
@@ -607,7 +610,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
         audit_records: list[dict[str, Any]] = []
-        cap_effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
         audit_cases = split_data["cases"]
         total_audit = len(audit_cases)
         eff_batch = max(1, int(args.batch_size))
@@ -622,7 +624,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 conflict_kind = "none"
                 if c["variant"] == "conflict":
                     conflict_kind = "competing" if (idx % 3 == 0) else "arithmetic"
-                cap_eff = cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none"
+                cap_eff = c["capture_effect"]
                 items, rows_spec, exp_act, vis, exp_role, amt_null, reason = _make_base_invoice_rows(
                     rng,
                     c["case_type"],
@@ -664,8 +666,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 rows_format=rows_fmt,
                 need_rows=need_rows_audit,
             )
-            for (_, c), pix, ref, trace in zip(chunk, pixes, refs, traces):
-                decs, _, _, _ = evaluate_policies_for_image(
+            for (_, c), pix, ref, trace in zip(chunk, pixes, refs, traces, strict=True):
+                decs, _, ev, _ = evaluate_policies_for_image(
                     pix.image,
                     pix.task,
                     reader,
@@ -678,6 +680,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     policy_hash=cfg.get("policy_hash", "frozen"),
                     existing_trace=trace,
                 )
+                archiver.record_case("audit", c["case_id"], trace, decs, ev, ref)
                 dec = decs[sel_pol].to_public_dict()
                 ok, _ = is_decision_correct(dec, ref, strict_role=True)
                 audit_records.append(
@@ -685,7 +688,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                         "case_id": c["case_id"],
                         "base_id": c["base_id"],
                         "status": dec["status"],
-                        "correct": ok,
+                        "correct": ok, "reason_code": dec["reason_code"],
+                        "decision": dec, "reference": ref,
                     }
                 )
                 archiver.append_local_trace(
@@ -705,16 +709,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                 w_so_far = sum(1 for r in audit_records if r["status"] == "accept" and not r["correct"])
                 print(f"  [audit] {done_n}/{total_audit} done (bs={eff_batch}, C={c_so_far}, W={w_so_far})", flush=True)
 
+        validate_frozen(cfg)
+        if len(audit_records) != total_audit or {r["case_id"] for r in audit_records} != {r["case_id"] for r in audit_cases}:
+            raise ValueError("Incomplete audit")
         audit_summary = evaluate_locked_audit(
             selected_policy=sel_pol,
             requested_policies=[sel_pol],
             policy_hash=cfg.get("policy_hash", ""),
-            population_name="Synthetic isolated 500-invoice audit partition (generated layouts aud_layout_01..06)",
+            population_name="Versioned synthetic 500-invoice audit partition",
             independence_assumption="Independent base invoices from frozen generator; descriptive binomial interval for generated population",
-            seen_ids_from_dev_or_test=set(),
+            seen_ids_from_dev_or_test=seen,
             audit_case_records=audit_records,
         )
         out_dir.mkdir(parents=True, exist_ok=True)
+        archiver.model_info.update(expected_cases=total_audit, actual_cases=len(audit_records))
+        audit_summary["amount_only"] = score_policy_records(audit_records)["amount_only"]
         (out_dir / "audit.json").write_text(json.dumps(audit_summary, indent=2) + "\n", encoding="utf-8")
         archiver.copy_into_artifacts(out_dir / "audit.json")
         archiver.finalize(
@@ -736,9 +745,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     # Standard suites or 'core' / 'all'
     if args.suite == "core":
         target_suites = ["invoices", "invoices_blur", "receipts", "stress"]
-    elif args.suite == "all":
+    elif args.suite in ("all", "public"):
         target_suites = ["invoices", "invoices_blur", "receipts", "stress", "roles"]
-        if cfg.get("photos", {}).get("status") == "audited":
+        if args.suite == "all":
             target_suites.append("photos")
     else:
         target_suites = [args.suite]
@@ -770,12 +779,26 @@ def main(argv: Sequence[str] | None = None) -> int:
     saved_suite_records: dict[str, dict[Policy, list[dict[str, Any]]]] = {}
     total_raw_calls = 0
 
+    expected_keys = set()
+    expected_counts = {s: COUNTS[s] if s in COUNTS else cfg["photos"]["n_photos"] for s in target_suites}
+    archiver.model_info.update(expected_counts=expected_counts, actual_counts={})
+    # Check the local role cache before loading the model or external datasets.
+    role_data = _load_suite_cases("roles", cfg) if "roles" in target_suites else None
+    if role_data:
+        validate_cases("roles", role_data[0], COUNTS["roles"])
     for sname in target_suites:
-        cases, smeta = _load_suite_cases(sname, cfg)
+        cases, smeta = role_data if sname == "roles" else _load_suite_cases(sname, cfg)
+        validate_cases(sname, cases, expected_counts[sname])
+        archiver.model_info["actual_counts"][sname] = len(cases)
+        smeta["input_digest"] = sha256_json([(r["case_id"], r["image_sha256"], r["task"]) for r in cases])
+        if reader is None:
+            reader = PatramReader(model)
+            archiver.accounting.attach(reader)
         suite_metas[sname] = {k: v for k, v in smeta.items() if k != "pairs"}
         pols_for_suite: list[Policy] = list(base_policies)
         if sname != "receipts":
             pols_for_suite.extend(ext_policies)
+        expected_keys.update((sname, c["case_id"], p) for c in cases for p in pols_for_suite)
         recs_by_pol: dict[Policy, list[dict[str, Any]]] = {p: [] for p in pols_for_suite}
         b3_risk_points: list[tuple[float, float, int]] = []
         strict = sname != "receipts"
@@ -788,6 +811,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         for start in range(0, len(cases), eff_batch):
             chunk_recs = cases[start : start + eff_batch]
             pixes = [project_pixel_only({"image": rec["image"]}, rec["task"]) for rec in chunk_recs]
+            if any(c["image_sha256"] != pix.image_hash for c, pix in zip(chunk_recs, pixes, strict=True)):
+                raise ValueError("Source pixels changed")
             traces = run_base_reads_batch(
                 [p.image for p in pixes],
                 [p.task for p in pixes],
@@ -796,7 +821,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 rows_format=rows_fmt,
                 need_rows=need_rows_suite,
             )
-            for rec, pix, trace in zip(chunk_recs, pixes, traces):
+            for rec, pix, trace in zip(chunk_recs, pixes, traces, strict=True):
                 decs, trace, ev_res, risk_res = evaluate_policies_for_image(
                     pix.image,
                     pix.task,
@@ -812,19 +837,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     existing_trace=trace,
                 )
                 total_raw_calls += trace.raw_calls + (ev_res.raw_calls if ev_res else 0)
-                archiver.append_local_trace(
-                    f"raw_{sname}.jsonl",
-                    {
-                        "case_id": rec["case_id"],
-                        "direct_raw": trace.direct_raw,
-                        "rows_raw": trace.rows_raw,
-                        "lat_a": trace.latency_direct_sec,
-                        "lat_b": trace.latency_rows_sec,
-                        "token_stats": trace.token_stats,
-                    },
-                )
+                archiver.record_case(sname, rec["case_id"], trace, decs, ev_res, rec["reference"])
                 if ev_res is not None:
-                    ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"], **ev_res.model_dump()})
+                    ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"],
+                                            "passed": ev_res.passed, "reason": ev_res.reason_code})
 
                 # Collect B3R risk-curve & sharpness-baseline data on B3-accepted invoices
                 if sname != "receipts" and "B3" in decs and decs["B3"].status == "accept":
@@ -851,7 +867,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "suite": sname,
                             "case_id": rec["case_id"],
                             "source_id": rec.get("source_id", rec["case_id"]),
-                            "base_id": rec.get("base_id"),
+                            "base_id": rec.get("base_id") or rec.get("pair_id") or rec.get("sheet_id"),
                             "policy": p,
                             "decision": d_dict,
                             "reference": rec["reference"],
@@ -859,7 +875,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                             "standalone_latency_sec": st_lat,
                         }
                     )
-                    all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"], **d_dict})
+                    all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"],
+                                                "reader": archiver.reader, **decs[p].to_publication_dict()})
 
                 done_c += 1
 
@@ -869,19 +886,30 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         saved_suite_records[sname] = recs_by_pol
         suite_scores = {p: score_policy_records(recs_by_pol[p], strict_role=strict) for p in pols_for_suite}
+        for pol, sc in suite_scores.items():
+            for detail in sc["wrong_approvals_detail"]:
+                archiver.append_local_trace("failures.jsonl", {"suite": sname, **detail})
+                for key in ("expected_amount", "predicted_amount", "predicted_label"):
+                    detail.pop(key, None)
+            sc["population"] = sname
+            sc["policy_hash"] = cfg["policy_hash"]
+            sc["interval_scope"] = "Descriptive. Repeated captures and variants are clustered."
         all_metrics[sname] = suite_scores
         for p, sc in suite_scores.items():
             summary_rows.append(
-                {"suite": sname, "policy": p, **{k: v for k, v in sc.items() if k not in ("wrong_approvals_detail", "amount_only")}}
+                {"reader": archiver.reader, "suite": sname, "policy": p, **{k: v for k, v in sc.items() if k not in ("wrong_approvals_detail", "amount_only")}}
             )
-            all_failures.extend({"suite": sname, **f} for f in sc["wrong_approvals_detail"])
+            all_failures.extend({"reader": archiver.reader, "suite": sname, **f} for f in sc["wrong_approvals_detail"])
 
-        # B0 vs B3 paired comparison + exact McNemar
-        if "B0" in recs_by_pol and "B3" in recs_by_pol:
-            cmp_03 = compute_paired_policy_comparison(recs_by_pol["B0"], recs_by_pol["B3"], strict_role=strict)
-            all_metrics[f"{sname}__paired_B0_vs_B3"] = cmp_03
-            for tk, tv in cmp_03["transitions"].items():
-                paired_transition_rows.append({"suite": sname, "comparison": "B0_vs_B3", "transition": tk, "count": tv})
+        for left, right in (("B0", "B3"), ("B2", "B3"), ("B3", "B4")):
+            if left not in recs_by_pol or right not in recs_by_pol:
+                continue
+            comparison = f"{left}_vs_{right}"
+            paired = compute_paired_policy_comparison(recs_by_pol[left], recs_by_pol[right], strict_role=strict)
+            all_metrics[f"{sname}__paired_{comparison}"] = paired
+            for tk, tv in paired["transitions"].items():
+                paired_transition_rows.append({"reader": archiver.reader, "suite": sname,
+                                               "comparison": comparison, "transition": tk, "count": tv})
 
         # Suite-specific paper slices
         if sname in ("invoices", "invoices_blur"):
@@ -950,6 +978,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             for pt in curve_s:
                 risk_curve_rows.append({"suite": sname, "ranker": "sharpness_baseline", **pt})
 
+    all_metrics["reader"] = archiver.reader
     # Paired clean -> blur transitions on Hyperbots invoices
     if "invoices" in saved_suite_records and "invoices_blur" in saved_suite_records:
         for p in base_policies:
@@ -961,6 +990,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 for tk, tv in cmp_cb["transitions"].items():
                     paired_transition_rows.append({"suite": "invoices_clean_vs_blur", "comparison": p, "transition": tk, "count": tv})
 
+    check_keys(all_decisions_jsonl, expected_keys)
+    validate_frozen(cfg)
     (out_dir / "metrics.json").write_text(json.dumps(all_metrics, indent=2) + "\n", encoding="utf-8")
     (out_dir / "decisions.jsonl").write_text(
         "\n".join(json.dumps(d, ensure_ascii=False) for d in all_decisions_jsonl) + "\n", encoding="utf-8"
@@ -977,11 +1008,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     generate_tradeoff_and_risk_plots(summary_rows, out_dir)
     manifest = {
         "suite": args.suite,
-        "reader": "patram",
+        "reader": archiver.reader,
         "run_id": archiver.run_id,
         "target_suites": target_suites,
+        "decision_count": len(expected_keys),
+        "decisions_sha256": sha256_file(out_dir / "decisions.jsonl"),
+        "expected_counts": expected_counts,
+        "policy_hash": cfg["policy_hash"],
+        "policies": {s: list(saved_suite_records[s]) for s in target_suites},
+        "keys_sha256": sha256_json(sorted(expected_keys)),
         "config_sha256": sha256_file(cfg_path),
-        "total_raw_calls": total_raw_calls,
+        "total_raw_calls": total_raw_calls if archiver.reader == "patram" else 0,
         "batch_size": int(args.batch_size),
         "latency_accounting": "batch_amortized" if int(args.batch_size) > 1 else "single_request",
         "suite_metas": suite_metas,
@@ -998,7 +1035,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
         model_info={"model": cfg.get("model"), "datasets": cfg.get("datasets"), "suite_metas": suite_metas},
         cost_latency={
-            "total_raw_calls": total_raw_calls,
+            "total_raw_calls": total_raw_calls if archiver.reader == "patram" else 0,
             "n_suites": len(target_suites),
             "batch_size": int(args.batch_size),
             "latency_accounting": "batch_amortized" if int(args.batch_size) > 1 else "single_request",
@@ -1009,11 +1046,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             "b0c_available": bool(cfg.get("b0c_available", False)),
             "b3e_enabled": bool(cfg.get("b3e", {}).get("enabled", False)),
         },
-        note=f"Completed Patram evaluation for suite={args.suite} (raw_calls={total_raw_calls}, batch_size={args.batch_size})",
+        note=f"Completed {archiver.reader} evaluation for suite={args.suite} (raw_calls={total_raw_calls}, batch_size={args.batch_size})",
         log_milestone=True,
         inspect_torch=True,
     )
-    print(json.dumps({s: {p: {k: v for k, v in m.items() if k in ("N", "C", "W", "A", "R", "U", "accepted_accuracy", "coverage", "review_share")} for p, m in d.items()} for s, d in all_metrics.items() if isinstance(d, dict) and "B3" in d}, indent=2))
+    print(json.dumps({s: {p: {k: v for k, v in m.items() if k in ("N", "C", "W", "A", "R", "U", "accepted_accuracy", "coverage", "review_share")} for p, m in d.items()} for s, d in all_metrics.items() if s in target_suites and "B3" in d}, indent=2))
     return 0
 
 

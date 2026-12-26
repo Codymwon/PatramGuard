@@ -1,0 +1,26 @@
+{
+  "pytest": {
+    "cases": [
+      "test_public_profile_pins_sources_and_refuses_legacy_audit",
+      "test_config_digest_includes_effective_inputs",
+      "test_refuse_missing_or_changed_manifest",
+      "test_new_partitions_isolate_actual_layout_and_capture",
+      "test_split_membership_checks_real_ids",
+      "test_bad_case_joins_fail_closed",
+      "test_duplicate_audit_base_rejected",
+      "test_interrupted_run_remains_readable_and_mirrored",
+      "test_never_replace_audited_photo_manifest",
+      "test_scoring_distinguishes_opposite_sign_and_wrong_currency",
+      "test_compare_exports_rejects_reuse_missing_and_hardware_drift",
+      "test_reviewer_fixture_and_label_pair",
+      "test_cli_frozen_inputs_immutable_and_smoke_output",
+      "test_real_role_images_and_regeneration_agree"
+    ],
+    "errors": 0,
+    "failures": 1,
+    "passed": 13,
+    "skipped": 0,
+    "tests": 14
+  },
+  "reader": "fixture"
+}

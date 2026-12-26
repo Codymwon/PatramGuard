@@ -1,0 +1,515 @@
+dataset,kind,task,lang,split,base,policy,families,N,seed,repetitions,correct_lost,wrong_blocked,wrong_added,added_reviews,b,c,n_discordant,p_value,note,reader
+financial,synthetic,invoice_total,en,dev,direct,transcript,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,agreement,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,B3,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,evidence,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,quality,46,46,24122026,2000,2,0,0,2,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,direct,random,46,46,24122026,2000,1,1,0,2,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,amount,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,no_role,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,no_arithmetic,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,no_currency,46,46,24122026,2000,0,0,0,6,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,direct,no_completeness,46,46,24122026,2000,0,2,0,2,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,no_uniqueness,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,B4,46,46,24122026,2000,32,2,0,40,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,short,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,margin,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,recovery,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,direct,guided,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,B3,direct,46,46,24122026,2000,0,0,2,-8,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,B3,transcript,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,agreement,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,evidence,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,quality,46,46,24122026,2000,2,0,2,-6,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,B3,random,46,46,24122026,2000,1,0,1,-6,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,B3,amount,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,no_role,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,no_arithmetic,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,no_currency,46,46,24122026,2000,0,0,2,-2,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_total,en,dev,B3,no_completeness,46,46,24122026,2000,0,0,0,-6,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,no_uniqueness,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,B4,46,46,24122026,2000,32,0,0,32,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,short,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,margin,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,recovery,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_total,en,dev,B3,guided,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,direct,transcript,46,46,24122026,2000,2,8,0,14,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,agreement,46,46,24122026,2000,2,4,0,12,4,0,4,0.125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,B3,46,46,24122026,2000,2,8,0,16,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,evidence,46,46,24122026,2000,2,8,0,16,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,quality,46,46,24122026,2000,9,1,0,10,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,random,46,46,24122026,2000,9,1,0,10,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,original,46,46,24122026,2000,2,8,0,10,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,amount,46,46,24122026,2000,0,2,0,8,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,no_role,46,46,24122026,2000,2,8,0,16,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,no_arithmetic,46,46,24122026,2000,2,4,0,12,4,0,4,0.125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,no_currency,46,46,24122026,2000,2,6,0,14,6,0,6,0.03125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,no_completeness,46,46,24122026,2000,2,6,0,8,6,0,6,0.03125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,no_uniqueness,46,46,24122026,2000,2,8,0,16,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,B4,46,46,24122026,2000,10,8,0,24,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,short,46,46,24122026,2000,0,8,0,14,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,margin,46,46,24122026,2000,0,8,0,14,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,recovery,46,46,24122026,2000,0,8,0,14,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,direct,guided,46,46,24122026,2000,2,8,0,16,8,0,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,direct,46,46,24122026,2000,0,0,8,-16,0,8,8,0.0078125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,transcript,46,46,24122026,2000,0,0,0,-2,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,agreement,46,46,24122026,2000,0,0,4,-4,0,4,4,0.125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,evidence,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,quality,46,46,24122026,2000,9,0,7,-6,0,7,7,0.015625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,random,46,46,24122026,2000,8,0,7,-6,0,7,7,0.015625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,original,46,46,24122026,2000,0,0,0,-6,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,amount,46,46,24122026,2000,0,0,6,-8,0,6,6,0.03125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,no_role,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,no_arithmetic,46,46,24122026,2000,0,0,4,-4,0,4,4,0.125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,no_currency,46,46,24122026,2000,0,0,2,-2,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,no_completeness,46,46,24122026,2000,0,0,2,-8,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+financial,synthetic,invoice_payable,en,dev,B3,no_uniqueness,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,B4,46,46,24122026,2000,8,0,0,8,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,short,46,46,24122026,2000,0,0,0,-2,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,margin,46,46,24122026,2000,0,0,0,-2,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,recovery,46,46,24122026,2000,0,0,0,-2,0,0,0,N/A,No discordant pairs between policies,fixture
+financial,synthetic,invoice_payable,en,dev,B3,guided,46,46,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,transcript,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,agreement,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,B3,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,evidence,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,quality,20,80,24122026,2000,13,7,0,20,7,0,7,0.015625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,random,20,80,24122026,2000,13,7,0,20,7,0,7,0.015625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,original,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,amount,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,no_role,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,no_arithmetic,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,no_currency,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,no_completeness,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,no_uniqueness,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,B4,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,short,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,margin,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,recovery,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,direct,guided,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,direct,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,transcript,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,agreement,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,evidence,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,quality,20,80,24122026,2000,13,0,13,0,0,13,13,0.000244140625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,random,20,80,24122026,2000,13,0,13,0,0,13,13,0.000244140625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,original,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,amount,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,no_role,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,no_arithmetic,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,no_currency,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,no_completeness,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,no_uniqueness,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,B4,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,short,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,margin,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,recovery,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en,dev,B3,guided,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,transcript,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,agreement,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,B3,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,evidence,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,quality,20,80,24122026,2000,13,7,0,20,7,0,7,0.015625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,random,20,80,24122026,2000,17,3,0,20,3,0,3,0.25,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,original,20,80,24122026,2000,20,20,0,50,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,amount,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,no_role,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,no_arithmetic,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,no_currency,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,no_completeness,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,no_uniqueness,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,B4,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,short,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,margin,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,recovery,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,direct,guided,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,direct,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,transcript,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,agreement,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,evidence,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,quality,20,80,24122026,2000,13,0,13,0,0,13,13,0.000244140625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,random,20,80,24122026,2000,17,0,17,0,0,17,17,1.52587890625e-05,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,original,20,80,24122026,2000,20,0,0,30,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,amount,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,no_role,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,no_arithmetic,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,no_currency,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,no_completeness,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,no_uniqueness,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,B4,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,short,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,margin,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,recovery,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-ml,dev,B3,guided,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,transcript,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,agreement,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,B3,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,evidence,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,quality,20,80,24122026,2000,14,6,0,20,6,0,6,0.03125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,random,20,80,24122026,2000,10,10,0,20,10,0,10,0.001953125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,original,20,80,24122026,2000,20,20,0,50,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,amount,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,no_role,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,no_arithmetic,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,no_currency,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,no_completeness,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,no_uniqueness,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,B4,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,short,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,margin,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,recovery,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,direct,guided,20,80,24122026,2000,0,20,0,20,20,0,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,direct,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,transcript,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,agreement,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,evidence,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,quality,20,80,24122026,2000,14,0,14,0,0,14,14,0.0001220703125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,random,20,80,24122026,2000,10,0,10,0,0,10,10,0.001953125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,original,20,80,24122026,2000,20,0,0,30,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,amount,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,no_role,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,no_arithmetic,20,80,24122026,2000,0,0,20,-20,0,20,20,1.9073486328125e-06,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,no_currency,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,no_completeness,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,no_uniqueness,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,B4,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,short,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,margin,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,recovery,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+bilingual,synthetic,invoice_payable,en-hi,dev,B3,guided,20,80,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,transcript,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,agreement,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,B3,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,evidence,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,quality,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,random,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,original,2,4,24122026,2000,0,2,0,2,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,amount,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,no_role,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,no_arithmetic,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,no_currency,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,no_completeness,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,no_uniqueness,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,B4,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,short,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,margin,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,recovery,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,direct,guided,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,direct,2,4,24122026,2000,0,0,4,-4,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,transcript,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,agreement,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,evidence,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,quality,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,random,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,original,2,4,24122026,2000,0,0,2,-2,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,amount,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,no_role,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,no_arithmetic,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,no_currency,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,no_completeness,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,no_uniqueness,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,B4,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,short,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,margin,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,recovery,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-ml,dev,B3,guided,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,transcript,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,agreement,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,B3,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,evidence,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,quality,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,random,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,original,2,4,24122026,2000,0,2,0,2,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,amount,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,no_role,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,no_arithmetic,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,no_currency,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,no_completeness,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,no_uniqueness,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,B4,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,short,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,margin,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,recovery,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,direct,guided,2,4,24122026,2000,0,4,0,4,2,0,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,direct,2,4,24122026,2000,0,0,4,-4,0,2,2,0.5,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,transcript,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,agreement,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,evidence,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,quality,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,random,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,original,2,4,24122026,2000,0,0,2,-2,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,amount,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,no_role,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,no_arithmetic,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,no_currency,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,no_completeness,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,no_uniqueness,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,B4,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,short,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,margin,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,recovery,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+controls,synthetic,invoice_payable,en-hi,dev,B3,guided,2,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,transcript,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,agreement,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,B3,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,evidence,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,quality,4,8,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,random,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,direct,4,8,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,transcript,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,agreement,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,evidence,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,quality,4,8,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,random,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_name,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_name,en,dev,direct,random,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_name,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_name,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_name,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_name,en,dev,B3,random,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_address,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_address,en,dev,direct,random,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_address,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_address,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,card_address,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,card_address,en,dev,B3,random,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_registration,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_registration,en,dev,direct,random,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_registration,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_registration,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_registration,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_registration,en,dev,B3,random,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_validity,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_validity,en,dev,direct,random,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_validity,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_validity,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,student_validity,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,student_validity,en,dev,B3,random,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_code,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_code,en,dev,direct,random,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_code,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_code,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_code,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_code,en,dev,B3,random,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_department,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_department,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_department,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_department,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_department,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_department,en,dev,direct,random,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_department,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_department,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_department,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_department,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,employee_department,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,employee_department,en,dev,B3,random,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_code,en,dev,direct,random,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_code,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_code,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_code,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_code,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_code,en,dev,B3,random,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_validity,en,dev,direct,random,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_validity,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_validity,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,membership_validity,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,membership_validity,en,dev,B3,random,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_issue,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_issue,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_issue,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_issue,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_issue,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_issue,en,dev,direct,random,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_issue,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_issue,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_issue,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_issue,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_issue,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_issue,en,dev,B3,random,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_expiry,en,dev,direct,random,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_expiry,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_expiry,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_expiry,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,training_expiry,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,training_expiry,en,dev,B3,random,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,direct,transcript,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,direct,agreement,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,direct,B3,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,direct,evidence,1,3,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,direct,quality,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,certificate_issue,en,dev,direct,random,1,3,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,certificate_issue,en,dev,B3,direct,1,3,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,B3,transcript,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,certificate_issue,en,dev,B3,agreement,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,certificate_issue,en,dev,B3,evidence,1,3,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+fields,synthetic,certificate_issue,en,dev,B3,quality,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+fields,synthetic,certificate_issue,en,dev,B3,random,1,3,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,direct,transcript,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,direct,agreement,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,direct,B3,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,direct,evidence,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,direct,quality,1,10,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,table_cell,en,dev,direct,random,1,10,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,table_cell,en,dev,B3,direct,1,10,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,B3,transcript,1,10,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,table_cell,en,dev,B3,agreement,1,10,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,table_cell,en,dev,B3,evidence,1,10,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,table_cell,en,dev,B3,quality,1,10,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,table_cell,en,dev,B3,random,1,10,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,direct,transcript,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,direct,agreement,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,direct,B3,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,direct,evidence,1,10,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,direct,quality,1,10,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,marksheet_marks,en,dev,direct,random,1,10,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,marksheet_marks,en,dev,B3,direct,1,10,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,B3,transcript,1,10,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,marksheet_marks,en,dev,B3,agreement,1,10,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,marksheet_marks,en,dev,B3,evidence,1,10,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+tables,synthetic,marksheet_marks,en,dev,B3,quality,1,10,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+tables,synthetic,marksheet_marks,en,dev,B3,random,1,10,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,direct,transcript,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,direct,agreement,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,direct,B3,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,direct,evidence,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,direct,quality,24,96,24122026,2000,12,12,0,24,12,0,12,0.00048828125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,direct,random,24,96,24122026,2000,14,10,0,24,10,0,10,0.001953125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,B3,direct,24,96,24122026,2000,0,0,24,-24,0,24,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,B3,transcript,24,96,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+marks,synthetic,marked_option,hi,dev,B3,agreement,24,96,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+marks,synthetic,marked_option,hi,dev,B3,evidence,24,96,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+marks,synthetic,marked_option,hi,dev,B3,quality,24,96,24122026,2000,12,0,12,0,0,12,12,0.00048828125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,hi,dev,B3,random,24,96,24122026,2000,14,0,14,0,0,14,14,0.0001220703125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,direct,transcript,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,direct,agreement,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,direct,B3,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,direct,evidence,24,96,24122026,2000,0,24,0,24,24,0,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,direct,quality,24,96,24122026,2000,12,12,0,24,12,0,12,0.00048828125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,direct,random,24,96,24122026,2000,15,9,0,24,9,0,9,0.00390625,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,B3,direct,24,96,24122026,2000,0,0,24,-24,0,24,24,1.1920928955078125e-07,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,B3,transcript,24,96,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+marks,synthetic,marked_option,ml,dev,B3,agreement,24,96,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+marks,synthetic,marked_option,ml,dev,B3,evidence,24,96,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+marks,synthetic,marked_option,ml,dev,B3,quality,24,96,24122026,2000,12,0,12,0,0,12,12,0.00048828125,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+marks,synthetic,marked_option,ml,dev,B3,random,24,96,24122026,2000,15,0,15,0,0,15,15,6.103515625e-05,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+passages,synthetic,passage_span,en,dev,direct,transcript,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,direct,agreement,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,direct,B3,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,direct,evidence,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,direct,quality,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,direct,random,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,B3,direct,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,B3,transcript,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,B3,agreement,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,B3,evidence,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,B3,quality,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+passages,synthetic,passage_span,en,dev,B3,random,1,2,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,direct,transcript,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,direct,agreement,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,direct,B3,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,direct,evidence,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,direct,quality,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,direct,random,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,B3,direct,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,B3,transcript,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,B3,agreement,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,B3,evidence,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,B3,quality,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+forms,synthetic,form_field,en,dev,B3,random,1,4,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,direct,transcript,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,direct,agreement,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,direct,B3,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,direct,evidence,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,direct,quality,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,direct,random,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,B3,direct,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,B3,transcript,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,B3,agreement,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,B3,evidence,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,B3,quality,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+documents,synthetic,document_qa,en,dev,B3,random,1,5,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,direct,transcript,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,direct,agreement,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,direct,B3,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,direct,evidence,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,direct,quality,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,direct,random,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,B3,direct,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,B3,transcript,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,B3,agreement,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,B3,evidence,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,B3,quality,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,en,dev,B3,random,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,direct,transcript,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,direct,agreement,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,direct,B3,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,direct,evidence,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,direct,quality,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,direct,random,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,B3,direct,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,B3,transcript,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,B3,agreement,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,B3,evidence,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,B3,quality,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,hi,dev,B3,random,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,direct,transcript,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,direct,agreement,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,direct,B3,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,direct,evidence,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,direct,quality,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,direct,random,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,B3,direct,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,B3,transcript,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,B3,agreement,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,B3,evidence,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,B3,quality,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+ocr,synthetic,ocr_block,ml,dev,B3,random,1,1,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture

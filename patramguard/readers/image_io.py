@@ -19,10 +19,14 @@ class ImageValidationError(ValueError):
 
 def sanitize_pil_image(img: Image.Image, max_side: int | None = None) -> Image.Image:
     """Apply EXIF orientation, convert to plain RGB, and strip ALL metadata."""
-    oriented = ImageOps.exif_transpose(img)
-    w, h = oriented.size
+    w, h = img.size
     if w <= 0 or h <= 0 or (w * h) > MAX_DECODED_PIXELS:
         raise ImageValidationError(f"Decoded image dimensions out of bounds: {w}x{h}")
+    if getattr(img, "n_frames", 1) != 1:
+        raise ImageValidationError("Only a single still image is supported")
+    if max_side is not None and max_side < 1:
+        raise ImageValidationError("max_side must be positive")
+    oriented = ImageOps.exif_transpose(img)
     rgb = oriented.convert("RGB")
     if max_side is not None and max(rgb.size) > max_side:
         scale = max_side / float(max(rgb.size))
@@ -60,7 +64,6 @@ def load_sanitized_image(
             fmt = (img.format or "").upper()
             if fmt and fmt not in ALLOWED_FORMATS:
                 raise ImageValidationError(f"Unsupported image format: {fmt}")
-            img.load()
             return sanitize_pil_image(img, max_side=max_side)
     except ImageValidationError:
         raise

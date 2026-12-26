@@ -1,0 +1,21 @@
+{
+  "keys": 56,
+  "policies": {
+    "card_dob": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ]
+  },
+  "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+  "reader": "fixture",
+  "resumed": false,
+  "run_id": "20261226_151820_ablation_expand_run",
+  "seal": "5e21be9fa6b3140bc589505a48a02950a44d1f9537d9120bca73eb245e06e5bc",
+  "stage": "development",
+  "version": "X1.1.0"
+}

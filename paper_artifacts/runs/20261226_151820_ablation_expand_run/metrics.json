@@ -1,0 +1,997 @@
+{
+  "decision_rows": 56,
+  "disclaimer": "Descriptive bounds only. Dependent views. McNemar uses any error per family.",
+  "groups": [
+    {
+      "A": 5,
+      "C": 4,
+      "N": 8,
+      "R": 1,
+      "U": 2,
+      "W": 1,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 0.8,
+      "accepted_error": 0.2,
+      "answerable": 4,
+      "answerable_accepted": 4,
+      "answerable_coverage": 1.0,
+      "correct_per_answerable": 1.0,
+      "correct_yield": 0.5,
+      "coverage": 0.625,
+      "dataset": "cards",
+      "error_types": {
+        "ok": 7,
+        "unsupported_accept": 1
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.375,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.004148995374634978,
+        "n": 8,
+        "p50": 0.004142328998568701,
+        "p95": 0.004276641697651939,
+        "total": 0.03319196299707983
+      },
+      "matched_control": null,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "A.ok": 8
+      },
+      "policy": "direct",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.125,
+      "route_correct": 7,
+      "shared_errors": 0,
+      "silent_errors_per_100": 12.5,
+      "split": "dev",
+      "standalone_calls_per_request": 1.0,
+      "standalone_logical_calls": 8,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 241.0222016909282,
+      "upper_error_95": 0.6574083180011376,
+      "wrong_marks": 0
+    },
+    {
+      "A": 4,
+      "C": 4,
+      "N": 8,
+      "R": 2,
+      "U": 2,
+      "W": 0,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "answerable": 4,
+      "answerable_accepted": 4,
+      "answerable_coverage": 1.0,
+      "correct_per_answerable": 1.0,
+      "correct_yield": 0.5,
+      "coverage": 0.5,
+      "dataset": "cards",
+      "error_types": {
+        "ok": 8
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.5,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.004036421999444428,
+        "n": 8,
+        "p50": 0.004047968999657314,
+        "p95": 0.004135223097182461,
+        "total": 0.03229137599555543
+      },
+      "matched_control": null,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "B.ok": 8
+      },
+      "policy": "transcript",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.25,
+      "route_correct": 8,
+      "shared_errors": 0,
+      "silent_errors_per_100": 0.0,
+      "split": "dev",
+      "standalone_calls_per_request": 1.0,
+      "standalone_logical_calls": 8,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 247.74416553512978,
+      "upper_error_95": 0.5271291954984121,
+      "wrong_marks": 0
+    },
+    {
+      "A": 4,
+      "C": 4,
+      "N": 8,
+      "R": 2,
+      "U": 2,
+      "W": 0,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "answerable": 4,
+      "answerable_accepted": 4,
+      "answerable_coverage": 1.0,
+      "correct_per_answerable": 1.0,
+      "correct_yield": 0.5,
+      "coverage": 0.5,
+      "dataset": "cards",
+      "error_types": {
+        "ok": 8
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.5,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.008068202748290787,
+        "n": 8,
+        "p50": 0.008066256501479074,
+        "p95": 0.00830595369079674,
+        "total": 0.0645456219863263
+      },
+      "matched_control": null,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "A.ok": 8,
+        "B.ok": 8
+      },
+      "policy": "agreement",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.25,
+      "route_correct": 8,
+      "shared_errors": 0,
+      "silent_errors_per_100": 0.0,
+      "split": "dev",
+      "standalone_calls_per_request": 2.0,
+      "standalone_logical_calls": 16,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 123.94334044367508,
+      "upper_error_95": 0.5271291954984121,
+      "wrong_marks": 0
+    },
+    {
+      "A": 4,
+      "C": 4,
+      "N": 8,
+      "R": 2,
+      "U": 2,
+      "W": 0,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "answerable": 4,
+      "answerable_accepted": 4,
+      "answerable_coverage": 1.0,
+      "correct_per_answerable": 1.0,
+      "correct_yield": 0.5,
+      "coverage": 0.5,
+      "dataset": "cards",
+      "error_types": {
+        "ok": 8
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.5,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.008053820748500584,
+        "n": 8,
+        "p50": 0.008039315998757957,
+        "p95": 0.008294608848518691,
+        "total": 0.06443056598800467
+      },
+      "matched_control": null,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "A.ok": 8,
+        "B.ok": 8
+      },
+      "policy": "B3",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.25,
+      "route_correct": 8,
+      "shared_errors": 0,
+      "silent_errors_per_100": 0.0,
+      "split": "dev",
+      "standalone_calls_per_request": 2.0,
+      "standalone_logical_calls": 16,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 124.16467056163057,
+      "upper_error_95": 0.5271291954984121,
+      "wrong_marks": 0
+    },
+    {
+      "A": 4,
+      "C": 4,
+      "N": 8,
+      "R": 2,
+      "U": 2,
+      "W": 0,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "answerable": 4,
+      "answerable_accepted": 4,
+      "answerable_coverage": 1.0,
+      "correct_per_answerable": 1.0,
+      "correct_yield": 0.5,
+      "coverage": 0.5,
+      "dataset": "cards",
+      "error_types": {
+        "ok": 8
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.5,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.010104670000146143,
+        "n": 8,
+        "p50": 0.010037382500740932,
+        "p95": 0.012251166999340058,
+        "total": 0.08083736000116915
+      },
+      "matched_control": null,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "A.ok": 8,
+        "B.ok": 8,
+        "evidence.ok": 4
+      },
+      "policy": "evidence",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.25,
+      "route_correct": 8,
+      "shared_errors": 0,
+      "silent_errors_per_100": 0.0,
+      "split": "dev",
+      "standalone_calls_per_request": 2.5,
+      "standalone_logical_calls": 20,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 98.96414232088104,
+      "upper_error_95": 0.5271291954984121,
+      "wrong_marks": 0
+    },
+    {
+      "A": 4,
+      "C": 3,
+      "N": 8,
+      "R": 2,
+      "U": 2,
+      "W": 1,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 0.75,
+      "accepted_error": 0.25,
+      "answerable": 4,
+      "answerable_accepted": 3,
+      "answerable_coverage": 0.75,
+      "correct_per_answerable": 0.75,
+      "correct_yield": 0.375,
+      "coverage": 0.5,
+      "dataset": "cards",
+      "error_types": {
+        "false_review": 1,
+        "ok": 6,
+        "unsupported_accept": 1
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.5,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.025027515123838384,
+        "n": 8,
+        "p50": 0.025125222498900257,
+        "p95": 0.02708229389245389,
+        "total": 0.20022012099070707
+      },
+      "matched_control": true,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "A.ok": 8
+      },
+      "policy": "quality",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.25,
+      "route_correct": 6,
+      "shared_errors": 0,
+      "silent_errors_per_100": 12.5,
+      "split": "dev",
+      "standalone_calls_per_request": 1.0,
+      "standalone_logical_calls": 8,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 39.956024201839874,
+      "upper_error_95": 0.7513953742698184,
+      "wrong_marks": 0
+    },
+    {
+      "A": 4,
+      "C": 4,
+      "N": 8,
+      "R": 2,
+      "U": 2,
+      "W": 0,
+      "abstention_share": 0.25,
+      "accepted_accuracy": 1.0,
+      "accepted_error": 0.0,
+      "answerable": 4,
+      "answerable_accepted": 4,
+      "answerable_coverage": 1.0,
+      "correct_per_answerable": 1.0,
+      "correct_yield": 0.5,
+      "coverage": 0.5,
+      "dataset": "cards",
+      "error_types": {
+        "ok": 8
+      },
+      "false_deductions": 0,
+      "families": 4,
+      "human_followup": 0.5,
+      "key_substitution": 0,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "latency_sec": {
+        "mean": 0.004148995374634978,
+        "n": 8,
+        "p50": 0.004142328998568701,
+        "p95": 0.004276641697651939,
+        "total": 0.03319196299707983
+      },
+      "matched_control": true,
+      "missed_payments": 0,
+      "pass_diagnostics": {
+        "A.ok": 8
+      },
+      "policy": "random",
+      "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+      "reader": "fixture",
+      "retake_requests": 0,
+      "review_share": 0.25,
+      "route_correct": 8,
+      "shared_errors": 0,
+      "silent_errors_per_100": 0.0,
+      "split": "dev",
+      "standalone_calls_per_request": 1.0,
+      "standalone_logical_calls": 8,
+      "substitution_rate": null,
+      "task": "card_dob",
+      "technical_failures": 0,
+      "throughput_rps": 241.0222016909282,
+      "upper_error_95": 0.5271291954984121,
+      "wrong_marks": 0
+    }
+  ],
+  "paired": [
+    {
+      "N": 8,
+      "added_reviews": 1,
+      "base": "direct",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.0
+        ],
+        "wrong_per_request": [
+          -0.375,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 1,
+        "c": 0,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "transcript",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 1
+    },
+    {
+      "N": 8,
+      "added_reviews": 1,
+      "base": "direct",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.0
+        ],
+        "wrong_per_request": [
+          -0.375,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 1,
+        "c": 0,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "agreement",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 1
+    },
+    {
+      "N": 8,
+      "added_reviews": 1,
+      "base": "direct",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.0
+        ],
+        "wrong_per_request": [
+          -0.375,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 1,
+        "c": 0,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "B3",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 1
+    },
+    {
+      "N": 8,
+      "added_reviews": 1,
+      "base": "direct",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.0
+        ],
+        "wrong_per_request": [
+          -0.375,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 1,
+        "c": 0,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "evidence",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 1
+    },
+    {
+      "N": 8,
+      "added_reviews": 1,
+      "base": "direct",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.0
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.0
+        ],
+        "yield": [
+          -0.375,
+          0.0
+        ]
+      },
+      "correct_lost": 1,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "note": "No discordant pairs between policies",
+        "p_value": null
+      },
+      "policy": "quality",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 0
+    },
+    {
+      "N": 8,
+      "added_reviews": 1,
+      "base": "direct",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.0
+        ],
+        "wrong_per_request": [
+          -0.375,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 1,
+        "c": 0,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "random",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 1
+    },
+    {
+      "N": 8,
+      "added_reviews": -1,
+      "base": "B3",
+      "bootstrap_95": {
+        "coverage": [
+          0.0,
+          0.375
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.375
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 1,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "direct",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 1,
+      "wrong_blocked": 0
+    },
+    {
+      "N": 8,
+      "added_reviews": 0,
+      "base": "B3",
+      "bootstrap_95": {
+        "coverage": [
+          0.0,
+          0.0
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "note": "No discordant pairs between policies",
+        "p_value": null
+      },
+      "policy": "transcript",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 0
+    },
+    {
+      "N": 8,
+      "added_reviews": 0,
+      "base": "B3",
+      "bootstrap_95": {
+        "coverage": [
+          0.0,
+          0.0
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "note": "No discordant pairs between policies",
+        "p_value": null
+      },
+      "policy": "agreement",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 0
+    },
+    {
+      "N": 8,
+      "added_reviews": 0,
+      "base": "B3",
+      "bootstrap_95": {
+        "coverage": [
+          0.0,
+          0.0
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "note": "No discordant pairs between policies",
+        "p_value": null
+      },
+      "policy": "evidence",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 0
+    },
+    {
+      "N": 8,
+      "added_reviews": 0,
+      "base": "B3",
+      "bootstrap_95": {
+        "coverage": [
+          -0.375,
+          0.375
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.375
+        ],
+        "yield": [
+          -0.375,
+          0.0
+        ]
+      },
+      "correct_lost": 1,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 1,
+        "n_discordant": 1,
+        "note": "Exploratory paired diagnostic; interpret alongside coverage and review load",
+        "p_value": 1.0
+      },
+      "policy": "quality",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 1,
+      "wrong_blocked": 0
+    },
+    {
+      "N": 8,
+      "added_reviews": 0,
+      "base": "B3",
+      "bootstrap_95": {
+        "coverage": [
+          0.0,
+          0.0
+        ],
+        "wrong_per_request": [
+          0.0,
+          0.0
+        ],
+        "yield": [
+          0.0,
+          0.0
+        ]
+      },
+      "correct_lost": 0,
+      "dataset": "cards",
+      "families": 4,
+      "kind": "synthetic",
+      "lang": "en-ml",
+      "mcnemar_any_wrong": {
+        "b": 0,
+        "c": 0,
+        "n_discordant": 0,
+        "note": "No discordant pairs between policies",
+        "p_value": null
+      },
+      "policy": "random",
+      "repetitions": 2000,
+      "seed": 24122026,
+      "split": "dev",
+      "task": "card_dob",
+      "wrong_added": 0,
+      "wrong_blocked": 0
+    }
+  ],
+  "policy_hash": "e19c2126af8a6a12f63a69f3e8565d320450b6687e466f5d76f550286a6277c0",
+  "reader": "fixture",
+  "requests": 8,
+  "review_time_sec": null,
+  "transitions": [
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 1,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "direct",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 1,
+      "task": "card_dob",
+      "withheld": 0,
+      "wrong_to_correct": 0
+    },
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 1,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "transcript",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 1,
+      "task": "card_dob",
+      "withheld": 0,
+      "wrong_to_correct": 0
+    },
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 1,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "agreement",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 1,
+      "task": "card_dob",
+      "withheld": 0,
+      "wrong_to_correct": 0
+    },
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 1,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "B3",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 1,
+      "task": "card_dob",
+      "withheld": 0,
+      "wrong_to_correct": 0
+    },
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 1,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "evidence",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 1,
+      "task": "card_dob",
+      "withheld": 0,
+      "wrong_to_correct": 0
+    },
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 0,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "quality",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 0,
+      "task": "card_dob",
+      "withheld": 1,
+      "wrong_to_correct": 0
+    },
+    {
+      "N": 1,
+      "any_wrong_approval": 0,
+      "both_correct": 1,
+      "correct_to_wrong": 0,
+      "dataset": "cards",
+      "lang": "en-ml",
+      "new_unsafe": 0,
+      "pair": "A1-A2",
+      "policy": "random",
+      "rescued": 0,
+      "retake_requested": 0,
+      "same_amount_both": 1,
+      "task": "card_dob",
+      "withheld": 0,
+      "wrong_to_correct": 0
+    }
+  ],
+  "unavailable": {
+    "B0C": "No verified native target confidence",
+    "B3E": "Original localisation pilot failed. X1 evidence is a separate read.",
+    "B3ER": "Evidence and risk promotion criteria not met",
+    "B3R": "No validated task and language specific ranker",
+    "constrained": "Requires explicit Patram run with lm-format-enforcer installed",
+    "promotion": "No separately sized, predeclared and reviewed holdout",
+    "study": "Pending human and pilot photo review"
+  }
+}

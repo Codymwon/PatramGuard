@@ -1,17 +1,27 @@
 # PatramGuard expansion roadmap
 
 **Decision guide for the stage after the invoice and receipt evaluation**  
-Research checked 24 December 2026 · Companion to `PatramGuard_Track_3_Proposal.md` and `DEVELOPMENT.md`, both version 2
+Research checked 24 December 2026 · See [Development](DEVELOPMENT.md) for measured outcomes and v2 commands.
 
-> Keep the current build unchanged. First find out which errors survive the invoice verifier. Then test one new field at a time, starting with a printed birth date on a fictional card if the financial workflow is stable. Keep the ability to explain why an answer was accepted, referred or withheld.
+> First test whether the same new invoice can support two different questions, the invoice total and the amount payable now. Then measure how many correct approvals can be recovered without approving unsupported payments. Keep every new task opt-in.
 
-This is a plan for future experiments. The proposed samples, gates and commands are design choices. No new dataset has been downloaded, no model run is claimed and no support for additional languages has been established.
+**Implementation update, 26 December 2026.** The sections below preserve the original experimental rationale and prospective promotion criteria. X1.1.0 implements the opt-in software and fictional development packs. See the [task and validation matrix](docs/X1.md), [current source checks](docs/SOURCES.md) and [implementation checklist](docs/EXPANSION_CHECKLIST.md). Public schema samples were inspected where permitted. Live performance, language validation, photos and promotion remain pending.
 
 [Decision guide](#choose-the-next-experiment) · [Your four benchmarks](#the-four-bharatgen-benchmarks) · [Additional datasets](#additional-datasets-worth-using) · [Pilot designs](#pilot-designs) · [Synthetic ID cards](#synthetic-id-cards) · [Engineering](#engineering-plan) · [Evaluation](#evaluation-and-release) · [Coding-agent handoff](#coding-agent-handoff)
 
 ## Choose the next experiment
 
-**Recommended order.** Finish the invoice and receipt evaluation first. If the results are stable, run the [synthetic ID card pilot](#synthetic-id-cards) to test date-of-birth autofill. Expand to new card layouts and phone conditions only after the pilot. Then try certificates and application forms. Revisit PatramBench when usable tasks and terms are available.
+**Recommended order.** Start with the invoice experiments below. Next run [Pilot A](#pilot-a--same-financial-task-different-scripts) if reviewed bilingual fixtures and appropriate fonts are available. Keep the [fictional card pilot](#synthetic-id-cards) separate and conditional. Check table permissions and cell quality before Pilot B. Defer marked choices, certificates and multi-page questions until the earlier checks work. These are proposed studies.
+
+### First study · Field identity and correct referrals
+
+The original B3 had five strict errors among 18 approvals on 100 clean invoices. On the blurred copies it had six among 27. These errors had the right number and the wrong role. The original role challenge was relatively easy for B0 (40/40 fully correct pairs). The next study needs different questions on the same pixels.
+
+1. **Collect fresh development pages.** Cross simple and crowded layouts, explicit and absent adjustments, repeated numbers, prior payments, identical versus different totals, missing balances and off-box notes. Ask for `invoice_total` and `invoice_payable` separately on each page. Both are available in X1. Freeze the exact meanings before annotation. Verify each answer against the visible label, amount, units and role. Withhold a missing residual even if arithmetic predicts it.
+2. **Diagnose the second read.** B3 recorded 56 clean and 40 blurred technical reviews. Only 38 and 26, respectively, had a direct approval. The historical files cannot distinguish syntax from all other causes. V2 records syntax, schema, empty output, nulls, cutoff, truncation and runtime diagnostics. Keep a separate count for complete transcripts with incomplete financial evidence. Compare the existing JSON format, a shorter strict schema and constrained decoding on fresh development pages if the pinned stack supports it. Require signed values, currency, row completeness and evidence under each format.
+3. **Test margin notes separately.** All 32 answerable off-box stress variants were referred. Compare a fresh full-page margin prompt with the original transcript. Hide the direct answer, expected region and case metadata. Record false deductions, missed payments, unnecessary reviews and extra runtime. Do not concatenate partial reads into a financial record.
+4. **Isolate what helps.** Use direct, transcript-only and B2, then remove one B3 check at a time and compare full B3 and B4. Add a seeded random withholding control at matched approval counts. Report wrong and unsupported approvals, correct yield, answerable coverage, paired changes, review time and batch-one latency. Set review capacity and minimum useful yield before a new holdout. Resample whole invoice families.
+5. **Keep existing evidence fixed.** V2 guards against contradictory currency marks, order-dependent gross totals and unadjusted due rows that bypass arithmetic. These are software changes. Their effect on live accuracy and coverage is unmeasured. Use the original 100 receipt IDs for any exploratory comparison, even though the parser now accepts attached RM prefixes. A replacement cohort requires a new eligibility manifest. Leave the historical synthetic audit closed.
 
 Choose a narrower diagnostic when the financial results point to a specific weakness. Pilot A changes the script on otherwise matched bills. Pilot B tests row and column selection on public tables. Pilot C tests whether an answer follows a visible mark. These experiments can run independently.
 
@@ -28,8 +38,8 @@ Choose a narrower diagnostic when the financial results point to a specific weak
 ### The starting point to preserve
 
 - The current tasks are `invoice_payable` and a separate `receipt_total` transfer check. A verified balance is a draft for payment review. It never authorises payment or changes a ledger.
-- B0 is direct Patram. B1 checks amount agreement, B2 checks field identity and B3 adds financial reconciliation. B0C and B4 are conditional or optional comparisons. B3E, B3R and B3ER can send a B3 approval to review. They cannot promote a refusal or rewrite a value.
-- The current plan has 540 core requests, 80 label-swap pages and 60 optional physical captures. That gives 620 requests before photos or 680 with all photos. The 500-invoice audit is separate. None of the new pilots below belongs in those denominators.
+- B0 is a direct Patram read with parsing and basic refusal handling. B1 checks amount agreement, B2 checks field identity and B3 adds financial reconciliation. B4 required a passing equation. Native B0C confidence was unavailable. Localisation failed its gate and the risk fit had zero errors among 667 approvals, so the extensions remain disabled. B3E, B3R and B3ER can send a B3 approval to review. They cannot promote a refusal or rewrite a value.
+- The original comparison used 540 core requests, 80 label-swap pages and 28 real camera views of 14 fictional sheets, totalling 648. The public profile covers 620. The separate 500-case synthetic audit observed 0/274 wrong approvals with a one-sided 95% upper bound of 1.0873777849002241% under independence. None of the new pilots below belongs in those denominators.
 - Archive the tested commit, prompts, processor, model revision, test manifests, policy choices, output hashes, latency and error records. Before touching the code, record the unanswered question the next experiment should resolve.
 
 The [Patram 1.5 model card][patram] describes English and code-mixed pages. Its supported tasks include structured reading, table parsing, field extraction and abstention. Treat full Malayalam, Hindi or other monolingual pages as exploratory until measured. If this work is entered in [Patram Innovision][event], keep Patram responsible for document reading, honour the data restrictions and provide reproducible evaluation.
@@ -101,26 +111,26 @@ The order below reflects the questions each dataset can resolve. “Public” de
 
 ## Pilot designs
 
-The card sheet is available. Capture counts and larger study sizes below are proposed targets. Do not add them to the base evaluation or to one another for a single accuracy score. Use disjoint development examples for prompts, any fitted components and threshold selection. Freeze the evaluation samples before inference.
+The generated sheet still needs language and physical print review. Capture counts and larger study sizes below are proposed targets. Do not add them to the base evaluation or to one another for a single accuracy score. Use disjoint development examples for prompts, any fitted components and threshold selection. Freeze the evaluation samples before inference.
 
 ### Synthetic ID cards
 
-**First workflow beyond invoices and receipts.** A form operator wants to prefill a date of birth (DOB) from a card. Can PatramGuard fill a clear date, leave incomplete evidence blank and flag contradictions? Start with one field, `card_dob`. Keep the draft field editable. This tests printed field extraction only. It cannot establish identity, card authenticity, KYC compliance or accuracy on Aadhaar.
+**Conditional workflow after invoice reliability studies.** A form operator wants to prefill a date of birth (DOB) from a card. Can PatramGuard fill a clear date, leave incomplete evidence blank and flag contradictions? Start with one field, `card_dob`. Keep the draft field editable. This tests printed field extraction only. It cannot establish identity, card authenticity, KYC compliance or accuracy on Aadhaar.
 
 **Use fictional cards throughout.** The [event rules][event] allow synthetic material and exclude real Aadhaar, PAN, bank and medical records. Use original layouts, invented names, obviously fictional codes such as `TEST-M7` and a permanent “FICTIONAL SAMPLE / NOT VALID ID” label. Omit official logos, emblems, government number formats, real portraits and machine-readable credentials. Keep unrelated documents and people out of the camera frame.
 
 #### Start with eight cards
 
-Use the companion [PatramGuard_ID_Pilot.pdf](output/pdf/PatramGuard_ID_Pilot.pdf). If you move this roadmap to a repository, place the PDF under `output/pdf/` to keep the link working. The first page contains eight English–Malayalam reading-club cards in four pairs. The second page contains the scoring key. The sheet is ready to print. No photographs or model results are assumed.
+Run `uv run --no-sync python -m patramguard.expand generate --dataset cards` to create an A4 PDF with eight English–Malayalam reading-club cards in four pairs and a separate scoring-key page. Check dimensions, language, contrast, text shaping and print legibility with a fluent reviewer before collecting any evidence. The following steps assume that review is complete.
 
 1. Print **page 1 only** on A4 at 100% scale. Cut along the marks and pencil each margin reference on the back. The finished size is 85.6 × 54 mm.
 2. Take one straight, evenly lit photo and one tilted or shadowed photo per card. Capture the whole front of one card at a time. This yields **16 views of eight cards in four pairs**. Keep this small set for development.
 3. Have a reviewer label each photo before inference, including what is legible in the more difficult view. Use a fluent reader for the Malayalam labels. Do not restore hidden information from a clean photo, its paired card or the generator.
 4. Strip metadata and use an opaque key per image. Start a fresh context for each read. Keep references, filenames, other views, answer keys, source PDFs and annotations out of the reader.
 
-Use the sheet’s prompt for direct Patram and Pass A. Normalise route names to lowercase when scoring.
+Use this proposed prompt for direct Patram and Pass A. Preserve the raw date text and evidence of its order before ISO conversion. Normalise route names to lowercase when scoring.
 
-> What full date of birth is printed on this card? If clear and consistent, return ACCEPT and the date in YYYY-MM-DD format. If dates conflict or their order is ambiguous, return REVIEW and null. If any part is missing or unreadable, return ABSTAIN and null. Never use the issue date as the birth date. Do not assume a day/month convention.
+> What full date of birth is printed on this card? If clear and consistent, return ACCEPT, the exact printed DOB, its printed label and evidence of the date order. If dates conflict or their order is ambiguous, return REVIEW and null. If any part is missing or unreadable, return ABSTAIN and null. Never use the issue date as the birth date. Do not assume a day/month convention.
 
 | Card | Evidence in the clear view | Expected route | Date |
 |---|---|---|---|
@@ -137,7 +147,7 @@ The clear-view key has **4 accepts, 2 reviews and 2 abstentions**. Treat these a
 
 #### Verify a birth date
 
-Pass B reads the full image independently. It lists each date field, including blank or obscured fields, with its exact label, raw text, language and legibility. It sees neither Pass A’s answer nor any reference location. Compare direct Patram, Pass B alone and the two-read verifier on identical images. For the Pass B baseline, apply the same date checks to its list without requiring agreement from A. Freeze both single-read decoders before comparison. Keep the invoice arithmetic and fitted invoice thresholds out of this task.
+The date parser must validate the raw candidate, field label, order and calendar before emitting an ISO date. Route glare or covered digits separately from impossible dates. Pass B reads the full image independently. It lists each date field, including blank or obscured fields, with its exact label, raw text, language and legibility. It sees neither Pass A’s answer nor any reference location. Compare direct Patram, Pass B alone and the two-read verifier on identical images. For the Pass B baseline, apply the same date checks to its list without requiring agreement from A. Freeze both single-read decoders before comparison. Keep the invoice arithmetic and fitted invoice thresholds out of this task.
 
 Apply the following checks in order. Store the reason and leave the draft field empty on both refusal routes.
 
@@ -187,7 +197,7 @@ Define a separate query and scoring rule for each new field. Preserve identifier
 **User question** — What remaining amount is printed after prior payments? Keep the input as a single image. The finance rules and the prohibition on inventing a missing balance still apply.
 
 1. **Script diagnostic.** Select 20 eligible text blocks per language from Sarvam’s representative split for English, Malayalam and Hindi, up to 60 blocks. Record exact counts. Measure character error rate, word error rate and the accuracy of any explicitly labelled number spans. Do not require an amount on a block that contains none.
-2. **Paired bills.** Create 20 new fictional invoice families on five unseen layouts, four families per layout. Render each as English, English–Malayalam and English–Hindi. Use short bilingual headings and actual target-script values or labels. A fluent reviewer checks meaning, shaping, font coverage, line breaks and whether both lines agree.
+2. **Paired bills.** Create 20 new fictional invoice families on five unseen layouts, four families per layout. Render each as English, English–Malayalam and English–Hindi. Include cases that require target-script reading to identify the correct row. Use separate bilingual contradiction controls and disclose their counts outside the 240-view design. A fluent reviewer checks meaning, shaping, font coverage, line breaks and whether both lines agree.
 3. **Controlled variations.** For every family and language condition create the following four pages. Keep numbers and layout fixed across translations as far as readability allows. Audit unavoidable reflow. Balance the order of amounts and avoid putting the larger number in the same role every time.
 
 | Variant | Pages across languages | Expected action |
@@ -247,7 +257,7 @@ Choose one module after the first successful transfer. For multi-page work, keep
 
 ## Engineering plan
 
-### Extend the current code without changing B3
+### Isolate new tasks from the financial verifier
 
 Use a shared inference and evaluation layer with one small module per task. Start with an explicit task selector. An automatic document classifier would introduce another unmeasured source of error. Add one only after it can recognise unsupported inputs and its routing errors can be measured.
 
@@ -261,9 +271,9 @@ Use a shared inference and evaluation layer with one small module per task. Star
 
 A new module must never inherit an invoice-only rule by default. A DOB needs a calendar check and a visible field label. A form does not need an arithmetic equation. A table with a row and year needs both headers. A name can have multiple spellings that must not be silently treated as equivalent.
 
-### Proposed repository changes
+### Research implementation
 
-| Future path | What belongs there |
+| Research path | What belongs there |
 |---|---|
 | `patramguard/tasks/` | Registry, typed requests, invoice wrapper and optional `card_dob`, `table_cell`, `marked_option` and `passage_span` modules |
 | `patramguard/benchmarks/` | One source adapter per dataset, explicit eligibility rules and schema validation |
@@ -272,17 +282,14 @@ A new module must never inherit an invoice-only rule by default. A DOB needs a c
 | `tests/expansion/` | Regression tests for unchanged invoice decisions, the eight card cases, date ambiguity, leakage, role swaps, script shaping and missing evidence |
 | `results/expansion/` | Per-task results, decision records, paired transitions, failure categories, limitations and costs |
 
-Keep future work behind an opt-in command. The original `evaluate.py --suite all` must preserve its frozen inputs and policy matrix. Suggested interfaces to implement later are shown below.
+The original `evaluate.py --suite all` keeps its own inputs and policy matrix. Run these separate development examples in a new workspace.
 
 ```bash
-python -m patramguard.expand validate --config config/expansion/card_dob.json
-python -m patramguard.expand run --config config/expansion/card_dob.json --fresh
-python -m patramguard.expand compare --run results/expansion/card_dob
-python -m patramguard.expand inspect --source sarvam
-python -m patramguard.expand inspect --source indicgov
-python -m patramguard.expand validate --config config/expansion/bilingual.json
-python -m patramguard.expand run --config config/expansion/bilingual.json --fresh
-python -m patramguard.expand compare --run results/expansion/bilingual
+uv run --no-sync python -m patramguard.expand inspect --source indicgov
+uv run --no-sync python -m patramguard.expand validate --config config/expansion/card_dob.json
+uv run --no-sync python -m patramguard.expand run --config config/expansion/bilingual.json --fresh --out work/language-one
+uv run --no-sync python -m patramguard.expand run --config config/expansion/bilingual.json --fresh --out work/language-two
+uv run --no-sync python -m patramguard.expand compare --run work/language-two --baseline work/language-one
 ```
 
 ### Safe reader contract
@@ -337,8 +344,8 @@ For OCR use the source normalisation and character or word error rate. Give a se
 
 ### Promotion rules
 
-1. **Protect the original system.** On frozen fixtures and saved reads require identical B3 statuses, answers and reasons. On fresh inference document any variation and explain new unsafe approvals before adopting the change.
-2. **Set a target before evaluating.** Use the cost of a wrong approval and the available review capacity. As an initial research rule, favour a verifier that blocks more wrong approvals than the direct baseline while sacrificing at most five percentage points of coverage on answerable requests. Report actual counts. If the baseline has zero errors, no reduction was demonstrated.
+1. **Keep previous evidence immutable.** Give each behavior change a new version. Document changed cases, reasons and intended safety outcomes. Require unchanged results for unaffected regression fixtures. Inspect every new unsafe approval. Keep the original policy files, traces and results sealed.
+2. **Choose goals appropriate to the sample.** Predeclare the acceptable error cost, minimum correct yield and review capacity for a separately sized evaluation. With four answerable clear cards a single missed answer changes coverage by 25 percentage points. Require the eight expected routes and exact dates on the scripted pilot. Report each photo outcome and defer statistical promotion. When a comparator made zero errors, a reduction cannot be demonstrated.
 3. **Check each group.** Report language, document type, native versus rendered image, capture quality and expected action separately. Examine every new unsafe approval. A strong English average cannot establish readiness for Malayalam.
 4. **Keep safety claims local.** A frozen policy with zero errors among 299 independent accepted cases has a one-sided 95% [exact binomial upper bound][binomial] just below 1%. This requires a predeclared sample and appropriate independence and population assumptions. The small pilots do not certify that claim. The original invoice audit cannot certify a new language or task.
 5. **Decide one of three outcomes.** Adopt the module for its tested scope, keep it experimental with a named failure to resolve, or defer it. Document the reason and retain the previous working configuration.
@@ -363,7 +370,7 @@ Reconcile each decision row with `requests = correct accepts + unsafe accepts + 
 
 ## Coding-agent handoff
 
-Use this instruction only after the base evaluation is available.
+Begin with the two invoice questions above. No additional field or dataset adapter is enabled by this roadmap.
 
 > Read the existing development brief and the completed results before changing any code. Pick the first experiment justified by the error analysis. Preserve the frozen invoice pipeline and add the new work behind an opt-in configuration. Inspect the source schema and rights, identify related samples, define a deterministic manifest and create a small fictional fixture pack first. Implement one module and its direct baseline, verifier, scoring and regression tests. Run the selected pilot without using final labels for tuning. Return reproducible commands, actual counts, paired errors, costs and an adopt, revise or defer recommendation. If a dataset is unavailable, name the blocker and continue with independently testable work. Never fill a missing benchmark result with a simulated score.
 

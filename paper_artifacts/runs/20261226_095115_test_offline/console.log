@@ -1,0 +1,14 @@
+...........F..                                                           [100%]
+=================================== FAILURES ===================================
+_____________________ test_reviewer_fixture_and_label_pair _____________________
+tests/test_repro_v2.py:189: in test_reviewer_fixture_and_label_pair
+    at = AppTest.from_file("app.py", default_timeout=20).run()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/streamlit/testing/v1/app_test.py:625: in from_file
+    raise FileNotFoundError(
+E   FileNotFoundError: AppTest script not found at [HOME]/Hackathon Projects/PatramGuard/tests/app.py. Relative paths are resolved against the file that calls AppTest.from_file().
+- generated xml file: [HOME]/Hackathon Projects/PatramGuard/local_traces/20261226_095115_test_offline/pytest.xml -
+=========================== short test summary info ============================
+FAILED tests/test_repro_v2.py::test_reviewer_fixture_and_label_pair - FileNot...
+1 failed, 13 passed in 9.45s
+

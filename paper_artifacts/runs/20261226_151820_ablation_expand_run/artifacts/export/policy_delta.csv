@@ -1,0 +1,13 @@
+dataset,kind,task,lang,split,base,policy,families,N,seed,repetitions,correct_lost,wrong_blocked,wrong_added,added_reviews,b,c,n_discordant,p_value,note,reader
+cards,synthetic,card_dob,en-ml,dev,direct,transcript,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,agreement,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,B3,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,evidence,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,quality,4,8,24122026,2000,1,0,0,1,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,direct,random,4,8,24122026,2000,0,1,0,1,1,0,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,direct,4,8,24122026,2000,0,0,1,-1,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,transcript,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,agreement,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,evidence,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,quality,4,8,24122026,2000,1,0,1,0,0,1,1,1.0,Exploratory paired diagnostic; interpret alongside coverage and review load,fixture
+cards,synthetic,card_dob,en-ml,dev,B3,random,4,8,24122026,2000,0,0,0,0,0,0,0,N/A,No discordant pairs between policies,fixture

@@ -10,7 +10,8 @@ from PIL.Image import Image
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 CONTRACT_VERSION = "1.0.0"
-PARSER_VERSION = "1.0.0"
+PARSER_VERSION = "2.0.0"
+VERIFIER_VERSION = "2.0.0"
 
 Task = Literal["invoice_payable", "receipt_total"]
 Policy = Literal["B0", "B0C", "B1", "B2", "B3", "B4", "B3E", "B3R", "B3ER"]
@@ -180,6 +181,16 @@ class Decision(BaseModel):
         if self.policy_id is None:
             self.policy_id = self.policy
         return self
+
+    def to_publication_dict(self) -> dict[str, Any]:
+        """Paper-safe decision. No model strings, amounts or equations, even for approvals."""
+        from patramguard.archive import sha256_json
+
+        return {"task": self.task, "policy": self.policy, "status": self.status,
+                "reason_code": self.reason_code, "role": self.answer.role if self.answer else None,
+                "checks": {"amount_match": self.checks.amount_match, "role_match": self.checks.role_match,
+                           "arithmetic": self.checks.arithmetic},
+                "decision_sha256": sha256_json(self.to_public_dict())}
 
     def to_public_dict(self) -> dict[str, Any]:
         """Exact reference API response shape (section 3 of DEVELOPMENT.md)."""

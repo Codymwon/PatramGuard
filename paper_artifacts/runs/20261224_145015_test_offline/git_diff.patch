@@ -1,0 +1,2088 @@
+diff --git a/config/dev.json b/config/dev.json
+index 9b0130e..8c8d16e 100644
+--- a/config/dev.json
++++ b/config/dev.json
+@@ -59,6 +59,7 @@
+   "manifests_audited": true,
+   "manifests": {
+     "roles": "data/manifests/roles.json",
++    "receipt_keys": "data/manifests/receipt_keys.json",
+     "photos": "data/manifests/photos.json",
+     "fit": "data/manifests/split_fit.json",
+     "threshold": "data/manifests/split_threshold.json",
+diff --git a/evaluate.py b/evaluate.py
+index bcb6366..03bca13 100644
+--- a/evaluate.py
++++ b/evaluate.py
+@@ -11,6 +11,8 @@ from typing import Any, Sequence
+ 
+ from patramguard.archive import RunArchiver, sha256_file, sha256_json
+ from patramguard.audit import evaluate_locked_audit
++from patramguard.integrity import (COUNTS, check_keys, reader_config, validate_cases,
++                                   validate_frozen, validate_partitions)
+ from patramguard.contracts import DirectFormat, Policy, RowsFormat, Task, parse_direct_response, parse_rows_response
+ from patramguard.data import (
+     BLUR_RADIUS,
+@@ -65,6 +67,7 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
+             "expected_role": spec.expected_role,
+             "amount_or_null": spec.amount_or_null,
+         }
++        archiver.record_case("smoke", spec.case_id, trace, decs, reference=ref)
+         for p in policies:
+             dec_dict = decs[p].to_public_dict()
+             st_calls = 1 if p == "B0" else 2
+@@ -79,7 +82,7 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
+                 "standalone_latency_sec": st_lat,
+             }
+             all_records_by_pol[p].append(rec)
+-            decisions_jsonl.append({"suite": "smoke", "case_id": spec.case_id, **dec_dict})
++            decisions_jsonl.append({"reader": "fixture", "suite": "smoke", "case_id": spec.case_id, **dec_dict})
+ 
+     metrics_by_pol = {p: score_policy_records(all_records_by_pol[p], strict_role=True) for p in policies}
+     b3_m = metrics_by_pol["B3"]
+@@ -89,7 +92,7 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
+ 
+     out_dir.mkdir(parents=True, exist_ok=True)
+     summary_rows = [
+-        {"suite": "smoke", "policy": p, **{k: v for k, v in m.items() if k not in ("wrong_approvals_detail", "amount_only")}}
++        {"reader": "fixture", "suite": "smoke", "policy": p, **{k: v for k, v in m.items() if k not in ("wrong_approvals_detail", "amount_only")}}
+         for p, m in metrics_by_pol.items()
+     ]
+     paired_b0_b3 = compute_paired_policy_comparison(all_records_by_pol["B0"], all_records_by_pol["B3"])
+@@ -105,10 +108,10 @@ def _run_smoke_suite(out_dir: Path, archiver: RunArchiver) -> tuple[dict[str, An
+         "\n".join(json.dumps(d, ensure_ascii=False) for d in decisions_jsonl) + "\n", encoding="utf-8"
+     )
+     write_csv_rows(out_dir / "policy_delta.csv", summary_rows)
+-    write_csv_rows(out_dir / "failures.csv", [f for m in metrics_by_pol.values() for f in m["wrong_approvals_detail"]])
++    write_csv_rows(out_dir / "failures.csv", [{"reader": "fixture", **f} for m in metrics_by_pol.values() for f in m["wrong_approvals_detail"]])
+     write_csv_rows(
+         out_dir / "paired_transitions.csv",
+-        [{"suite": "smoke", "transition": k, "count": v} for k, v in paired_b0_b3["transitions"].items()],
++        [{"reader": "fixture", "suite": "smoke", "transition": k, "count": v} for k, v in paired_b0_b3["transitions"].items()],
+     )
+     plots = generate_tradeoff_and_risk_plots(summary_rows, out_dir, title_suffix=" [FIXTURE]")
+ 
+@@ -200,13 +203,14 @@ def _run_pilot_suite(
+     from patramguard.readers.patram import PatramConfig, PatramReader
+     from patramguard.verify import decide
+ 
+-    revision = os.environ.get("PATRAM_REVISION") or cfg.get("model", {}).get("revision", "")
++    revision = reader_config(cfg).revision
+     model_id = cfg.get("model", {}).get("model_id", "bharatgenai/Patram1.5-7B")
+     pilot_specs = [s for s in generate_dev_and_pilot_specs() if s.metadata.get("in_format_pilot")]
+     assert len(pilot_specs) == 10
+ 
+     if reader is None:
+-        reader = PatramReader(PatramConfig(model_id=model_id, revision=revision, direct_format="plain", rows_format="table"))
++        reader = PatramReader(reader_config(cfg))
++    archiver.accounting.attach(reader)
+     results_a: dict[str, list[dict[str, Any]]] = {"plain": [], "json": []}
+     results_b: dict[str, list[dict[str, Any]]] = {"table": [], "json": []}
+     parsed_a_cache: dict[tuple[str, str], Any] = {}
+@@ -237,22 +241,21 @@ def _run_pilot_suite(
+                 "expected_action": spec.expected_action,
+                 "expected_amount": spec.amount_or_null,
+                 "format": fmt_a,
+-                "raw_output": raw,
+                 "status": dec.status,
+                 "predicted_amount": dec.answer.amount if dec.answer else None,
+                 "predicted_role": dec.answer.role if dec.answer else None,
+                 "correct": ok,
+                 "cause": cause,
+-                "parse_error": parsed.parse_error,
++                "parse_error": "invalid" if parsed.parse_error else None,
+                 "latency_sec": cm.latency_sec if cm else None,
+                 "output_tokens": cm.output_tokens if cm else None,
+                 "token_scores_available": cm.token_scores_available if cm else False,
+                 "aligned_amount_logprob_mean": lp_mean,
+                 "aligned_amount_logprob_min": lp_min,
+                 "confidence": parsed.confidence,
+-                "reason": parsed.reason,
+             }
+             results_a[fmt_a].append(rec)
++            archiver.record_read("Pass A", spec.case_id, fmt_a, cm, parsed.parse_error is not None)
+             archiver.append_local_trace("pilot_raw_a.jsonl", {"case_id": spec.case_id, "format": fmt_a, "raw": raw, "parsed": parsed.model_dump()})
+ 
+         for fmt_b in ("table", "json"):
+@@ -276,8 +279,7 @@ def _run_pilot_suite(
+             rec_b = {
+                 "case_id": spec.case_id,
+                 "format": fmt_b,
+-                "raw_output": raw_b,
+-                "parse_error": parsed_b.parse_error,
++                "parse_error": "invalid" if parsed_b.parse_error else None,
+                 "n_rows_pred": len(parsed_b.rows),
+                 "n_rows_gold": expected_n,
+                 "row_count_match": (parsed_b.parse_error is None and len(parsed_b.rows) == expected_n),
+@@ -286,6 +288,7 @@ def _run_pilot_suite(
+                 "output_tokens": cm_b.output_tokens if cm_b else None,
+             }
+             results_b[fmt_b].append(rec_b)
++            archiver.record_read("Pass B", spec.case_id, fmt_b, cm_b, parsed_b.parse_error is not None)
+             archiver.append_local_trace("pilot_raw_b.jsonl", {"case_id": spec.case_id, "format": fmt_b, "raw": raw_b, "parsed": parsed_b.model_dump()})
+ 
+     def _score_a(lst: list[dict[str, Any]]) -> tuple[int, int, int, int]:
+@@ -377,7 +380,8 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
+         return blur_recs, meta
+     if suite_name == "receipts":
+         rev = cfg["datasets"]["sroie"]["revision"]
+-        return load_sroie_receipts(rev, n=100)
++        keys = json.loads(Path(cfg["manifests"]["receipt_keys"]).read_text())
++        return load_sroie_receipts(rev, n=100, pinned_keys=keys)
+     if suite_name == "stress":
+         seed = int(cfg.get("seed", 24122026))
+         specs = generate_stress_specs(seed=seed)
+@@ -406,39 +410,28 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
+     if suite_name == "roles":
+         m_path = Path(cfg.get("manifests", {}).get("roles", "data/manifests/roles.json"))
+         seed = int(cfg.get("seed", 24122026))
+-        if not m_path.exists():
+-            from patramguard.challenges import generate_role_swap_suite
++        from decimal import Decimal
++        from patramguard.challenges import render_role_swap_pair
+ 
+-            generate_role_swap_suite(Path("work/roles"), m_path, n_pairs=40, seed=seed)
+         m = json.loads(m_path.read_text(encoding="utf-8"))
+-        # Recreate deterministic PNGs from seed on a clean clone if work/roles/ is absent
+-        pinned_hash = m.get("manifest_hash")
+-        regen_hash = pinned_hash
+-        pixel_exact = True
+-        if m["cases"] and not Path(m["cases"][0]["image_path"]).exists():
+-            from patramguard.challenges import generate_role_swap_suite
+-
+-            regen_manifest_path = Path("work/roles/roles_regen.json")
+-            regen = generate_role_swap_suite(Path("work/roles"), regen_manifest_path, n_pairs=40, seed=seed)
+-            regen_hash = regen.get("manifest_hash")
+-            if pinned_hash and regen_hash != pinned_hash:
+-                # Allow OS FreeType/Pillow anti-aliasing diffs on image_sha256 ONLY if all semantic specs match exactly
+-                def _semantic_cases(cases_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
+-                    return [{k: v for k, v in c.items() if k != "image_sha256"} for c in cases_list]
+-
+-                if _semantic_cases(regen["cases"]) != _semantic_cases(m["cases"]) or regen.get("pairs") != m.get("pairs"):
+-                    raise ValueError("Regenerated roles manifest semantic mismatch against pinned manifest!")
+-                pixel_exact = False
+-                print(
+-                    f"[roles] Verified exact semantic match (80 cases, 40 pairs); "
+-                    f"pixel image_sha256 differs due to host FreeType/Pillow rendering "
+-                    f"(pinned={pinned_hash[:12]}..., regen={str(regen_hash)[:12]}...).",
+-                    flush=True,
+-                )
+-            m = regen
++        pinned_hash = m["manifest_hash"]
++        if pinned_hash != sha256_json({k: v for k, v in m.items() if k != "manifest_hash"}):
++            raise ValueError("Role manifest integrity failure")
++        pairs = {pair["pair_id"]: (i, pair) for i, pair in enumerate(m["pairs"])}
+         recs = []
+         for c in m["cases"]:
+-            img = load_sanitized_image(Path(c["image_path"]))
++            path = Path(c["image_path"])
++            if path.is_file():
++                img = load_sanitized_image(path)
++            else:
++                idx, pair = pairs[c["pair_id"]]
++                a, b, _ = render_role_swap_pair(
++                    pair_idx=idx, layout_id=pair["layout_id"], seed=seed,
++                    invoice_total=Decimal(pair["invoice_total"]),
++                    val_middle=Decimal(pair["middle_amount"]), val_bottom=Decimal(pair["bottom_amount"]))
++                img = a if c["member"] == "A" else b
++            if image_sha256(img) != c["image_sha256"]:
++                raise ValueError("Role pixels differ from the pin. Check Pillow, FreeType, fonts and cache.")
+             recs.append(
+                 {
+                     "case_id": c["case_id"],
+@@ -457,8 +450,7 @@ def _load_suite_cases(suite_name: str, cfg: dict[str, Any]) -> tuple[list[dict[s
+         return recs, {
+             "suite": "roles",
+             "manifest_hash": pinned_hash,
+-            "regenerated_manifest_hash": regen_hash,
+-            "pixel_hash_exact_match": pixel_exact,
++            "pixel_hash_exact_match": True,
+             "pairs": m["pairs"],
+         }
+     if suite_name == "photos":
+@@ -496,10 +488,10 @@ def main(argv: Sequence[str] | None = None) -> int:
+     parser.add_argument(
+         "--suite",
+         required=True,
+-        choices=["smoke", "pilot", "invoices", "invoices_blur", "receipts", "stress", "core", "roles", "photos", "all", "audit"],
++        choices=["smoke", "pilot", "invoices", "invoices_blur", "receipts", "stress", "core", "public", "roles", "photos", "all", "audit"],
+     )
+     parser.add_argument("--reader", default="patram", choices=["patram", "fixture"])
+-    parser.add_argument("--out", required=True, help="Output directory")
++    parser.add_argument("--out", help="New output directory, defaults to work/<run_id>")
+     parser.add_argument("--fresh", action="store_true", help="Ignore caches and refuse to overwrite completed output dir")
+     parser.add_argument(
+         "--batch-size",
+@@ -512,14 +504,23 @@ def main(argv: Sequence[str] | None = None) -> int:
+         print("Error: --batch-size must be >= 1.", file=sys.stderr)
+         return 2
+ 
+-    out_dir = Path(args.out)
+-    if args.fresh and ((out_dir / "run_manifest.json").exists() or (out_dir / "audit.json").exists()):
+-        print(
+-            f"Error: --fresh refuses to overwrite existing completed run at {out_dir}. Choose a new output path.",
+-            file=sys.stderr,
+-        )
++    stage = {"smoke": "smoke", "pilot": "pilot", "audit": "audit"}.get(args.suite, "benchmark")
++    kind = "fixture" if args.suite == "smoke" else args.reader
++    status = "dev" if stage in ("pilot", "smoke") else "exploratory_post_hoc"
++    try:
++        with RunArchiver(stage=stage, tag=args.suite, reader=kind, scientific_status=status) as run:
++            out_dir = Path(args.out) if args.out else Path("work") / run.run_id
++            print(f"[evaluate] run={run.run_id} out={out_dir}")
++            if out_dir.exists():
++                raise FileExistsError("Refusing to reuse an output directory. Choose a new path.")
++            out_dir.mkdir(parents=True, exist_ok=False)
++            return _evaluate(args, out_dir, run)
++    except (ValueError, OSError, RuntimeError, KeyError) as exc:
++        print(f"Evaluation stopped ({type(exc).__name__}). Check inputs and the run log.", file=sys.stderr)
+         return 2
+ 
++
++def _evaluate(args, out_dir, archiver):
+     # Strictly reject fixture reader for non-smoke suites
+     if args.suite != "smoke" and args.reader == "fixture":
+         print(
+@@ -530,7 +531,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+         return 2
+ 
+     if args.suite == "smoke":
+-        archiver = RunArchiver(stage="smoke", tag="smoke_fixture", reader="fixture", scientific_status="dev")
++        archiver.model_info.update(expected_cases=5, actual_cases=5, live_inference=False)
+         metrics_payload, rc = _run_smoke_suite(out_dir, archiver)
+         archiver.finalize(
+             exit_code=rc,
+@@ -549,8 +550,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+     cfg_path = Path(args.config)
+     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+ 
++    archiver.configure(cfg_path, cfg)
+     if args.suite == "pilot":
+-        archiver = RunArchiver(stage="pilot", tag="fmt4way", reader="patram", scientific_status="dev")
+         res, rc = _run_pilot_suite(cfg, out_dir, archiver)
+         archiver.finalize(
+             exit_code=rc,
+@@ -564,29 +565,22 @@ def main(argv: Sequence[str] | None = None) -> int:
+         print(json.dumps({"selected_direct_format": res["selected_direct_format"], "selected_rows_format": res["selected_rows_format"]}, indent=2))
+         return rc
+ 
+-    # Benchmark suites & locked audit require real Patram and frozen config
+-    if args.suite in ("all", "audit") and not cfg.get("frozen", False):
+-        print(f"Error: suite '{args.suite}' requires a frozen configuration (run patramguard.freeze first).", file=sys.stderr)
+-        return 2
+-
+-    from patramguard.readers.patram import PatramConfig, PatramReader
+-
+-    revision = os.environ.get("PATRAM_REVISION") or cfg.get("model", {}).get("revision", "")
+-    direct_fmt: DirectFormat = cfg.get("pilot", {}).get("selected_direct_format", "json")
+-    rows_fmt: RowsFormat = cfg.get("pilot", {}).get("selected_rows_format", "json")
+-
+-    reader = PatramReader(
+-        PatramConfig(
+-            model_id=cfg.get("model", {}).get("model_id", "bharatgenai/Patram1.5-7B"),
+-            revision=revision,
+-            direct_format=direct_fmt,
+-            rows_format=rows_fmt,
+-        )
+-    )
+-
+-    stage = "audit" if args.suite == "audit" else "benchmark"
+-    sci_status = "frozen_primary" if cfg.get("frozen") else "dev"
+-    archiver = RunArchiver(stage=stage, tag=args.suite, reader="patram", scientific_status=sci_status)
++    from patramguard.readers.patram import PatramReader
++
++    validate_frozen(cfg)
++    seen = validate_partitions(cfg, new_audit=args.suite == "audit")
++    if args.suite in ("photos", "all"):
++        if cfg["photos"]["status"] != "audited":
++            raise ValueError("Use --suite public for the explicit 620-request profile")
++        photo_info = validate_photos_manifest(Path(cfg["manifests"]["photos"]), declared=True)
++        if photo_info["n_photos"] != cfg["photos"]["n_photos"]:
++            raise ValueError("Photo count mismatch")
++    model = reader_config(cfg)
++    direct_fmt, rows_fmt = model.direct_format, model.rows_format
++    reader = None
++    if args.suite == "audit":
++        reader = PatramReader(model)
++        archiver.accounting.attach(reader)
+ 
+     if args.suite == "audit":
+         # Locked independent audit on single preselected policy
+@@ -607,7 +601,6 @@ def main(argv: Sequence[str] | None = None) -> int:
+         )
+ 
+         audit_records: list[dict[str, Any]] = []
+-        cap_effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
+         audit_cases = split_data["cases"]
+         total_audit = len(audit_cases)
+         eff_batch = max(1, int(args.batch_size))
+@@ -622,7 +615,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+                 conflict_kind = "none"
+                 if c["variant"] == "conflict":
+                     conflict_kind = "competing" if (idx % 3 == 0) else "arithmetic"
+-                cap_eff = cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none"
++                cap_eff = c["capture_effect"]
+                 items, rows_spec, exp_act, vis, exp_role, amt_null, reason = _make_base_invoice_rows(
+                     rng,
+                     c["case_type"],
+@@ -664,8 +657,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+                 rows_format=rows_fmt,
+                 need_rows=need_rows_audit,
+             )
+-            for (_, c), pix, ref, trace in zip(chunk, pixes, refs, traces):
+-                decs, _, _, _ = evaluate_policies_for_image(
++            for (_, c), pix, ref, trace in zip(chunk, pixes, refs, traces, strict=True):
++                decs, _, ev, _ = evaluate_policies_for_image(
+                     pix.image,
+                     pix.task,
+                     reader,
+@@ -678,6 +671,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+                     policy_hash=cfg.get("policy_hash", "frozen"),
+                     existing_trace=trace,
+                 )
++                archiver.record_case("audit", c["case_id"], trace, decs, ev, ref)
+                 dec = decs[sel_pol].to_public_dict()
+                 ok, _ = is_decision_correct(dec, ref, strict_role=True)
+                 audit_records.append(
+@@ -685,7 +679,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+                         "case_id": c["case_id"],
+                         "base_id": c["base_id"],
+                         "status": dec["status"],
+-                        "correct": ok,
++                        "correct": ok, "reason_code": dec["reason_code"],
++                        "decision": dec, "reference": ref,
+                     }
+                 )
+                 archiver.append_local_trace(
+@@ -709,12 +704,14 @@ def main(argv: Sequence[str] | None = None) -> int:
+             selected_policy=sel_pol,
+             requested_policies=[sel_pol],
+             policy_hash=cfg.get("policy_hash", ""),
+-            population_name="Synthetic isolated 500-invoice audit partition (generated layouts aud_layout_01..06)",
++            population_name="Versioned synthetic 500-invoice audit partition",
+             independence_assumption="Independent base invoices from frozen generator; descriptive binomial interval for generated population",
+-            seen_ids_from_dev_or_test=set(),
++            seen_ids_from_dev_or_test=seen,
+             audit_case_records=audit_records,
+         )
+         out_dir.mkdir(parents=True, exist_ok=True)
++        archiver.model_info.update(expected_cases=total_audit, actual_cases=len(audit_records))
++        audit_summary["amount_only"] = score_policy_records(audit_records)["amount_only"]
+         (out_dir / "audit.json").write_text(json.dumps(audit_summary, indent=2) + "\n", encoding="utf-8")
+         archiver.copy_into_artifacts(out_dir / "audit.json")
+         archiver.finalize(
+@@ -736,9 +733,9 @@ def main(argv: Sequence[str] | None = None) -> int:
+     # Standard suites or 'core' / 'all'
+     if args.suite == "core":
+         target_suites = ["invoices", "invoices_blur", "receipts", "stress"]
+-    elif args.suite == "all":
++    elif args.suite in ("all", "public"):
+         target_suites = ["invoices", "invoices_blur", "receipts", "stress", "roles"]
+-        if cfg.get("photos", {}).get("status") == "audited":
++        if args.suite == "all":
+             target_suites.append("photos")
+     else:
+         target_suites = [args.suite]
+@@ -770,12 +767,26 @@ def main(argv: Sequence[str] | None = None) -> int:
+     saved_suite_records: dict[str, dict[Policy, list[dict[str, Any]]]] = {}
+     total_raw_calls = 0
+ 
++    expected_keys = set()
++    expected_counts = {s: COUNTS[s] if s in COUNTS else cfg["photos"]["n_photos"] for s in target_suites}
++    archiver.model_info.update(expected_counts=expected_counts, actual_counts={})
++    # Check the local role cache before loading the model or external datasets.
++    role_data = _load_suite_cases("roles", cfg) if "roles" in target_suites else None
++    if role_data:
++        validate_cases("roles", role_data[0], COUNTS["roles"])
+     for sname in target_suites:
+-        cases, smeta = _load_suite_cases(sname, cfg)
++        cases, smeta = role_data if sname == "roles" else _load_suite_cases(sname, cfg)
++        validate_cases(sname, cases, expected_counts[sname])
++        archiver.model_info["actual_counts"][sname] = len(cases)
++        smeta["input_digest"] = sha256_json([(r["case_id"], r["image_sha256"], r["task"]) for r in cases])
++        if reader is None:
++            reader = PatramReader(model)
++            archiver.accounting.attach(reader)
+         suite_metas[sname] = {k: v for k, v in smeta.items() if k != "pairs"}
+         pols_for_suite: list[Policy] = list(base_policies)
+         if sname != "receipts":
+             pols_for_suite.extend(ext_policies)
++        expected_keys.update((sname, c["case_id"], p) for c in cases for p in pols_for_suite)
+         recs_by_pol: dict[Policy, list[dict[str, Any]]] = {p: [] for p in pols_for_suite}
+         b3_risk_points: list[tuple[float, float, int]] = []
+         strict = sname != "receipts"
+@@ -788,6 +799,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+         for start in range(0, len(cases), eff_batch):
+             chunk_recs = cases[start : start + eff_batch]
+             pixes = [project_pixel_only({"image": rec["image"]}, rec["task"]) for rec in chunk_recs]
++            if any(c["image_sha256"] != pix.image_hash for c, pix in zip(chunk_recs, pixes, strict=True)):
++                raise ValueError("Source pixels changed")
+             traces = run_base_reads_batch(
+                 [p.image for p in pixes],
+                 [p.task for p in pixes],
+@@ -796,7 +809,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+                 rows_format=rows_fmt,
+                 need_rows=need_rows_suite,
+             )
+-            for rec, pix, trace in zip(chunk_recs, pixes, traces):
++            for rec, pix, trace in zip(chunk_recs, pixes, traces, strict=True):
+                 decs, trace, ev_res, risk_res = evaluate_policies_for_image(
+                     pix.image,
+                     pix.task,
+@@ -812,19 +825,10 @@ def main(argv: Sequence[str] | None = None) -> int:
+                     existing_trace=trace,
+                 )
+                 total_raw_calls += trace.raw_calls + (ev_res.raw_calls if ev_res else 0)
+-                archiver.append_local_trace(
+-                    f"raw_{sname}.jsonl",
+-                    {
+-                        "case_id": rec["case_id"],
+-                        "direct_raw": trace.direct_raw,
+-                        "rows_raw": trace.rows_raw,
+-                        "lat_a": trace.latency_direct_sec,
+-                        "lat_b": trace.latency_rows_sec,
+-                        "token_stats": trace.token_stats,
+-                    },
+-                )
++                archiver.record_case(sname, rec["case_id"], trace, decs, ev_res, rec["reference"])
+                 if ev_res is not None:
+-                    ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"], **ev_res.model_dump()})
++                    ev_checks_jsonl.append({"suite": sname, "case_id": rec["case_id"],
++                                            "passed": ev_res.passed, "reason": ev_res.reason_code})
+ 
+                 # Collect B3R risk-curve & sharpness-baseline data on B3-accepted invoices
+                 if sname != "receipts" and "B3" in decs and decs["B3"].status == "accept":
+@@ -851,7 +855,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+                             "suite": sname,
+                             "case_id": rec["case_id"],
+                             "source_id": rec.get("source_id", rec["case_id"]),
+-                            "base_id": rec.get("base_id"),
++                            "base_id": rec.get("base_id") or rec.get("pair_id") or rec.get("sheet_id"),
+                             "policy": p,
+                             "decision": d_dict,
+                             "reference": rec["reference"],
+@@ -859,7 +863,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+                             "standalone_latency_sec": st_lat,
+                         }
+                     )
+-                    all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"], **d_dict})
++                    all_decisions_jsonl.append({"suite": sname, "case_id": rec["case_id"],
++                                                "reader": "patram", **decs[p].to_publication_dict()})
+ 
+                 done_c += 1
+ 
+@@ -869,6 +874,14 @@ def main(argv: Sequence[str] | None = None) -> int:
+ 
+         saved_suite_records[sname] = recs_by_pol
+         suite_scores = {p: score_policy_records(recs_by_pol[p], strict_role=strict) for p in pols_for_suite}
++        for pol, sc in suite_scores.items():
++            for detail in sc["wrong_approvals_detail"]:
++                archiver.append_local_trace("failures.jsonl", {"suite": sname, **detail})
++                for key in ("expected_amount", "predicted_amount", "predicted_label"):
++                    detail.pop(key, None)
++            sc["population"] = sname
++            sc["policy_hash"] = cfg["policy_hash"]
++            sc["interval_scope"] = "Descriptive. Repeated captures and variants are clustered."
+         all_metrics[sname] = suite_scores
+         for p, sc in suite_scores.items():
+             summary_rows.append(
+@@ -961,6 +974,8 @@ def main(argv: Sequence[str] | None = None) -> int:
+                 for tk, tv in cmp_cb["transitions"].items():
+                     paired_transition_rows.append({"suite": "invoices_clean_vs_blur", "comparison": p, "transition": tk, "count": tv})
+ 
++    check_keys(all_decisions_jsonl, expected_keys)
++    validate_frozen(cfg)
+     (out_dir / "metrics.json").write_text(json.dumps(all_metrics, indent=2) + "\n", encoding="utf-8")
+     (out_dir / "decisions.jsonl").write_text(
+         "\n".join(json.dumps(d, ensure_ascii=False) for d in all_decisions_jsonl) + "\n", encoding="utf-8"
+@@ -980,6 +995,12 @@ def main(argv: Sequence[str] | None = None) -> int:
+         "reader": "patram",
+         "run_id": archiver.run_id,
+         "target_suites": target_suites,
++        "decision_count": len(expected_keys),
++        "decisions_sha256": sha256_file(out_dir / "decisions.jsonl"),
++        "expected_counts": expected_counts,
++        "policy_hash": cfg["policy_hash"],
++        "policies": {s: list(saved_suite_records[s]) for s in target_suites},
++        "keys_sha256": sha256_json(sorted(expected_keys)),
+         "config_sha256": sha256_file(cfg_path),
+         "total_raw_calls": total_raw_calls,
+         "batch_size": int(args.batch_size),
+@@ -1013,7 +1034,7 @@ def main(argv: Sequence[str] | None = None) -> int:
+         log_milestone=True,
+         inspect_torch=True,
+     )
+-    print(json.dumps({s: {p: {k: v for k, v in m.items() if k in ("N", "C", "W", "A", "R", "U", "accepted_accuracy", "coverage", "review_share")} for p, m in d.items()} for s, d in all_metrics.items() if isinstance(d, dict) and "B3" in d}, indent=2))
++    print(json.dumps({s: {p: {k: v for k, v in m.items() if k in ("N", "C", "W", "A", "R", "U", "accepted_accuracy", "coverage", "review_share")} for p, m in d.items()} for s, d in all_metrics.items() if s in target_suites and "B3" in d}, indent=2))
+     return 0
+ 
+ 
+diff --git a/patramguard/__init__.py b/patramguard/__init__.py
+index 559e8a4..c0b5dbc 100644
+--- a/patramguard/__init__.py
++++ b/patramguard/__init__.py
+@@ -1,3 +1,3 @@
+ """PatramGuard: Verifiable financial amount extraction and abstention pipeline."""
+ 
+-__version__ = "0.1.0"
++__version__ = "0.2.0"
+diff --git a/patramguard/archive.py b/patramguard/archive.py
+index 01527cc..745d867 100644
+--- a/patramguard/archive.py
++++ b/patramguard/archive.py
+@@ -3,6 +3,10 @@
+ from __future__ import annotations
+ 
+ import hashlib
++import io
++import shlex
++from contextlib import ExitStack, redirect_stdout, redirect_stderr
++from patramguard.telemetry import Accounting
+ import importlib.metadata
+ import json
+ import os
+@@ -44,7 +48,9 @@ _SECRET_PATTERNS = [
+ 
+ def scrub_secrets(text: str) -> str:
+     """Remove tokens or secret values before writing logs or artifacts."""
+-    cleaned = text
++    cleaned = text.replace(str(Path.home()) + "/", "[HOME]/")
++    cleaned = re.sub(r"(?i)((?:api[_-]?key|access[_-]?token|password|secret|hf_token)[\x22\x27]*\s*[=:]\s*[\x22\x27]*)([^\s\x22\x27,}]+)",
++                     r"\1[REDACTED]", cleaned)
+     hf_tok = os.environ.get("HF_TOKEN")
+     if hf_tok and len(hf_tok) >= 6:
+         cleaned = cleaned.replace(hf_tok, "[REDACTED_HF_TOKEN]")
+@@ -98,7 +104,8 @@ def _git_info(repo_root: Path) -> tuple[str | None, bool, str]:
+     if dirty:
+         try:
+             diff_text = subprocess.check_output(
+-                ["git", "diff"], cwd=repo_root, stderr=subprocess.DEVNULL, text=True
++                ["git", "diff", "HEAD", "--", "patramguard", "tests", "prompts", "evaluate.py",
++                 "app.py", "pyproject.toml", "scripts", "config/dev.json", ":(exclude)scripts/process_phone_drive.py"], cwd=repo_root, stderr=subprocess.DEVNULL, text=True
+             )
+         except Exception:
+             diff_text = ""
+@@ -197,6 +204,29 @@ def save_dual_figure(
+     return saved
+ 
+ 
++class _Tee:
++    def __init__(self, stream, buffer):
++        self.stream, self.buffer = stream, buffer
++
++    def write(self, text):
++        self.buffer.write(text)
++        return self.stream.write(text)
++
++    def flush(self):
++        self.stream.flush()
++
++    def __getattr__(self, key):
++        return getattr(self.stream, key)
++
++
++def source_hashes(root: Path) -> dict[str, str]:
++    """Include staged and untracked source in provenance, never private captures."""
++    return {str(p.relative_to(root)): sha256_file(p)
++            for glob in ("*.py", "pyproject.toml", "patramguard/**/*.py", "scripts/*.py",
++                         "tests/*.py", "prompts/*.txt", "patramguard/assets/fonts/*.ttf")
++            for p in sorted(root.glob(glob)) if p.is_file() and not p.is_symlink()}
++
++
+ @dataclass
+ class RunArchiver:
+     """Manages an immutable archived run directory under paper_artifacts/runs/."""
+@@ -217,12 +247,88 @@ class RunArchiver:
+     started_at_utc: str = field(init=False)
+     _t0: float = field(init=False)
+ 
++    accounting: Accounting = field(default_factory=Accounting, init=False)
++    config_info: dict[str, Any] = field(default_factory=dict, init=False)
++    model_info: dict[str, Any] = field(default_factory=dict, init=False)
++    policies: dict[str, Any] = field(default_factory=dict, init=False)
++    _console: io.StringIO = field(default_factory=io.StringIO, init=False)
++    _closed: bool = field(default=False, init=False)
++
++    def __enter__(self):
++        self._stack = ExitStack()
++        self._stack.enter_context(redirect_stdout(_Tee(sys.stdout, self._console)))
++        self._stack.enter_context(redirect_stderr(_Tee(sys.stderr, self._console)))
++        return self
++
++    def __exit__(self, exc_type, exc, tb):
++        self._stack.close()
++        if not self._closed:
++            reason = exc_type.__name__ if exc_type else "unfinished_command"
++            interrupted = exc_type in (KeyboardInterrupt, SystemExit)
++            self.finalize(exit_code=130 if interrupted else 2,
++                          run_status="partial" if interrupted else "failed",
++                          metrics={"failure_type": reason}, note=reason, log_milestone=True)
++
++    def configure(self, path: Path, cfg: dict[str, Any]):
++        self.seed = cfg.get("seed", self.seed)
++        self.config_info.update(path=str(path), sha256=sha256_file(path), policy_hash=cfg.get("policy_hash"))
++        self.model_info.update(model=cfg.get("model"), datasets=cfg.get("datasets"),
++                               blur_radius=cfg.get("blur_radius"), manifest_hashes=cfg.get("manifest_hashes", {}))
++        self.policies.update({k: cfg.get(k) for k in ("enabled_base_policies", "enabled_advanced_policies",
++                             "selected_policy", "b0c_available", "b0c_unavailable_reason", "b3e", "b3r")})
++
++    def checkpoint(self, payload: dict[str, Any]):
++        """Caller passes only redacted, structured fields. Append once per request."""
++        self._require_open()
++        line = scrub_secrets(json.dumps({"reader": self.reader, **payload}, default=str)) + "\n"
++        paths = [self.artifacts_dir / "progress.jsonl"]
++        if self.drive_mirror:
++            paths.append(self.drive_mirror / "paper_artifacts/runs" / self.run_id / "artifacts/progress.jsonl")
++        for p in paths:
++            p.parent.mkdir(parents=True, exist_ok=True)
++            with p.open("a", encoding="utf-8") as f:
++                f.write(line)
++
++    def record_read(self, stage, case_id, fmt, metrics, failed):
++        self.accounting.counts["logical_calls"] += 1
++        self.accounting.counts["raw_model_calls"] += 1
++        self.accounting.counts["technical_failures"] += int(failed)
++        if metrics:
++            self.accounting.stages[stage].append(metrics.latency_sec)
++            for field in ("input_tokens", "output_tokens"):
++                value = getattr(metrics, field, None)
++                if value is not None:
++                    self.accounting.tokens[field].append(value)
++        self.checkpoint({"stage": stage, "case_id": case_id, "format": fmt, "failed": failed})
++
++    def record_case(self, suite, case_id, trace, decisions, evidence=None, reference=None):
++        issues = self.accounting.add(trace, decisions, evidence)
++        self.append_local_trace("raw_responses.jsonl", {
++            "suite": suite, "case_id": case_id, "direct": trace.direct_raw, "rows": trace.rows_raw,
++            "logprobs": trace.logprobs, "tokens": trace.token_stats,
++            "direct_sec": trace.latency_direct_sec, "rows_sec": trace.latency_rows_sec,
++            "retries": [trace.retries_direct, trace.retries_rows], "stage_wall_sec": trace.stage_wall_sec})
++        self.append_local_trace("case_traces.jsonl", {
++            "suite": suite, "case_id": case_id, "reference": reference, "trace_hash": trace.trace_hash,
++            "image_sha256": trace.image_hash, "task": trace.task,
++            "decisions": {p: d.model_dump() for p, d in decisions.items()},
++            "evidence": evidence.model_dump() if evidence else None})
++        self.checkpoint({"suite": suite, "case_id": case_id, "read_diagnostics": issues,
++                         "decisions": {p: d.to_publication_dict() for p, d in decisions.items()},
++                         "elapsed_sec": [trace.latency_direct_sec, trace.latency_rows_sec]})
++
++    def _require_open(self):
++        if self._closed:
++            raise RuntimeError("Archived runs are immutable")
++
+     def __post_init__(self) -> None:
+         self.repo_root = Path(self.repo_root).resolve()
+         if self.drive_mirror is None:
+             env_mirror = os.environ.get("PATRAMGUARD_DRIVE_MIRROR")
+             if env_mirror:
+                 self.drive_mirror = Path(env_mirror)
++        self._git = _git_info(self.repo_root)
++        self._sources = source_hashes(self.repo_root)
+         now = datetime.now(timezone.utc)
+         self.started_at_utc = now.isoformat()
+         self._t0 = time.perf_counter()
+@@ -233,7 +339,9 @@ class RunArchiver:
+         # Never overwrite an existing run directory
+         candidate = base_id
+         suffix = 1
+-        while (runs_root / candidate).exists():
++        while ((runs_root / candidate).exists() or (self.repo_root / "local_traces" / candidate).exists()
++               or (self.drive_mirror and any((self.drive_mirror / parent / candidate).exists()
++                   for parent in ("paper_artifacts/runs", "local_traces")))):
+             candidate = f"{base_id}_{suffix:02d}"
+             suffix += 1
+         self.run_id = candidate
+@@ -241,14 +349,21 @@ class RunArchiver:
+         self.artifacts_dir = self.run_dir / "artifacts"
+         self.artifacts_dir.mkdir(parents=True, exist_ok=False)
+         self.local_trace_dir = self.repo_root / "local_traces" / self.run_id
+-        self.local_trace_dir.mkdir(parents=True, exist_ok=True)
++        self.local_trace_dir.mkdir(parents=True, exist_ok=False)
+         if not self.command:
+-            self.command = " ".join(sys.argv)
++            self.command = shlex.join(sys.orig_argv)
++        if self.drive_mirror:
++            for parent in ("paper_artifacts/runs", "local_traces"):
++                (self.drive_mirror / parent / self.run_id).mkdir(parents=True, exist_ok=False)
+         (self.run_dir / "command.txt").write_text(
+             scrub_secrets(self.command) + "\n", encoding="utf-8"
+         )
+ 
++        if self.drive_mirror:
++            self._sync_to_drive()
++
+     def write_artifact_json(self, rel_name: str, payload: Any) -> Path:
++        self._require_open()
+         path = self.artifacts_dir / rel_name
+         path.parent.mkdir(parents=True, exist_ok=True)
+         text = scrub_secrets(json.dumps(payload, indent=2, sort_keys=True, default=str))
+@@ -256,6 +371,7 @@ class RunArchiver:
+         return path
+ 
+     def copy_into_artifacts(self, src: Path, rel_name: str | None = None) -> Path:
++        self._require_open()
+         dest = self.artifacts_dir / (rel_name or src.name)
+         dest.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copy2(src, dest)
+@@ -263,6 +379,7 @@ class RunArchiver:
+ 
+     def append_local_trace(self, filename: str, record: dict[str, Any]) -> Path:
+         """Append incremental JSONL trace (and mirror to Drive if configured)."""
++        self._require_open()
+         path = self.local_trace_dir / filename
+         line = scrub_secrets(json.dumps(record, default=str)) + "\n"
+         with path.open("a", encoding="utf-8") as f:
+@@ -289,17 +406,29 @@ class RunArchiver:
+         log_milestone: bool = False,
+         inspect_torch: bool = False,
+     ) -> dict[str, Any]:
++        self._require_open()
++        from patramguard.contracts import VERIFIER_VERSION, PARSER_VERSION
++        from patramguard.prompts import all_prompt_hashes
+         finished_at_utc = datetime.now(timezone.utc).isoformat()
+         duration_sec = round(time.perf_counter() - self._t0, 4)
+ 
+-        commit, dirty, diff_text = _git_info(self.repo_root)
+-        if dirty and diff_text:
++        commit, dirty, diff_text = self._git
++        if dirty:
++            # Add new source files as patch hunks. Exclude untracked data and outputs.
++            for name in self._sources:
++                if not name.endswith(".py") or name == "scripts/process_phone_drive.py":
++                    continue
++                if subprocess.run(["git", "ls-files", "--error-unmatch", "--", name], cwd=self.repo_root,
++                                  capture_output=True).returncode == 1:
++                    diff_text += subprocess.run(["git", "diff", "--no-index", "/dev/null", name],
++                                                cwd=self.repo_root, capture_output=True, text=True).stdout
+             (self.run_dir / "git_diff.patch").write_text(
+                 scrub_secrets(diff_text), encoding="utf-8"
+             )
+         (self.run_dir / "console.log").write_text(
+-            scrub_secrets(console_log), encoding="utf-8"
++            scrub_secrets(self._console.getvalue() + console_log), encoding="utf-8"
+         )
++        metrics = {"reader": self.reader, **(metrics or {})}
+         if metrics is not None:
+             (self.run_dir / "metrics.json").write_text(
+                 scrub_secrets(json.dumps(metrics, indent=2, sort_keys=True, default=str)) + "\n",
+@@ -332,12 +461,14 @@ class RunArchiver:
+                 "git_commit": commit,
+                 "git_dirty": dirty,
+                 "seed": self.seed,
+-                "config": config_info or {},
+-                "policies": policies or {},
++                "config": {**self.config_info, **(config_info or {})},
++                "policies": {**self.policies, **(policies or {})},
++                "parser_version": PARSER_VERSION, "verifier_version": VERIFIER_VERSION,
++                "prompt_hashes": all_prompt_hashes(), "source_sha256": self._sources,
+             },
+-            "model_data_provenance": model_info or {},
++            "model_data_provenance": {**self.model_info, **(model_info or {})},
+             "hardware": collect_hardware_telemetry(inspect_torch=inspect_torch),
+-            "cost_latency": cost_latency or {},
++            "cost_latency": {**self.accounting.summary(), **(cost_latency or {})},
+             "output_manifest": output_manifest,
+             "note": scrub_secrets(note),
+         }
+@@ -348,6 +479,7 @@ class RunArchiver:
+             encoding="utf-8",
+         )
+ 
++        self._closed = True
+         # Append compact index record
+         index_path = self.repo_root / "paper_artifacts" / "experiment_index.jsonl"
+         index_path.parent.mkdir(parents=True, exist_ok=True)
+@@ -366,8 +498,10 @@ class RunArchiver:
+             "note": scrub_secrets(note),
+             "path": str(self.run_dir.relative_to(self.repo_root)),
+         }
+-        with index_path.open("a", encoding="utf-8") as f:
+-            f.write(json.dumps(index_entry, sort_keys=True) + "\n")
++        for root in (self.repo_root, self.drive_mirror):
++            if root:
++                with (root / "paper_artifacts/experiment_index.jsonl").open("a", encoding="utf-8") as f:
++                    f.write(json.dumps(index_entry, sort_keys=True) + "\n")
+ 
+         if log_milestone:
+             self._append_experiment_log(meta)
+@@ -396,8 +530,10 @@ class RunArchiver:
+             f"- **Command:** `{meta['code_provenance']['command']}`\n"
+             f"- **Note:** {meta['note'] or '—'}\n\n"
+         )
+-        with log_path.open("a", encoding="utf-8") as f:
+-            f.write(entry)
++        for root in (self.repo_root, self.drive_mirror):
++            if root:
++                with (root / "paper_artifacts/EXPERIMENT_LOG.md").open("a", encoding="utf-8") as f:
++                    f.write(entry)
+ 
+     def _sync_to_drive(self) -> None:
+         if self.drive_mirror is None:
+@@ -405,9 +541,3 @@ class RunArchiver:
+         dest = self.drive_mirror / "paper_artifacts" / "runs" / self.run_id
+         dest.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copytree(self.run_dir, dest, dirs_exist_ok=True)
+-        for name in ("experiment_index.jsonl", "EXPERIMENT_LOG.md"):
+-            src = self.repo_root / "paper_artifacts" / name
+-            if src.exists():
+-                m_dst = self.drive_mirror / "paper_artifacts" / name
+-                m_dst.parent.mkdir(parents=True, exist_ok=True)
+-                shutil.copy2(src, m_dst)
+diff --git a/patramguard/audit.py b/patramguard/audit.py
+index a038ded..66c911a 100644
+--- a/patramguard/audit.py
++++ b/patramguard/audit.py
+@@ -80,6 +80,14 @@ def evaluate_locked_audit(
+             f"got {list(requested_policies)!r} (T44)"
+         )
+ 
++    if not audit_case_records or not policy_hash:
++        raise ValueError("Missing audit cases or policy hash")
++    for field in ("case_id", "base_id"):
++        if len({r.get(field) for r in audit_case_records if r.get(field)}) != len(audit_case_records):
++            raise ValueError(f"Missing or duplicate audit {field}")
++    if any(r["status"] not in ("review", "abstain", "accept") or type(r["correct"]) is not bool
++           for r in audit_case_records):
++        raise ValueError("Invalid audit decision")
+     # Check split leakage (T39)
+     audit_ids = {str(r["case_id"]) for r in audit_case_records} | {
+         str(r["base_id"]) for r in audit_case_records if "base_id" in r
+@@ -103,6 +111,11 @@ def evaluate_locked_audit(
+         "population": population_name,
+         "independence_assumption": independence_assumption,
+         "N": n,
++        "correct_yield": c / n,
++        "technical_failures": sum(r["status"] == "review" and r.get("reason_code") == "TECHNICAL_FAILURE"
++                                  for r in audit_case_records),
++        "silent_errors_per_100": 100 * w / n,
++        "human_followup": (r_cnt + u_cnt) / n,
+         "C": c,
+         "W": w,
+         "A": a,
+diff --git a/patramguard/challenges.py b/patramguard/challenges.py
+index 267d4f5..b95d257 100644
+--- a/patramguard/challenges.py
++++ b/patramguard/challenges.py
+@@ -195,6 +195,8 @@ def generate_role_swap_suite(
+     seed: int = DEFAULT_SEED,
+ ) -> dict[str, Any]:
+     """Generate 40 swapped-label pairs (80 shuffled pages) with pixel-identity verification."""
++    if manifest_path.exists() or (out_dir.exists() and any(out_dir.iterdir())):
++        raise FileExistsError("Choose new role output and manifest paths")
+     out_dir.mkdir(parents=True, exist_ok=True)
+     rng = random.Random(seed + 4040)
+     pairs: list[dict[str, Any]] = []
+@@ -334,6 +336,8 @@ def build_risk_and_audit_split_manifests(
+     counts: dict[str, int] | None = None,
+ ) -> dict[str, Any]:
+     """Create isolated deterministic split specifications for fit (1200), threshold (400), compare (200), audit (500)."""
++    if manifests_dir.exists() and any(manifests_dir.glob("split_*.json")):
++        raise FileExistsError("Choose a new splits directory")
+     manifests_dir.mkdir(parents=True, exist_ok=True)
+     target_counts = counts or {
+         "fit": 1200,
+@@ -347,7 +351,8 @@ def build_risk_and_audit_split_manifests(
+         "compare": COMPARE_LAYOUTS,
+         "audit": AUDIT_LAYOUTS,
+     }
+-    split_seed_offsets = {"fit": 100_000, "threshold": 200_000, "compare": 300_000, "audit": 400_000}
++    split_seed_offsets = {"fit": 1_100_000, "threshold": 1_200_000, "compare": 1_300_000, "audit": 1_400_000}
++    effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
+     case_types = ["ordinary_advance", "signed_roundoff", "tax_inclusive", "previous_balance", "off_box_advance"]
+     # Realistic mixture including valid cases, emphasis distractors, mild blur, and near-miss unsafe cases
+     variant_weights = [
+@@ -363,7 +368,8 @@ def build_risk_and_audit_split_manifests(
+ 
+     for split_name, n_cases in target_counts.items():
+         rng = random.Random(seed + split_seed_offsets[split_name])
+-        layouts = split_layouts[split_name]
++        layouts = [f"v2_{split_name}_{i+1:02d}" for i in range(len(split_layouts[split_name]))]
++        capture_rng = random.Random(seed + split_seed_offsets[split_name] + 50000)
+         recs: list[dict[str, Any]] = []
+         variants_list = [v for v, _ in variant_weights]
+         weights_list = [w for _, w in variant_weights]
+@@ -371,8 +377,8 @@ def build_risk_and_audit_split_manifests(
+             lid = layouts[i % len(layouts)]
+             ct = case_types[i % len(case_types)]
+             var = rng.choices(variants_list, weights=weights_list, k=1)[0]
+-            base_id = f"{split_name}_base_{i + 1:04d}"
+-            case_id = f"{split_name}_{i + 1:04d}"
++            base_id = f"v2_{split_name}_base_{i + 1:04d}"
++            case_id = f"v2_{split_name}_{i + 1:04d}"
+             recs.append(
+                 {
+                     "case_id": case_id,
+@@ -381,6 +387,7 @@ def build_risk_and_audit_split_manifests(
+                     "split": split_name,
+                     "case_type": ct,
+                     "variant": var,
++                    "capture_effect": capture_rng.choice(effects) if var == "capture_distraction" else "none",
+                     "case_seed": seed + split_seed_offsets[split_name] + i,
+                 }
+             )
+@@ -415,21 +422,30 @@ def main(argv: Sequence[str] | None = None) -> int:
+     args = parser.parse_args(argv)
+ 
+     archiver = RunArchiver(stage="splits", tag="challenges", reader="fixture", scientific_status="dev")
++    with archiver:
++        return _generate(args, archiver)
++
++
++def _generate(args, archiver):
++    root = Path("work") / archiver.run_id
++    print(f"New development manifests in {root}")
+     summary: dict[str, Any] = {}
+     if args.make_splits:
+-        summary["splits"] = build_risk_and_audit_split_manifests(Path("data/manifests"), seed=args.seed)
++        summary["splits"] = build_risk_and_audit_split_manifests(root, seed=args.seed)
+     if args.make_role_pairs:
+         summary["roles"] = generate_role_swap_suite(
+-            Path("work/roles"), Path("data/manifests/roles.json"), n_pairs=40, seed=args.seed
++            root / "roles", root / "roles.json", n_pairs=40, seed=args.seed
+         )
+         # Re-verify zero leakage across role pairs and risk splits
+         partitions: dict[str, list[dict[str, Any]]] = {"roles": summary["roles"]["cases"]}
+         for sp in ("fit", "threshold", "compare", "audit"):
+-            p = Path("data/manifests") / f"split_{sp}.json"
++            p = root / f"split_{sp}.json"
+             if p.exists():
+                 partitions[sp] = json.loads(p.read_text(encoding="utf-8"))["cases"]
+         summary["cross_partition_check"] = verify_no_split_leakage(partitions)
+ 
++    for manifest in root.glob("*.json"):
++        archiver.copy_into_artifacts(manifest)
+     archiver.finalize(
+         exit_code=0,
+         run_status="complete",
+diff --git a/patramguard/contracts.py b/patramguard/contracts.py
+index 0d2dc6c..f3231bc 100644
+--- a/patramguard/contracts.py
++++ b/patramguard/contracts.py
+@@ -10,7 +10,8 @@ from PIL.Image import Image
+ from pydantic import BaseModel, ConfigDict, Field, model_validator
+ 
+ CONTRACT_VERSION = "1.0.0"
+-PARSER_VERSION = "1.0.0"
++PARSER_VERSION = "2.0.0"
++VERIFIER_VERSION = "2.0.0"
+ 
+ Task = Literal["invoice_payable", "receipt_total"]
+ Policy = Literal["B0", "B0C", "B1", "B2", "B3", "B4", "B3E", "B3R", "B3ER"]
+@@ -181,6 +182,16 @@ class Decision(BaseModel):
+             self.policy_id = self.policy
+         return self
+ 
++    def to_publication_dict(self) -> dict[str, Any]:
++        """Paper-safe decision. No model strings, amounts or equations, even for approvals."""
++        from patramguard.archive import sha256_json
++
++        return {"task": self.task, "policy": self.policy, "status": self.status,
++                "reason_code": self.reason_code, "role": self.answer.role if self.answer else None,
++                "checks": {"amount_match": self.checks.amount_match, "role_match": self.checks.role_match,
++                           "arithmetic": self.checks.arithmetic},
++                "decision_sha256": sha256_json(self.to_public_dict())}
++
+     def to_public_dict(self) -> dict[str, Any]:
+         """Exact reference API response shape (section 3 of DEVELOPMENT.md)."""
+         return {
+diff --git a/patramguard/data.py b/patramguard/data.py
+index b02c822..d6dee05 100644
+--- a/patramguard/data.py
++++ b/patramguard/data.py
+@@ -36,6 +36,8 @@ class PixelOnlyInput:
+ 
+ def project_pixel_only(record: Mapping[str, Any], task: Task) -> PixelOnlyInput:
+     """Strip ALL non-image columns (labels, fields, emphasized_role, qa, ocr_text, id, entities, boxes)."""
++    if task not in ("receipt_total", "invoice_payable"):
++        raise ValueError("Unsupported task")
+     if "image" not in record:
+         raise ValueError("Benchmark record missing 'image' field")
+     clean = load_sanitized_image(record["image"])
+@@ -74,14 +76,14 @@ def screen_sroie_record(record: Mapping[str, Any]) -> tuple[bool, str | None]:
+         return False, "missing_entities_dict"
+ 
+     total_raw = entities.get("total")
+-    if not total_raw or not str(total_raw).strip():
++    if total_raw is None or not str(total_raw).strip():
+         return False, "missing_reference_total"
+     parsed = parse_money(str(total_raw))
+     if parsed.ambiguous or parsed.magnitude is None:
+-        return False, f"unparseable_reference_total:{total_raw}"
++        return False, "unparseable_reference_total"
+ 
+     # Screen text fields for prohibited personal/medical/ID content
+-    text_blob = " ".join(str(v) for v in entities.values() if v is not None)
++    text_blob = " ".join(str(v) for k, v in record.items() if k != "image" and v is not None)
+     if _PROHIBITED_TEXT_RE.search(text_blob):
+         return False, "prohibited_content_screen"
+     if record.get("image") is None:
+@@ -135,7 +137,7 @@ def load_hyperbots_invoices(revision: str) -> tuple[list[dict[str, Any]], dict[s
+     return records, meta
+ 
+ 
+-def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any]], dict[str, Any]]:
++def load_sroie_receipts(revision: str, n: int = 100, *, pinned_keys: list[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+     """Load and deterministically select 100 eligible receipts from jsdnrs/ICDAR2019-SROIE."""
+     from datasets import load_dataset  # type: ignore  # Lazy import
+ 
+@@ -146,7 +148,7 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
+ 
+     for idx, row in enumerate(ds):
+         key = str(row.get("key") or row.get("id") or row.get("filename") or f"sroie_{idx:04d}")
+-        if key in by_key:
++        if key in by_key or key in exclusions:
+             raise ValueError(f"Duplicate key in SROIE split: {key!r}")
+         ok, reason = screen_sroie_record(row)
+         if not ok:
+@@ -154,7 +156,9 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
+             continue
+         by_key[key] = row
+ 
+-    chosen_keys = select_keys(list(by_key.keys()), n=n)
++    chosen_keys = select_keys(list(by_key), n=n) if pinned_keys is None else pinned_keys
++    if len(chosen_keys) != n or len(set(chosen_keys)) != n or not set(chosen_keys) <= by_key.keys():
++        raise ValueError("Pinned SROIE cohort missing or ineligible. Never substitute another receipt.")
+     records: list[dict[str, Any]] = []
+     for key in chosen_keys:
+         row = by_key[key]
+@@ -186,8 +190,8 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
+         "eligible_count": len(by_key),
+         "selected_count": len(records),
+         "excluded_count": len(exclusions),
+-        "exclusions": exclusions,
++        "exclusion_counts": {reason: list(exclusions.values()).count(reason) for reason in sorted(set(exclusions.values()))},
+         "selected_keys": chosen_keys,
+-        "selection_rule": "sha256('patramguard-v1|' + key) ascending, top 100",
++        "selection_rule": "pinned cohort" if pinned_keys is not None else "sha256('patramguard-v1|' + key) ascending, top 100",
+     }
+     return records, meta
+diff --git a/patramguard/freeze.py b/patramguard/freeze.py
+index 3edecde..cd0fb26 100644
+--- a/patramguard/freeze.py
++++ b/patramguard/freeze.py
+@@ -11,7 +11,8 @@ from pathlib import Path
+ from typing import Any, Sequence
+ 
+ from patramguard.archive import sha256_file, sha256_json
+-from patramguard.contracts import CONTRACT_VERSION, PARSER_VERSION
++from patramguard.contracts import CONTRACT_VERSION, PARSER_VERSION, VERIFIER_VERSION
++from patramguard.integrity import put_new, reader_config, runtime_hashes, validate_frozen, validate_partitions
+ from patramguard.prompts import all_prompt_hashes
+ 
+ SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+@@ -48,11 +49,41 @@ def validate_for_freeze(dev_cfg: dict[str, Any]) -> list[str]:
+     if photo_status not in ("pending", "audited"):
+         errors.append("photos.status must be explicitly 'pending' or 'audited'")
+ 
++    for ds, name in (("hyperbots", "hyperbots-inc/synthetic-invoice-totals"),
++                     ("sroie", "jsdnrs/ICDAR2019-SROIE")):
++        info = datasets.get(ds, {})
++        if info.get("name") != name or info.get("split") != "test":
++            errors.append(f"Unsupported {ds} dataset or split")
++    required = {"fit", "threshold", "compare", "audit", "roles", "receipt_keys"}
++    if photo_status == "audited":
++        required.add("photos")
++    if not required.issubset(dev_cfg.get("manifests", {})):
++        errors.append("Required manifests are missing")
++    base = dev_cfg.get("enabled_base_policies", [])
++    ext = dev_cfg.get("enabled_advanced_policies", [])
++    if (not set(base) <= {"B0", "B1", "B2", "B3", "B4"} or "B3" not in base
++            or not set(ext) <= {"B3E", "B3R", "B3ER"} or len(set(base + ext)) != len(base + ext)
++            or dev_cfg.get("selected_policy") not in base + ext):
++        errors.append("Inconsistent policy set")
++    if any(p in ext for p in ("B3R", "B3ER")) and (
++            not dev_cfg.get("risk_model_path") or dev_cfg.get("risk_threshold") is None
++            or not dev_cfg.get("b3r", {}).get("enabled")):
++        errors.append("Risk extension requires a trained model and threshold")
++    if any(p in ext for p in ("B3E", "B3ER")) and (
++            not dev_cfg.get("b3e", {}).get("enabled") or dev_cfg["b3e"]["method"] not in ("boxes", "ids")):
++        errors.append("Evidence extension requires a qualified localisation method")
+     return errors
+ 
+ 
+-def freeze_config(dev_path: Path, out_path: Path) -> dict[str, Any]:
++def freeze_config(dev_path: Path, out_path: Path, *, public: bool = False) -> dict[str, Any]:
+     dev_cfg = json.loads(dev_path.read_text(encoding="utf-8"))
++    if out_path.exists():
++        raise FileExistsError("Freeze requires a new path")
++    if dev_cfg.get("frozen"):
++        raise ValueError("Use an unfrozen development config")
++    if public:
++        dev_cfg["photos"] = {"status": "pending"}
++        dev_cfg["manifests"].pop("photos", None)
+     errors = validate_for_freeze(dev_cfg)
+     if errors:
+         raise ValueError("Cannot freeze configuration:\n- " + "\n- ".join(errors))
+@@ -63,18 +94,25 @@ def freeze_config(dev_path: Path, out_path: Path) -> dict[str, Any]:
+     frozen["contract_version"] = CONTRACT_VERSION
+     frozen["parser_version"] = PARSER_VERSION
+     frozen["prompt_hashes"] = all_prompt_hashes()
++    frozen["verifier_version"] = VERIFIER_VERSION
++    frozen["runtime_hashes"] = runtime_hashes()
++    reader_config(frozen)
++    if frozen.get("risk_model_path"):
++        frozen["risk_model_sha256"] = sha256_file(Path(frozen["risk_model_path"]))
+ 
+-    # Record checksums of referenced manifest files if present
++    # Every declared input must exist before writing any output.
+     manifest_hashes: dict[str, str] = {}
+     for k, v in frozen.get("manifests", {}).items():
+         p = Path(v)
+-        if p.exists() and p.is_file():
+-            manifest_hashes[k] = sha256_file(p)
++        if not p.is_file():
++            raise ValueError(f"Missing manifest: {k}")
++        manifest_hashes[k] = sha256_file(p)
+     frozen["manifest_hashes"] = manifest_hashes
+     frozen["policy_hash"] = sha256_json(frozen)
+ 
+-    out_path.parent.mkdir(parents=True, exist_ok=True)
+-    out_path.write_text(json.dumps(frozen, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++    validate_frozen(frozen)
++    validate_partitions(frozen)
++    put_new(out_path, frozen)
+     return frozen
+ 
+ 
+@@ -82,9 +120,10 @@ def main(argv: Sequence[str] | None = None) -> int:
+     parser = argparse.ArgumentParser(description="Freeze config/dev.json into config/frozen.json")
+     parser.add_argument("--config", required=True)
+     parser.add_argument("--out", required=True)
++    parser.add_argument("--public", action="store_true", help="Explicit 620-request profile without photos")
+     args = parser.parse_args(argv)
+     try:
+-        frozen = freeze_config(Path(args.config), Path(args.out))
++        frozen = freeze_config(Path(args.config), Path(args.out), public=args.public)
+     except Exception as exc:
+         print(f"Freeze failed: {exc}", file=sys.stderr)
+         return 2
+diff --git a/patramguard/money.py b/patramguard/money.py
+index 399b6ac..08c8555 100644
+--- a/patramguard/money.py
++++ b/patramguard/money.py
+@@ -20,7 +20,7 @@ _AMBIGUOUS_UNIT_RE = re.compile(
+ # Currency tokens (order: longer/more specific first)
+ _CURRENCY_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
+     (re.compile(r"₹"), "₹", "INR"),
+-    (re.compile(r"\bINR\b", re.IGNORECASE), "INR", "INR"),
++    (re.compile(r"\bINR(?=\b|\d)", re.IGNORECASE), "INR", "INR"),
+     (re.compile(r"\bRs\.?", re.IGNORECASE), "Rs.", "INR"),
+     (re.compile(r"€"), "€", "EUR"),
+     (re.compile(r"\bEUR\b", re.IGNORECASE), "EUR", "EUR"),
+@@ -32,7 +32,7 @@ _CURRENCY_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
+     (re.compile(r"\bAUD\b", re.IGNORECASE), "AUD", "AUD"),
+     (re.compile(r"\bSGD\b", re.IGNORECASE), "SGD", "SGD"),
+     (re.compile(r"\bMYR\b", re.IGNORECASE), "MYR", "MYR"),
+-    (re.compile(r"\bRM\b", re.IGNORECASE), "RM", "MYR"),
++    (re.compile(r"\bRM(?=\b|\d)", re.IGNORECASE), "RM", "MYR"),
+     (re.compile(r"\bAED\b", re.IGNORECASE), "AED", "AED"),
+     (re.compile(r"\bJPY\b", re.IGNORECASE), "JPY", "JPY"),
+     (re.compile(r"¥"), "¥", "JPY_OR_CNY"),
+@@ -110,6 +110,12 @@ def _detect_currency(text: str) -> tuple[str | None, str | None, str, str | None
+     return None, None, remaining, None
+ 
+ 
++def currency_family(mark: str) -> str | None:
++    """Only accept one recognized, standalone currency mark, never arbitrary text."""
++    return next((family for pattern, _, family in _CURRENCY_PATTERNS
++                 if pattern.fullmatch(mark.strip())), None)
++
++
+ def _valid_int_part(int_part: str, sep: str) -> bool:
+     if _PLAIN_INT_RE.fullmatch(int_part):
+         return True
+@@ -235,14 +241,22 @@ def parse_money(
+         has_plus = True
+         s = s[1:].strip()
+ 
+-    if s.endswith("-"):
++    # A terminal /- denotes whole rupees, not an accounting minus.
++    if s.endswith("/-") and curr_fam in (None, "INR"):
++        s = s[:-2].rstrip()
++    elif s.endswith("-"):
+         has_minus = True
+         s = s[:-1].strip()
+ 
+-    # Strip trailing "/-" (common Indian invoice notation: ₹11,800/-)
+-    s = re.sub(r"/-$", "", s).strip()
+-    # Strip spaces used as thousands separators only if cleanly separated? No, keep spaces strict unless between sign and digits.
+-    s = re.sub(r"\s+", "", s)
++    if has_plus and (has_minus or is_paren or has_less):
++        return _ambig(raw_text, curr_mark, curr_fam, has_minus, has_plus, is_paren, has_less,
++                      "Conflicting signs")
++    # Never concatenate separate amounts or accept an embedded currency token.
++    if re.fullmatch(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?", s) and not curr_mark:
++        s = re.sub(r"\s+", "", s)
++    if len(s) > 24:
++        return _ambig(raw_text, curr_mark, curr_fam, has_minus, has_plus, is_paren, has_less,
++                      "Amount exceeds supported precision")
+ 
+     if not s or not re.fullmatch(r"[\d.,]+", s):
+         return ParsedMoney(
+diff --git a/patramguard/pipeline.py b/patramguard/pipeline.py
+index 1fd782a..710e1f7 100644
+--- a/patramguard/pipeline.py
++++ b/patramguard/pipeline.py
+@@ -46,6 +46,8 @@ class BaseReadTrace:
+     retries_rows: int = 0
+     raw_calls: int = 0
+     token_stats: dict[str, Any] = field(default_factory=dict)
++    stage_wall_sec: dict[str, float] = field(default_factory=dict)
++    logprobs: dict[str, list[float] | None] = field(default_factory=dict)
+ 
+ 
+ def _call_with_one_retry(fn: Any, *args: Any, **kwargs: Any) -> tuple[str | None, float, int, str | None]:
+@@ -93,7 +95,10 @@ def run_base_reads(
+     if direct_read.state == "found" and direct_read.value_text and hasattr(reader, "align_last_direct_substring"):
+         reader.align_last_direct_substring(direct_read.value_text)
+     last_cm = getattr(reader, "last_call_metrics", None)
+-    if last_cm is not None:
++    logprobs = {"direct": getattr(reader, "_last_gen_token_lps", None) if not err_a else None}
++    if last_cm is not None and not err_a:
++        if last_cm.truncated:
++            direct_read.parse_error = "Truncated Pass A"
+         token_stats["direct"] = {
+             "input_tokens": last_cm.input_tokens,
+             "output_tokens": last_cm.output_tokens,
+@@ -120,7 +125,10 @@ def run_base_reads(
+         else:
+             row_read = parse_rows_response(raw_b, fmt=rows_format)
+         last_cm_b = getattr(reader, "last_call_metrics", None)
+-        if last_cm_b is not None:
++        if last_cm_b is not None and not err_b:
++            logprobs["rows"] = getattr(reader, "_last_gen_token_lps", None)
++            if last_cm_b.truncated:
++                row_read.parse_error = "Truncated Pass B"
+             token_stats["rows"] = {
+                 "input_tokens": last_cm_b.input_tokens,
+                 "output_tokens": last_cm_b.output_tokens,
+@@ -149,7 +157,7 @@ def run_base_reads(
+         retries_direct=ret_a,
+         retries_rows=ret_b,
+         raw_calls=raw_calls,
+-        token_stats=token_stats,
++        token_stats=token_stats, logprobs=logprobs,
+     )
+ 
+ 
+@@ -210,6 +218,7 @@ def run_base_reads_batch(
+ 
+         group_imgs = [clean_imgs[i] for i in idxs]
+         try:
++            previous_fallbacks = getattr(reader, "batch_fallbacks", 0)
+             a_items = reader.direct_batch(group_imgs, task)  # type: ignore[attr-defined]
+             b_items = reader.rows_batch(group_imgs, task) if need_rows else [None] * len(idxs)  # type: ignore[attr-defined]
+             if len(a_items) != len(idxs) or len(b_items) != len(idxs):
+@@ -225,6 +234,7 @@ def run_base_reads_batch(
+                     rows_format=rows_format,
+                     need_rows=need_rows,
+                 )
++                traces[i].token_stats["batch_fallback"] = True
+             continue
+ 
+         for pos, orig_idx in enumerate(idxs):
+@@ -241,9 +251,12 @@ def run_base_reads_batch(
+             ):
+                 reader.align_item_substring(item_a, direct_read.value_text)  # type: ignore[attr-defined]
+ 
++            if cm_a.truncated:
++                direct_read.parse_error = "Truncated Pass A"
+             batch_sz = int(getattr(cm_a, "batch_size", len(idxs)))
+             token_stats: dict[str, Any] = {
+                 "batch_size": batch_sz,
++                "batch_fallback": getattr(reader, "batch_fallbacks", 0) > previous_fallbacks,
+                 "latency_mode": "batch_amortized" if batch_sz > 1 else "single_request",
+                 "direct": {
+                     "input_tokens": cm_a.input_tokens,
+@@ -266,6 +279,8 @@ def run_base_reads_batch(
+                 cm_b = item_b.metrics
+                 lat_b = float(cm_b.latency_sec)
+                 row_read = parse_rows_response(raw_b, fmt=rows_format)
++                if cm_b.truncated:
++                    row_read.parse_error = "Truncated Pass B"
+                 raw_calls += 1
+                 token_stats["rows"] = {
+                     "input_tokens": cm_b.input_tokens,
+@@ -295,8 +310,12 @@ def run_base_reads_batch(
+                 retries_rows=0,
+                 raw_calls=raw_calls,
+                 token_stats=token_stats,
++                logprobs={"direct": getattr(item_a, "gen_token_lps", None),
++                          "rows": getattr(b_items[pos], "gen_token_lps", None)},
+             )
+ 
++    if any(t is None for t in traces):
++        raise RuntimeError("Incomplete batch")
+     return [t for t in traces if t is not None]
+ 
+ 
+@@ -328,6 +347,18 @@ def evaluate_policies_for_image(
+         need_rows=need_rows,
+     )
+ 
++    if existing_trace is not None:
++        expected = sha256_json({"image_hash": image_sha256(clean_img), "task": task,
++                                "direct": trace.direct.model_dump(),
++                                "rows": trace.rows.model_dump() if trace.rows is not None else None})
++        if (trace.task != task or trace.image_hash != image_sha256(clean_img)
++                or trace.trace_hash != expected or (need_rows and trace.rows is None)
++                or trace.direct.raw_format not in (direct_format, "native_refusal")
++                or (trace.rows and trace.rows.raw_format != rows_format)):
++            raise ValueError("Cached trace does not match current pixels, task, formats or parsed reads")
++    if not policies or len(set(policies)) != len(policies):
++        raise ValueError("Expected unique policies")
++    start = time.perf_counter()
+     decisions: dict[Policy, Decision] = {}
+     base_pols = [p for p in policies if p in ("B0", "B0C", "B1", "B2", "B3", "B4")]
+     ext_pols = [p for p in policies if p in ("B3E", "B3R", "B3ER")]
+@@ -359,6 +390,7 @@ def evaluate_policies_for_image(
+         ).model_copy(update={"trace_hash": trace.trace_hash})
+         decisions[p] = dec
+ 
++    trace.stage_wall_sec = {"Verifier": time.perf_counter() - start}
+     ev_res: EvidenceResult | None = None
+     risk_res: RiskResult | None = None
+ 
+@@ -366,9 +398,11 @@ def evaluate_policies_for_image(
+         # Compute risk score on B3-accepted invoices (zero model calls)
+         if any(p in ("B3R", "B3ER") for p in ext_pols):
+             if b3_dec.status == "accept" and risk_scorer is not None:
++                start = time.perf_counter()
+                 risk_res = risk_scorer.score_case(
+                     clean_img, trace.direct, trace.rows, b3_dec, trace.token_stats
+                 )
++                trace.stage_wall_sec["Risk Scorer"] = time.perf_counter() - start
+             elif b3_dec.status == "accept":
+                 risk_res = RiskResult(
+                     task=task,
+@@ -410,4 +444,6 @@ def evaluate_policies_for_image(
+             )
+             decisions[p] = extend(b3_dec, p, ev_res, risk_res, spec)
+ 
++    if set(decisions) != set(policies):
++        raise ValueError("Missing policy decisions for this task")
+     return decisions, trace, ev_res, risk_res
+diff --git a/patramguard/readers/image_io.py b/patramguard/readers/image_io.py
+index ae1aea9..0555655 100644
+--- a/patramguard/readers/image_io.py
++++ b/patramguard/readers/image_io.py
+@@ -19,10 +19,14 @@ class ImageValidationError(ValueError):
+ 
+ def sanitize_pil_image(img: Image.Image, max_side: int | None = None) -> Image.Image:
+     """Apply EXIF orientation, convert to plain RGB, and strip ALL metadata."""
+-    oriented = ImageOps.exif_transpose(img)
+-    w, h = oriented.size
++    w, h = img.size
+     if w <= 0 or h <= 0 or (w * h) > MAX_DECODED_PIXELS:
+         raise ImageValidationError(f"Decoded image dimensions out of bounds: {w}x{h}")
++    if getattr(img, "n_frames", 1) != 1:
++        raise ImageValidationError("Only a single still image is supported")
++    if max_side is not None and max_side < 1:
++        raise ImageValidationError("max_side must be positive")
++    oriented = ImageOps.exif_transpose(img)
+     rgb = oriented.convert("RGB")
+     if max_side is not None and max(rgb.size) > max_side:
+         scale = max_side / float(max(rgb.size))
+@@ -60,7 +64,6 @@ def load_sanitized_image(
+             fmt = (img.format or "").upper()
+             if fmt and fmt not in ALLOWED_FORMATS:
+                 raise ImageValidationError(f"Unsupported image format: {fmt}")
+-            img.load()
+             return sanitize_pil_image(img, max_side=max_side)
+     except ImageValidationError:
+         raise
+diff --git a/patramguard/readers/patram.py b/patramguard/readers/patram.py
+index 17076a7..abf6864 100644
+--- a/patramguard/readers/patram.py
++++ b/patramguard/readers/patram.py
+@@ -64,6 +64,8 @@ class PatramReader:
+     reader_kind = "patram"
+ 
+     def __init__(self, config: PatramConfig) -> None:
++        self.generation_attempts = 0
++        self.batch_fallbacks = 0
+         self.config = config
+         if not SHA40_RE.fullmatch(config.revision or ""):
+             raise ValueError(
+@@ -176,6 +178,7 @@ class PatramReader:
+             "return_dict_in_generate": True,
+             "output_scores": bool(collect_scores and self.config.collect_token_scores),
+         }
++        self.generation_attempts += 1
+         with torch.inference_mode():
+             outputs = self.model.generate(**inputs, **gen_kwargs)
+         elapsed = time.perf_counter() - t0
+@@ -183,7 +186,8 @@ class PatramReader:
+         sequences = outputs.sequences
+         gen_ids = sequences[:, input_len:]
+         output_len = int(gen_ids.shape[-1])
+-        truncated = output_len >= max_new_tokens
++        truncated = (output_len >= max_new_tokens and
++                     int(gen_ids[0, -1].item()) not in self._eos_and_pad_ids()[0])
+ 
+         # Official examples/hf_examples.py post-processing
+         if hasattr(self.processor, "post_process_image_text_to_text"):
+@@ -380,6 +384,7 @@ class PatramReader:
+                 "return_dict_in_generate": True,
+                 "output_scores": want_scores,
+             }
++            self.generation_attempts += 1
+             with torch.inference_mode():
+                 outputs = self.model.generate(**inputs, **gen_kwargs)
+             elapsed = time.perf_counter() - t0
+@@ -452,10 +457,11 @@ class PatramReader:
+             return items
+         except Exception as exc:
+             print(
+-                f"[PatramReader] Batch {stage} (batch_size={batch_n}) failed ({type(exc).__name__}: {exc}); "
++                f"[PatramReader] Batch {stage} (batch_size={batch_n}) failed ({type(exc).__name__}); "
+                 "falling back to sequential single-image calls for this chunk.",
+                 flush=True,
+             )
++            self.batch_fallbacks += 1
+             torch.cuda.empty_cache()
+             fallback_items: list[BatchCallItem] = []
+             for img in clean_imgs:
+diff --git a/patramguard/roles.py b/patramguard/roles.py
+index f486900..59c3e1a 100644
+--- a/patramguard/roles.py
++++ b/patramguard/roles.py
+@@ -60,7 +60,7 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
+     (
+         "cash_tendered",
+         [
+-            re.compile(r"\b(?:cash\s+tendered|amount\s+tendered|tendered|cash\s+received|cash\s+paid|cash)\b"),
++            re.compile(r"\b(?:cash\s+tendered|amount\s+tendered|tendered|cash\s+received|cash\s+paid|cash(?!\s+discount\b))\b"),
+         ],
+     ),
+     (
+@@ -73,7 +73,7 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
+     (
+         "subtotal",
+         [
+-            re.compile(r"\b(?:sub\s*-?\s*total|taxable\s+(?:value|amount|total)|assessable\s+value|net\s+value|base\s+(?:amount|charge|price|total)|total\s+before\s+tax|amount\s+before\s+tax|gross\s+before\s+tax|merchandise\s+total|item(?:s)?\s+total|bill\s+amount|net\s+charge|charges?)\b"),
++            re.compile(r"\b(?:sub\s*-?\s*total|taxable\s+(?:value|amount|total)|assessable\s+value|net\s+value|base\s+(?:amount|charge|price|total)|total\s+before\s+tax|amount\s+before\s+tax|gross\s+before\s+tax|merchandise\s+total|item(?:s)?\s+total|bill\s+amount|net\s+charge|^charges?$)\b"),
+         ],
+     ),
+     # 3. Previous / carried balance — MUST precede balance_due
+@@ -117,7 +117,7 @@ _PHRASE_RULES: list[tuple[RowRole, list[re.Pattern[str]]]] = [
+     (
+         "invoice_total",
+         [
+-            re.compile(r"\b(?:invoice\s+total|grand\s+total|bill\s+total|final\s+(?:invoice\s+)?(?:total|price|amount)|gross\s+(?:invoice\s+)?(?:total|amount)|total\s+invoice(?:\s+(?:value|amount))?|sale\s+total|receipt\s+total|total\s+amount(?:\s*\(?incl\.?\s*(?:of\s+)?(?:gst|tax|vat)\)?)?|total\s+payable|net\s+total|total\s*\(?(?:incl|inclusive)\.?(?:\s+of)?\s*(?:gst|tax|vat|all\s+taxes)?\)?)\b"),
++            re.compile(r"\b(?:invoice\s+total|grand\s+total|bill\s+total|final\s+(?:invoice\s+)?(?:total|price|amount)|gross\s+(?:invoice\s+)?(?:total|amount)|total\s+invoice(?:\s+(?:value|amount))?|sale\s+total|receipt\s+total|total\s+amount(?!\s+due\b)(?:\s*\(?incl\.?\s*(?:of\s+)?(?:gst|tax|vat)\)?)?|total\s+payable|net\s+total|total\s*\(?(?:incl|inclusive)\.?(?:\s+of)?\s*(?:gst|tax|vat|all\s+taxes)?\)?)\b"),
+         ],
+     ),
+     # 9. Tax components (CGST, SGST, UTGST, CESS) — separate from combined tax_total (T09)
+diff --git a/patramguard/stress.py b/patramguard/stress.py
+index 8052fd9..f6b2ff6 100644
+--- a/patramguard/stress.py
++++ b/patramguard/stress.py
+@@ -155,6 +155,13 @@ def _theme_for_layout(layout_id: str) -> LayoutTheme:
+         "right_card",
+     ]
+     borders: list[Literal["box", "rules", "double"]] = ["box", "rules", "double"]
++    if layout_id.startswith("v2_"):
++        # New splits hold out the entire summary placement per partition.
++        _, partition, index = layout_id.split("_")
++        n = int(index) - 1
++        return LayoutTheme(layout_id, fonts[n % 3], accents[n], bgs[n],
++                           positions[("fit", "threshold", "compare", "audit").index(partition)],
++                           borders[(n // 3) % 3])
+     return LayoutTheme(
+         layout_id=layout_id,
+         font_family=fonts[idx % len(fonts)],
+@@ -280,7 +287,10 @@ def render_invoice(
+     sy1 = y
+     sy2 = sy1 + box_h
+ 
+-    if theme.border_style == "box":
++    if theme.border_style == "double" and spec.layout_id.startswith("v2_"):
++        for inset in (0, 6):
++            draw.rectangle([sx1+inset, sy1+inset, sx2-inset, sy2-inset], outline=theme.accent_rgb, width=2)
++    elif theme.border_style == "box":
+         draw.rectangle([sx1, sy1, sx2, sy2], fill=(250, 251, 253), outline=theme.accent_rgb, width=2)
+     else:
+         draw.line([(sx1, sy1), (sx2, sy1)], fill=theme.accent_rgb, width=3)
+diff --git a/patramguard/verify.py b/patramguard/verify.py
+index ca86e45..2a64f5d 100644
+--- a/patramguard/verify.py
++++ b/patramguard/verify.py
+@@ -23,7 +23,7 @@ from patramguard.contracts import (
+ )
+ from patramguard.money import (
+     ParsedMoney,
+-    detect_currency_conflict,
++    currency_family,
+     format_decimal,
+     infer_page_convention,
+     parse_money,
+@@ -130,7 +130,10 @@ def _decide_b0(task: Task, direct: DirectRead, policy: Policy = "B0") -> Decisio
+             next_action=NEXT_ACTION_REVIEW,
+         )
+     parsed = parse_money(direct.value_text)
+-    if parsed.ambiguous or parsed.value is None or parsed.magnitude is None:
++    explicit = currency_family(direct.currency_mark) if direct.currency_mark else None
++    bad_currency = bool(direct.currency_mark and
++                        (not explicit or parsed.currency_family not in (None, explicit)))
++    if bad_currency or parsed.ambiguous or parsed.value is None or parsed.magnitude is None:
+         return Decision(
+             task=task,
+             policy=policy,
+@@ -279,8 +282,15 @@ def _analyze_rows(
+         else:
+             relevant_parsed.append(direct_parsed)
+ 
+-    curr_conflict, curr_fams = detect_currency_conflict(relevant_parsed)
+-    if curr_conflict:
++    families = {p.currency_family for p in relevant_parsed if p.currency_family}
++    if direct.currency_mark:
++        family = currency_family(direct.currency_mark)
++        if family is None:
++            format_issues.append("Unknown Pass A currency mark")
++        else:
++            families.add(family)
++    curr_fams = sorted(families)
++    if len(curr_fams) > 1:
+         format_issues.append(f"Incompatible currencies on page: {curr_fams}")
+ 
+     return analyzed, direct_parsed, bool(format_issues), format_issues, curr_fams
+@@ -295,6 +305,24 @@ def _evaluate_equations(
+     """Evaluate all applicable visible financial equations in exact Decimal arithmetic."""
+     obs: dict[str, Any] = {}
+ 
++    # A duplicated operand cannot be silently counted twice. Payment and
++    # discount magnitudes are deductions even when already printed negative.
++    seen_operands: set[tuple[str, str]] = set()
++    for row in analyzed:
++        role = row.classified.role
++        if role in ("other", "future_deposit_request", "ambiguous_adjustment"):
++            continue
++        if row.parsed and row.parsed.is_explicitly_negative and role not in (
++            "discount", "payment", "advance", "credit", "rounding",
++        ):
++            return "incomplete", None, {"unsupported_negative_operand": role}
++        if role in ("invoice_total", "balance_due"):
++            continue
++        key = (role, row.classified.normalized if role in ("tax_component", "shipping") else "")
++        if key in seen_operands:
++            return "incomplete", None, {"duplicate_operand": role}
++        seen_operands.add(key)
++
+     if task == "receipt_total":
+         cash_rows = [r for r in analyzed if r.classified.role == "cash_tendered"]
+         change_rows = [r for r in analyzed if r.classified.role == "change"]
+@@ -329,6 +357,17 @@ def _evaluate_equations(
+     tax_comps = [r for r in analyzed if r.classified.role == "tax_component"]
+     roundings = [r for r in analyzed if r.classified.role == "rounding"]
+ 
++    if not requires_balance and not inv_totals and target_row is not None:
++        # Unadjusted “Amount Due” can be the printed gross result. A bare
++        # residual balance, without its gross or adjustment, is unresolved.
++        if "balance" in target_row.classified.normalized:
++            return "incomplete", None, {"unresolved_balance": True}
++        inv_totals = [target_row]
++        if not subtotals:
++            return "incomplete", None, {"unresolved_due": True}
++    if any(not r.legible or not r.parsed for r in inv_totals):
++        return "incomplete", None, {"unreadable_gross": True}
++
+     eq_a_status: CheckStatus = "not_applicable"
+     eq_a_str: str | None = None
+ 
+@@ -543,7 +582,9 @@ def _decide_b1(task: Task, direct: DirectRead, rows: RowRead | None) -> Decision
+             next_action=NEXT_ACTION_REVIEW,
+         )
+     analyzed, direct_parsed, _, _, _ = _analyze_rows(direct, rows)
+-    assert direct_parsed is not None and direct_parsed.magnitude is not None
++    if not direct_parsed or direct_parsed.magnitude is None:
++        return b0.model_copy(update={"status": "review", "answer": None,
++                                     "reason_code": "AMBIGUOUS_FORMAT", "next_action": NEXT_ACTION_REVIEW})
+     legible_amounts = {
+         r.parsed.magnitude
+         for r in analyzed
+@@ -759,6 +800,17 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
+         task, direct, direct_parsed, requires_balance
+     )
+ 
++    # A competing gross result remains unsafe even with one agreed net.
++    # Never pick the last readable operand to make an equation pass.
++    for role in ("invoice_total", "balance_due"):
++        values = {r.parsed.value for r in analyzed if r.classified.role == role
++                  and r.parsed and r.parsed.value is not None}
++        if len(values) > 1:
++            return Decision(task=task, policy=policy, status="review", answer=None,
++                            evidence=evidence, checks=Checks(arithmetic="incomplete",
++                            observed={"competing_role": role, "competing_values": sorted(map(str, values))}),
++                            reason_code="MULTIPLE_CANDIDATES", next_action=NEXT_ACTION_REVIEW)
++
+     # Compute equation status early so observed checks are ALWAYS preserved
+     primary_b_target = legible_b[-1] if legible_b else None
+     arith_status, equation_str, eq_obs = _evaluate_equations(
+@@ -1003,7 +1055,7 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
+         )
+ 
+     # Order 8: Target is visible & agreed, but necessary supporting inputs are unreadable/incomplete/cropped (T15)
+-    if arith_status == "incomplete" or rows.summary_cut_off:
++    if arith_status == "incomplete" or rows.summary_cut_off or unreadable_b:
+         return Decision(
+             task=task,
+             policy=policy,
+@@ -1024,7 +1076,7 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
+     # Order 9: One printed target, matching role and amount, all applicable checks pass -> accept
+     chosen_row = matching_amount_rows[-1]
+     if task == "invoice_payable":
+-        if requires_balance or chosen_row.classified.role == "balance_due":
++        if requires_balance:
+             ans_role = "balance_due"
+             reason_code = "VERIFIED_BALANCE"
+         else:
+@@ -1034,10 +1086,8 @@ def _decide_b3(task: Task, direct: DirectRead, rows: RowRead | None, policy: Pol
+         ans_role = "sale_total"
+         reason_code = "VERIFIED_TOTAL"
+ 
+-    # Prefer direct.role when it agrees cleanly with unadjusted total/balance
+-    if task == "invoice_payable" and not requires_balance and direct.role in ("balance_due", "total"):
+-        ans_role = direct.role
+-        reason_code = "VERIFIED_BALANCE" if ans_role == "balance_due" else "VERIFIED_TOTAL"
++    observed["printed_row_role"] = chosen_row.classified.role
++    observed["direct_role"] = direct.role
+ 
+     return Decision(
+         task=task,
+diff --git a/patramguard/integrity.py b/patramguard/integrity.py
+new file mode 100644
+index 0000000..5d3f5f3
+--- /dev/null
++++ b/patramguard/integrity.py
+@@ -0,0 +1,142 @@
++"""Integrity checks that run before inference, training or result comparison."""
++from __future__ import annotations
++
++import json
++import os
++from pathlib import Path
++
++from patramguard.archive import sha256_file, sha256_json
++from patramguard.contracts import CONTRACT_VERSION, PARSER_VERSION, VERIFIER_VERSION
++from patramguard.prompts import all_prompt_hashes
++from patramguard.readers.patram import MODEL_ID_DEFAULT, PatramConfig, SHA40_RE
++
++COUNTS = {"invoices": 100, "invoices_blur": 100, "receipts": 100, "stress": 240, "roles": 80}
++SPLITS = {"fit": 1200, "threshold": 400, "compare": 200, "audit": 500}
++
++
++def put_new(path: Path, payload):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    with path.open("x", encoding="utf-8") as f:
++        json.dump(payload, f, indent=2, sort_keys=True)
++        f.write("\n")
++
++
++def reader_config(cfg: dict, *, direct_format="json", rows_format="json"):
++    model, pilot = cfg.get("model", {}), cfg.get("pilot", {})
++    rev = os.environ.get("PATRAM_REVISION") or model.get("revision", "")
++    if model.get("revision", rev) != rev or not SHA40_RE.fullmatch(rev):
++        raise ValueError("Missing or conflicting pinned Patram revision")
++    if (model.get("model_id", MODEL_ID_DEFAULT) != MODEL_ID_DEFAULT
++            or model.get("dtype", "bfloat16") != "bfloat16" or model.get("do_sample", False) is not False):
++        raise ValueError("Only the pinned greedy BF16 Patram reader is supported")
++    sizes = {k: model.get(k, v) for k, v in (
++        ("max_image_side", 1600), ("max_new_tokens_direct", 256),
++        ("max_new_tokens_rows", 1024), ("max_new_tokens_probe", 512))}
++    if any(type(n) is not int or n < 1 for n in sizes.values()):
++        raise ValueError("Invalid preprocessing or decoding limits")
++    direct = pilot.get("selected_direct_format", direct_format)
++    rows = pilot.get("selected_rows_format", rows_format)
++    if direct not in ("json", "plain") or rows not in ("json", "table"):
++        raise ValueError("Unknown prompt format")
++    return PatramConfig(revision=rev, direct_format=direct, rows_format=rows, **sizes)
++
++
++def runtime_hashes():
++    root = Path(__file__).resolve().parent
++    return {str(p.relative_to(root.parent)): sha256_file(p)
++            for p in sorted([*root.rglob("*.py"), *root.glob("assets/fonts/*.ttf"), root.parent / "evaluate.py"])
++            if p.is_file()}
++
++
++def validate_frozen(cfg: dict):
++    from patramguard.freeze import validate_for_freeze
++
++    if not cfg.get("frozen") or validate_for_freeze(cfg):
++        raise ValueError("A complete frozen config is required")
++    if cfg.get("policy_hash") != sha256_json({k: v for k, v in cfg.items() if k != "policy_hash"}):
++        raise ValueError("Frozen policy hash mismatch")
++    if (cfg.get("parser_version"), cfg.get("verifier_version"), cfg.get("contract_version")) != (
++            PARSER_VERSION, VERIFIER_VERSION, CONTRACT_VERSION):
++        raise ValueError("Historical policy. Use its original source or freeze a separate v2 config.")
++    if cfg.get("prompt_hashes") != all_prompt_hashes() or cfg.get("runtime_hashes") != runtime_hashes():
++        raise ValueError("Prompt, source or font hash mismatch")
++    paths = cfg["manifests"]
++    if set(paths) != set(cfg.get("manifest_hashes", {})):
++        raise ValueError("Incomplete manifest pins")
++    for name, path in paths.items():
++        if not Path(path).is_file() or sha256_file(Path(path)) != cfg["manifest_hashes"][name]:
++            raise ValueError(f"Missing or changed manifest: {name}")
++    if cfg.get("risk_model_path") and sha256_file(Path(cfg["risk_model_path"])) != cfg.get("risk_model_sha256"):
++        raise ValueError("Risk model hash mismatch")
++    reader_config(cfg)
++
++
++def checked_split(cfg, split):
++    if split not in SPLITS:
++        raise ValueError("Unexpected partition")
++    path = Path(cfg["manifests"][split])
++    if cfg.get("frozen") and sha256_file(path) != cfg["manifest_hashes"][split]:
++        raise ValueError("Split pin mismatch")
++    data = json.loads(path.read_text())
++    rows = data["cases"]
++    if (data.get("split") != split or data["count"] != len(rows) or len(rows) != SPLITS[split]
++            or any(r["split"] != split for r in rows)
++            or data.get("manifest_hash") != sha256_json({k: v for k, v in data.items() if k != "manifest_hash"})):
++        raise ValueError(f"Invalid {split} manifest")
++    for key in ("case_id", "base_id", "case_seed"):
++        if len({r[key] for r in rows}) != len(rows):
++            raise ValueError(f"Repeated {key} in {split}")
++    return data
++
++
++def validate_split_inputs(cfg, split, rows):
++    if split not in ("fit", "threshold", "compare"):
++        raise ValueError("Cannot use held-out inputs")
++    manifest = checked_split(cfg, split)
++    expected = {(r["case_id"], r["base_id"]) for r in manifest["cases"]}
++    actual = {(r["case_id"], r["base_id"]) for r in rows}
++    if (len(rows) != len(expected) or actual != expected
++            or any(r.get("split") != split or r.get("manifest_hash") != manifest["manifest_hash"]
++                   or r.get("reader") != "patram" for r in rows)):
++        raise ValueError("Wrong, duplicate or missing split records")
++    return manifest["manifest_hash"]
++
++
++def validate_partitions(cfg, *, new_audit=False):
++    from patramguard.challenges import verify_no_split_leakage
++    from patramguard.stress import _theme_for_layout
++
++    splits = {name: checked_split(cfg, name)["cases"] for name in SPLITS}
++    verify_no_split_leakage(splits)
++    seen = {r[k] for s, rows in splits.items() if s != "audit" for r in rows for k in ("case_id", "base_id")}
++    for name, field in (("roles", "cases"), ("photos", "captures")):
++        if name in cfg["manifests"]:
++            seen.update(r["case_id"] for r in json.loads(Path(cfg["manifests"][name]).read_text())[field])
++    if any(seen.intersection((r["case_id"], r["base_id"])) for r in splits["audit"]):
++        raise ValueError("Audit ID collision")
++    if new_audit:
++        if any(not r["case_id"].startswith("v2_") for r in splits["audit"]):
++            raise ValueError("The historical audit is closed")
++        themes = set()
++        for layout in sorted({r["layout_id"] for rows in splits.values() for r in rows}):
++            theme = _theme_for_layout(layout)
++            signature = (theme.summary_position, theme.font_family, theme.border_style, theme.accent_rgb)
++            if signature in themes:
++                raise ValueError("Repeated rendered template")
++            themes.add(signature)
++    return seen
++
++
++def validate_cases(name, cases, expected):
++    if len(cases) != expected or len({c["case_id"] for c in cases}) != expected:
++        raise ValueError(f"Missing or duplicate cases in {name}")
++    task = "receipt_total" if name == "receipts" else "invoice_payable"
++    if any(not c["case_id"] or c["task"] != task for c in cases):
++        raise ValueError(f"Invalid identifier or task in {name}")
++
++
++def check_keys(decisions, expected):
++    keys = [(d["suite"], d["case_id"], d["policy"]) for d in decisions]
++    if not keys or len(keys) != len(set(keys)) or set(keys) != set(expected):
++        raise ValueError("Missing, duplicate or unexpected decision keys")
++    return dict(zip(keys, decisions, strict=True))
+diff --git a/patramguard/telemetry.py b/patramguard/telemetry.py
+new file mode 100644
+index 0000000..e2a400c
+--- /dev/null
++++ b/patramguard/telemetry.py
+@@ -0,0 +1,103 @@
++"""Record request accounting separately from actual GPU generate() attempts."""
++from collections import Counter, defaultdict
++import json
++
++STAGES = ("Pass A", "Pass B", "Locate", "Crop", "Control Mask", "Target Mask", "Risk Scorer", "Verifier")
++
++
++def summarize(values, *, tokens=False):
++    import numpy as np
++
++    a = np.asarray(values)
++    out = {"n": len(values), "total": sum(values)}
++    for name, q in (("p50", 50), ("p95", 95)):
++        out[name] = float(np.percentile(a, q)) if len(a) else None
++    if tokens:
++        out.update(min=min(values, default=None), max=max(values, default=None))
++    else:
++        out["mean"] = float(a.mean()) if len(a) else None
++    return out
++
++
++def read_issue(raw, read, metrics):
++    """Fixed codes only. Never publish exception strings, OCR or model text."""
++    if metrics.get("truncated"):
++        return "truncated"
++    if read is None:
++        return "not_requested"
++    if raw is None:
++        return "runtime"
++    if not raw.strip():
++        return "empty"
++    if read.parse_error:
++        if read.raw_format == "json":
++            try:
++                json.loads(raw.strip().removeprefix("```json").removesuffix("```"))
++            except ValueError:
++                return "syntax"
++        return "schema"
++    if getattr(read, "summary_cut_off", False):
++        return "cut_off"
++    if hasattr(read, "rows"):
++        if not read.rows:
++            return "empty_rows"
++        if any(r.label is None or r.value_text is None for r in read.rows):
++            return "null_fields"
++    return "ok"
++
++
++class Accounting:
++    def __init__(self):
++        self.counts = Counter(dict.fromkeys(("raw_model_calls", "logical_calls", "cached_trace_reuses",
++                                            "retries", "technical_failures", "batch_fallback_pages"), 0))
++        self.stages = defaultdict(list)
++        self.tokens = defaultdict(list)
++        self.issues = Counter()
++        self.reader = None
++        self.initial_calls = self.initial_fallbacks = 0
++
++    def attach(self, reader):
++        self.reader = reader
++        self.initial_calls = getattr(reader, "generation_attempts", 0)
++        self.initial_fallbacks = getattr(reader, "batch_fallbacks", 0)
++
++    def add(self, trace, decisions, evidence=None):
++        logical = 1 + int(trace.rows is not None)
++        self.counts["logical_calls"] += logical + (evidence.logical_calls if evidence else 0)
++        self.counts["raw_model_calls"] += trace.raw_calls + (evidence.raw_calls if evidence else 0)
++        self.counts["cached_trace_reuses"] += max(0, sum(
++            (1 if p in ("B0", "B0C") else 2) + d.extra_calls
++            for p, d in decisions.items()) - logical - (evidence.logical_calls if evidence else 0))
++        self.counts["retries"] += trace.retries_direct + trace.retries_rows
++        self.counts["batch_fallback_pages"] += int(trace.token_stats.get("batch_fallback", False))
++        self.counts["technical_failures"] += int(any(d.reason_code == "TECHNICAL_FAILURE" for d in decisions.values()))
++        issues = {}
++        for stage, name, raw, read, lat in (
++            ("Pass A", "direct", trace.direct_raw, trace.direct, trace.latency_direct_sec),
++            ("Pass B", "rows", trace.rows_raw, trace.rows, trace.latency_rows_sec),
++        ):
++            if read is None:
++                continue
++            self.stages[stage].append(lat)
++            stats = trace.token_stats.get(name, {})
++            for k in ("input_tokens", "output_tokens"):
++                if stats.get(k) is not None:
++                    self.tokens[k].append(stats[k])
++            issues[name] = read_issue(raw, read, stats)
++            self.issues[f"{name}.{issues[name]}"] += 1
++        for stage, duration in trace.stage_wall_sec.items():
++            self.stages[stage].append(duration)
++        if evidence:
++            for stage, duration in evidence.stage_timings_sec.items():
++                self.stages[stage.replace("_", " ").title()].append(duration)
++        return issues
++
++    def summary(self):
++        return {
++            **self.counts,
++            "generation_attempts": getattr(self.reader, "generation_attempts", 0) - self.initial_calls,
++            "batch_fallbacks": getattr(self.reader, "batch_fallbacks", 0) - self.initial_fallbacks,
++            "read_diagnostics": dict(self.issues),
++            **{k: summarize(self.tokens[k], tokens=True) for k in ("input_tokens", "output_tokens")},
++            "stage_wall_sec": {s: summarize(self.stages[s]) for s in STAGES},
++        }
+diff --git a/scripts/test_offline.py b/scripts/test_offline.py
+new file mode 100644
+index 0000000..a88e2ea
+--- /dev/null
++++ b/scripts/test_offline.py
+@@ -0,0 +1,37 @@
++"""Run pytest inside an immutable fixture archive. Run from the repository root."""
++import json
++from pathlib import Path
++import subprocess
++import sys
++from xml.etree import ElementTree
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from patramguard.archive import RunArchiver
++
++
++def main():
++    with RunArchiver(stage="test", tag="offline", reader="fixture", scientific_status="exploratory_post_hoc") as run:
++        cfg = Path("config/dev.json")
++        run.configure(cfg, json.loads(cfg.read_text()))
++        run.model_info.update(live_inference=False)
++        report = run.local_trace_dir / "pytest.xml"
++        command = [sys.executable, "-m", "pytest", "-o", "addopts=", "-q", "--tb=short",
++                   "--junitxml", str(report), *sys.argv[1:]]
++        proc = subprocess.run(command, stderr=subprocess.STDOUT, stdout=subprocess.PIPE, text=True)
++        print(proc.stdout)
++        stats = {}
++        if report.exists():
++            suite = ElementTree.parse(report).find("testsuite")
++            stats = {k: int(suite.get(k)) for k in ("tests", "errors", "failures", "skipped")}
++            stats["passed"] = stats["tests"] - stats["errors"] - stats["failures"] - stats["skipped"]
++            stats["cases"] = [t.get("name") for t in suite.findall("testcase")]
++        run.model_info.update(actual_cases=stats.get("tests"))
++        run.finalize(exit_code=proc.returncode, run_status="complete" if not proc.returncode else "failed",
++                     metrics={"pytest": stats}, log_milestone=True,
++                     note="Offline fixture and software tests only. No Patram generation.")
++        print(run.run_id)
++        return proc.returncode
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tests/test_safety_v2.py b/tests/test_safety_v2.py
+new file mode 100644
+index 0000000..aff5521
+--- /dev/null
++++ b/tests/test_safety_v2.py
+@@ -0,0 +1,130 @@
++"""Fictional inputs only. Regression checks for post-freeze verifier behavior."""
++import io
++import json
++from itertools import permutations
++
++from PIL import Image
++import pytest
++
++from patramguard.contracts import DirectRead, RowRead
++from patramguard.data import screen_sroie_record
++from patramguard.money import parse_money
++from patramguard.pipeline import run_base_reads, evaluate_policies_for_image
++from patramguard.readers import image_io
++from patramguard.readers.fixture import FixtureReader, build_default_smoke_fixtures
++from patramguard.readers.patram import CallMetrics
++from patramguard.roles import classify_label
++from patramguard.telemetry import read_issue
++from patramguard.verify import decide
++
++
++def invoice(rows, policy="B3", mark=None, role="total"):
++    label, value = rows[-1]
++    direct = DirectRead(state="found", label=label, value_text=value, role=role, currency_mark=mark)
++    transcript = RowRead(rows=[dict(label=k, value_text=v) for k, v in rows])
++    return decide("invoice_payable", direct, transcript, policy)
++
++
++@pytest.mark.parametrize("policy", ["B0", "B1", "B2", "B3", "B4"])
++@pytest.mark.parametrize("mark", ["$", "USD", "garbage", "₹$"])
++def test_conflicting_currency_never_exported(policy, mark):
++    d = invoice([("Subtotal", "₹100"), ("GST", "₹18"), ("Invoice total", "₹118")], policy, mark)
++    assert d.status == "review" and d.answer is None
++
++
++@pytest.mark.parametrize("policy", ["B3", "B4"])
++def test_competing_gross_order_independent(policy):
++    for operands in permutations([("Invoice total", "200"), ("Invoice total", "100"), ("Advance paid", "10")]):
++        d = invoice([*operands, ("Balance due", "90")], policy, role="balance_due")
++        assert d.reason_code == "MULTIPLE_CANDIDATES" and d.answer is None
++        assert d.checks.arithmetic != "pass"
++
++
++@pytest.mark.parametrize("label", ["Amount Due", "Total Due", "Total amount due"])
++def test_unadjusted_due_must_reconcile(label):
++    breakdown = [("Subtotal", "₹100"), ("GST", "₹18")]
++    for policy in ("B3", "B4"):
++        d = invoice(breakdown + [(label, "₹95")], policy, role="balance_due")
++        assert d.reason_code == "ARITHMETIC_CONFLICT" and d.answer is None
++        ok = invoice(breakdown + [(label, "₹118")], policy, mark="INR", role="balance_due")
++        assert ok.answer.role == "total" and ok.answer.printed_label == label
++        assert ok.checks.arithmetic == "pass"
++        assert invoice([(label, "₹118")], policy, role="balance_due").answer is None
++
++
++def test_specific_charge_and_discount_labels():
++    for label in ("Delivery charges", "Shipping charges"):
++        assert classify_label(label).role == "shipping"
++        assert classify_label("Cash discount").role == "discount"
++        d = invoice([("Subtotal", "100"), (label, "5"), ("Cash discount", "10"), ("Total", "95")])
++        assert d.checks.arithmetic == "pass" and d.answer.amount == "95.00"
++
++
++def test_duplicate_components_and_negative_signs():
++    assert invoice([("Subtotal", "100"), ("Subtotal", "100"), ("Total", "200")]).answer is None
++    assert invoice([("Subtotal", "100"), ("GST", "-10"), ("Total", "110")]).answer is None
++    assert invoice([("Invoice total", "100"), ("Advance", "10"), ("Advance", "10"),
++                    ("Balance due", "80")], role="balance_due").answer is None
++    assert invoice([("Invoice total", "100"), ("Advance paid", "0"), ("Balance due", "100")],
++                   role="balance_due").answer.role == "balance_due"
++    assert invoice([("Total", "₹100/-")]).answer.amount == "100.00"
++    assert parse_money("₹100-").value == -100
++    assert parse_money("RM12.30").currency_family == "MYR"
++    for value in ["FORM12.30", "12 30", "10₹20", "1"*60, "+₹-10"]:
++        assert parse_money(value).ambiguous
++
++
++def test_no_reference_text_leak_and_extended_screening():
++    r = {"entities": {"total": "RM10.00"}, "image": object()}
++    assert screen_sroie_record(r) == (True, None)
++    assert not screen_sroie_record({**r, "ocr": ["Patient ID"]})[0]
++    assert "private" not in screen_sroie_record({**r, "entities": {"total": "private"}})[1]
++
++
++def test_publication_omits_values_and_evidence():
++    d = invoice([("Subtotal", "777.95"), ("Total", "777.95")])
++    assert d.answer and d.evidence
++    public = d.to_publication_dict()
++    assert "777.95" not in json.dumps(public)
++    assert "evidence" not in public and "equation" not in public["checks"]
++    assert len(public["decision_sha256"]) == 64
++
++
++def test_multi_frame_and_pixel_limit_before_decode(monkeypatch):
++    buf = io.BytesIO()
++    img = Image.new("RGB", (8, 8))
++    img.save(buf, format="TIFF", save_all=True, append_images=[img])
++    with pytest.raises(image_io.ImageValidationError, match="single"):
++        image_io.load_sanitized_image(buf.getvalue())
++    monkeypatch.setattr(image_io, "MAX_DECODED_PIXELS", 15)
++    monkeypatch.setattr(image_io.ImageOps, "exif_transpose", lambda *_: pytest.fail("decoded"))
++    with pytest.raises(image_io.ImageValidationError, match="dimensions"):
++        image_io.load_sanitized_image(img)
++
++
++def test_cached_read_is_bound_to_pixels_task_formats_and_parsed_state():
++    img = Image.new("RGB", (8, 8))
++    reader = FixtureReader(direct_format="json", rows_format="json")
++    reader.register(img, build_default_smoke_fixtures()["T01"])
++    trace = run_base_reads(img, "invoice_payable", reader)
++    for page, task, fmt in [(img, "receipt_total", "json"), (img, "invoice_payable", "table"),
++                            (Image.new("RGB", (9, 9)), "invoice_payable", "json")]:
++        with pytest.raises(ValueError, match="Cached"):
++            evaluate_policies_for_image(page, task, reader, ["B3"], rows_format=fmt, existing_trace=trace)
++    trace.direct.value_text = "666"
++    with pytest.raises(ValueError, match="Cached"):
++        evaluate_policies_for_image(img, "invoice_payable", reader, ["B3"], existing_trace=trace)
++
++
++def test_truncated_valid_json_is_still_a_failure():
++    img = Image.new("RGB", (8, 8))
++    reader = FixtureReader(direct_format="json", rows_format="json")
++    reader.register(img, build_default_smoke_fixtures()["T01"])
++    reader.last_call_metrics = CallMetrics("direct", 0.1, truncated=True)
++    decs, trace, *_ = evaluate_policies_for_image(img, "invoice_payable", reader, ["B3"])
++    assert decs["B3"].reason_code == "TECHNICAL_FAILURE"
++    assert read_issue(trace.rows_raw, trace.rows, trace.token_stats["rows"]) == "truncated"
++    assert read_issue("{", trace.rows, {}) == "syntax"
++    assert read_issue("{}", trace.rows, {}) == "schema"
++    assert read_issue("", trace.rows, {}) == "empty"
++    assert read_issue(None, trace.rows, {}) == "runtime"

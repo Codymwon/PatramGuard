@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/expansion-development/render02/pack --out work/expansion-development/run01

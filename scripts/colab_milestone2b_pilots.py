@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 import json
-import os
-import shutil
 import sys
-import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -26,42 +23,15 @@ from patramguard.roles import labels_compatible
 from patramguard.stress import build_smoke_specs, generate_dev_and_pilot_specs, render_invoice
 
 
-def _resolve_token_and_drive() -> Path | None:
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        try:
-            from google.colab import userdata  # type: ignore
-
-            token = userdata.get("HF_TOKEN")
-            if token:
-                os.environ["HF_TOKEN"] = token
-        except Exception:
-            pass
-    if not token:
-        raise RuntimeError("HF_TOKEN missing from env / Colab Secrets.")
-
-    drive_root = Path("/content/drive/MyDrive/PatramGuard_Artifacts")
-    if Path("/content/drive/MyDrive").exists():
-        drive_root.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("PATRAMGUARD_DRIVE_MIRROR", str(drive_root))
-        hf_home = drive_root / "hf_cache"
-        hf_home.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("HF_HOME", str(hf_home))
-        return drive_root
-    return None
+from patramguard.colab import setup_drive
+from patramguard.integrity import reader_config, put_new
 
 
-def _run_localisation_pilot(reader: PatramReader, cfg_path: Path, out_dir: Path) -> dict[str, Any]:
+def _run_localisation_pilot(archiver, reader: PatramReader, cfg_path: Path, out_dir: Path) -> dict[str, Any]:
     """Compare native 0-1000 boxes vs connected-component margin IDs on dev_loc_11..20 (10 dev pages)."""
     loc_specs = [s for s in generate_dev_and_pilot_specs() if s.metadata.get("in_localisation_pilot")]
     assert len(loc_specs) == 10
 
-    archiver = RunArchiver(
-        stage="localisation_pilot",
-        tag="boxes_vs_ids",
-        reader="patram",
-        scientific_status="dev",
-    )
     results: dict[str, list[dict[str, Any]]] = {"boxes": [], "ids": []}
 
     for spec in loc_specs:
@@ -119,15 +89,16 @@ def _run_localisation_pilot(reader: PatramReader, cfg_path: Path, out_dir: Path)
             rec = {
                 "case_id": spec.case_id,
                 "method": method,
-                "parse_error": err,
+                "parse_error": "invalid" if err else None,
                 "n_items": len(items),
                 "matched_target": matched is not None,
                 "target_value_coverage": round(val_cov, 4),
                 "adjacent_label_intact": label_intact,
                 "fully_enclosed_clean": fully_enclosed_clean,
                 "latency_sec": cm.latency_sec if cm else None,
-                "raw_output": raw[:800],
             }
+            archiver.append_local_trace("raw_responses.jsonl", {"case_id": spec.case_id, "method": method, "raw": raw})
+            archiver.record_read("Locate", spec.case_id, method, cm, err is not None)
             results[method].append(rec)
 
     boxes_clean = sum(1 for r in results["boxes"] if r["fully_enclosed_clean"])
@@ -169,7 +140,7 @@ def _run_localisation_pilot(reader: PatramReader, cfg_path: Path, out_dir: Path)
     return out
 
 
-def _run_t01_t05_live_sanity(reader: PatramReader, direct_fmt: str, rows_fmt: str, out_dir: Path) -> dict[str, Any]:
+def _run_t01_t05_live_sanity(run, reader: PatramReader, direct_fmt: str, rows_fmt: str, out_dir: Path) -> dict[str, Any]:
     """Live real-Patram sanity check on T01 (accept), T04 (conflict review), T05 (obscured abstain)."""
     reader.config.direct_format = direct_fmt  # type: ignore[assignment]
     reader.config.rows_format = rows_fmt  # type: ignore[assignment]
@@ -186,13 +157,12 @@ def _run_t01_t05_live_sanity(reader: PatramReader, direct_fmt: str, rows_fmt: st
             direct_format=direct_fmt,  # type: ignore[arg-type]
             rows_format=rows_fmt,  # type: ignore[arg-type]
         )
+        run.record_case("live_sanity", cid, trace, decs)
         out_cases[cid] = {
             "expected_action": specs[cid].expected_action,
             "expected_amount": specs[cid].amount_or_null,
             "B0": decs["B0"].to_public_dict(),
             "B3": decs["B3"].to_public_dict(),
-            "direct_raw": trace.direct_raw,
-            "rows_raw": trace.rows_raw,
             "token_stats": trace.token_stats,
             "lat_a": trace.latency_direct_sec,
             "lat_b": trace.latency_rows_sec,
@@ -204,62 +174,30 @@ def _run_t01_t05_live_sanity(reader: PatramReader, direct_fmt: str, rows_fmt: st
 
 
 def main() -> int:
-    drive_root = _resolve_token_and_drive()
+    setup_drive()
     cfg_path = Path("config/dev.json")
-    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-    revision = cfg["model"]["revision"]
-    os.environ["PATRAM_REVISION"] = revision
-
-    # Load ONE PatramReader once for the entire process (keeps L4 peak VRAM ~16.5 GB, zero OOM!)
-    import evaluate as ev_mod
-
-    reader = PatramReader(
-        PatramConfig(
-            model_id=cfg["model"]["model_id"],
-            revision=revision,
-            direct_format="plain",
-            rows_format="table",
-        )
-    )
-
-    arch_pilot = RunArchiver(stage="pilot", tag="fmt4way_v2", reader="patram", scientific_status="dev")
-    pilot_out, rc = ev_mod._run_pilot_suite(cfg, Path("results/pilot_v2"), arch_pilot, reader=reader)
-    arch_pilot.finalize(
-        exit_code=rc,
-        run_status="complete" if rc == 0 else "failed",
-        metrics=pilot_out,
-        config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
-        note=(
-            f"Format Pilot v2 (official hf_examples.py adapter + refined dev prompts): "
-            f"winner_a={pilot_out['selected_direct_format']}, winner_b={pilot_out['selected_rows_format']}"
-        ),
-        log_milestone=True,
-        inspect_torch=True,
-    )
-    print("\n=== FORMAT PILOT V2 SUMMARY ===")
-    print(f"Winner A: {pilot_out['selected_direct_format']} | Winner B: {pilot_out['selected_rows_format']}")
-    print(f"Token logprob alignments: {pilot_out['token_logprob_alignment_count']}/10")
-    for row in pilot_out["b3_dev_diagnostic"]:
-        print(f"  {row['case_id']}: exp={row['expected_action']}({row['expected_amount']}) -> B3={row['b3_status']}({row['b3_amount']}) [{row['b3_reason']}] ok={row['b3_correct']}")
-
-    reader.config.direct_format = pilot_out["selected_direct_format"]
-    reader.config.rows_format = pilot_out["selected_rows_format"]
-
-    # Part B: Localisation Pilot (20 calls on dev_loc_11..20)
-    print("\n=== RUNNING LOCALISATION PILOT (20 calls) ===")
-    loc_out = _run_localisation_pilot(reader, cfg_path, Path("results/localisation_pilot"))
-    print(f"Localisation result: {loc_out['rationale']}")
-
-    # Part C: T01 / T04 / T05 live real-Patram sanity check (6 calls)
-    print("\n=== RUNNING LIVE T01 / T04 / T05 DEMO SANITY CHECK (6 calls) ===")
-    live_out = _run_t01_t05_live_sanity(
-        reader,
-        pilot_out["selected_direct_format"],
-        pilot_out["selected_rows_format"],
-        Path("results/t01_t05_real"),
-    )
-    for cid, d in live_out.items():
-        print(f"  {cid}: B0={d['B0']['status']}({(d['B0']['answer'] or {}).get('amount')}) | B3={d['B3']['status']}({(d['B3']['answer'] or {}).get('amount')}) [{d['B3']['reason_code']}]")
+    cfg = json.loads(cfg_path.read_text())
+    from evaluate import _run_pilot_suite
+    with RunArchiver(stage="pilot", tag="formats", reader="patram") as arch_pilot:
+        arch_pilot.configure(cfg_path, cfg)
+        root = Path("work") / arch_pilot.run_id
+        reader = PatramReader(reader_config(cfg))
+        pilot_out, rc = _run_pilot_suite(cfg, root, arch_pilot, reader=reader)
+        arch_pilot.finalize(metrics=pilot_out, exit_code=rc, log_milestone=True,
+                            note="Development format comparison")
+    if rc:
+        return rc
+    with RunArchiver(stage="localisation_pilot", tag="boxes_vs_ids", reader="patram") as loc:
+        loc.configure(cfg_path, cfg)
+        loc.accounting.attach(reader)
+        loc_out = _run_localisation_pilot(loc, reader, cfg_path, root)
+    with RunArchiver(stage="pilot", tag="live_sanity", reader="patram") as run:
+        run.configure(cfg_path, cfg)
+        run.accounting.attach(reader)
+        live = _run_t01_t05_live_sanity(run, reader, pilot_out["selected_direct_format"],
+                                         pilot_out["selected_rows_format"], root)
+        run.copy_into_artifacts(root / "t01_t04_t05_live.json")
+        run.finalize(metrics=live, log_milestone=True, note="Development examples with the pilot selections")
 
     # Update config/dev.json with Pilot v2 + Localisation Pilot verdicts
     cfg["pilot"]["completed"] = True
@@ -270,30 +208,10 @@ def main() -> int:
     cfg["b3e"]["method"] = loc_out["selected_method"]
     cfg["b3e"]["reason"] = loc_out["rationale"]
     cfg["b3r"]["include_token_features"] = pilot_out["token_logprob_alignment_count"] >= 4
-    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
-
-    # Bundle everything for 1-click download back to local workspace
-    bundle_zip = Path("return_bundle_m2b.zip")
-    with zipfile.ZipFile(bundle_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for rel in [
-            Path("config/dev.json"),
-            Path("results/pilot_v2/pilot_results.json"),
-            Path("results/localisation_pilot/localisation_pilot.json"),
-            Path("results/t01_t05_real/t01_t04_t05_live.json"),
-            Path("paper_artifacts/experiment_index.jsonl"),
-            Path("paper_artifacts/EXPERIMENT_LOG.md"),
-        ]:
-            if rel.exists():
-                zf.write(rel, arcname=str(rel))
-        for run_p in sorted(Path("paper_artifacts/runs").glob("*pilot*")):
-            for f in run_p.rglob("*"):
-                if f.is_file():
-                    zf.write(f, arcname=str(f))
-
-    if drive_root is not None:
-        shutil.copy2(bundle_zip, drive_root / bundle_zip.name)
-        print(f"\nCopied bundle to Google Drive: {drive_root / bundle_zip.name}")
-    print(f"Done! Download {bundle_zip} and drop it into Cresults/ locally.")
+    cfg["pilot"]["selection_rationale"] = "Development pilot selection, pending review."
+    cfg["manifests_audited"] = False
+    put_new(root / "candidate.json", cfg)
+    print(f"Development candidate at {root}/candidate.json")
     return 0
 
 

@@ -36,6 +36,8 @@ class PixelOnlyInput:
 
 def project_pixel_only(record: Mapping[str, Any], task: Task) -> PixelOnlyInput:
     """Strip ALL non-image columns (labels, fields, emphasized_role, qa, ocr_text, id, entities, boxes)."""
+    if task not in ("receipt_total", "invoice_payable"):
+        raise ValueError("Unsupported task")
     if "image" not in record:
         raise ValueError("Benchmark record missing 'image' field")
     clean = load_sanitized_image(record["image"])
@@ -74,14 +76,14 @@ def screen_sroie_record(record: Mapping[str, Any]) -> tuple[bool, str | None]:
         return False, "missing_entities_dict"
 
     total_raw = entities.get("total")
-    if not total_raw or not str(total_raw).strip():
+    if total_raw is None or not str(total_raw).strip():
         return False, "missing_reference_total"
     parsed = parse_money(str(total_raw))
     if parsed.ambiguous or parsed.magnitude is None:
-        return False, f"unparseable_reference_total:{total_raw}"
+        return False, "unparseable_reference_total"
 
     # Screen text fields for prohibited personal/medical/ID content
-    text_blob = " ".join(str(v) for v in entities.values() if v is not None)
+    text_blob = " ".join(str(v) for k, v in record.items() if k != "image" and v is not None)
     if _PROHIBITED_TEXT_RE.search(text_blob):
         return False, "prohibited_content_screen"
     if record.get("image") is None:
@@ -135,7 +137,7 @@ def load_hyperbots_invoices(revision: str) -> tuple[list[dict[str, Any]], dict[s
     return records, meta
 
 
-def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def load_sroie_receipts(revision: str, n: int = 100, *, pinned_keys: list[str] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Load and deterministically select 100 eligible receipts from jsdnrs/ICDAR2019-SROIE."""
     from datasets import load_dataset  # type: ignore  # Lazy import
 
@@ -146,7 +148,7 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
 
     for idx, row in enumerate(ds):
         key = str(row.get("key") or row.get("id") or row.get("filename") or f"sroie_{idx:04d}")
-        if key in by_key:
+        if key in by_key or key in exclusions:
             raise ValueError(f"Duplicate key in SROIE split: {key!r}")
         ok, reason = screen_sroie_record(row)
         if not ok:
@@ -154,7 +156,9 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
             continue
         by_key[key] = row
 
-    chosen_keys = select_keys(list(by_key.keys()), n=n)
+    chosen_keys = select_keys(list(by_key), n=n) if pinned_keys is None else pinned_keys
+    if len(chosen_keys) != n or len(set(chosen_keys)) != n or not set(chosen_keys) <= by_key.keys():
+        raise ValueError("Pinned SROIE cohort missing or ineligible. Never substitute another receipt.")
     records: list[dict[str, Any]] = []
     for key in chosen_keys:
         row = by_key[key]
@@ -172,7 +176,7 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
                 "task": "receipt_total",
                 "reference": {
                     "total_raw": str(entities["total"]),
-                    "payable_amount": str(parse_money(str(entities["total"])).magnitude),
+                    "payable_amount": str(parse_money(str(entities["total"])).value),
                     "expected_action": "accept",
                 },
             }
@@ -186,8 +190,8 @@ def load_sroie_receipts(revision: str, n: int = 100) -> tuple[list[dict[str, Any
         "eligible_count": len(by_key),
         "selected_count": len(records),
         "excluded_count": len(exclusions),
-        "exclusions": exclusions,
+        "exclusion_counts": {reason: list(exclusions.values()).count(reason) for reason in sorted(set(exclusions.values()))},
         "selected_keys": chosen_keys,
-        "selection_rule": "sha256('patramguard-v1|' + key) ascending, top 100",
+        "selection_rule": "pinned cohort" if pinned_keys is not None else "sha256('patramguard-v1|' + key) ascending, top 100",
     }
     return records, meta

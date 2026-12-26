@@ -1,0 +1,538 @@
+{
+  "distinct_probe_inputs": 4,
+  "fixture_probes": {
+    "contradictory_gross_totals": {
+      "A": {
+        "confidence": null,
+        "confidence_scale": null,
+        "confidence_source": null,
+        "contract_version": "1.0.0",
+        "currency_mark": null,
+        "label": "Balance due",
+        "parse_error": null,
+        "raw_format": null,
+        "reason": null,
+        "role": "balance_due",
+        "state": "found",
+        "value_text": "90.00"
+      },
+      "B": {
+        "contract_version": "1.0.0",
+        "parse_error": null,
+        "raw_format": null,
+        "raw_summary_cut_off": null,
+        "rows": [
+          {
+            "label": "Invoice total",
+            "legible": true,
+            "value_text": "200.00"
+          },
+          {
+            "label": "Invoice total",
+            "legible": true,
+            "value_text": "100.00"
+          },
+          {
+            "label": "Advance paid",
+            "legible": true,
+            "value_text": "10.00"
+          },
+          {
+            "label": "Balance due",
+            "legible": true,
+            "value_text": "90.00"
+          }
+        ],
+        "summary_cut_off": false
+      },
+      "actual": {
+        "B3": {
+          "answer": {
+            "amount": "90.00",
+            "currency_mark": null,
+            "printed_label": "Balance due",
+            "role": "balance_due",
+            "value_text": "90.00"
+          },
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "pass",
+            "equation": "100.00 - 10.00 = 90.00",
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Invoice total",
+              "row": 1,
+              "value_text": "200.00"
+            },
+            {
+              "label": "Invoice total",
+              "row": 2,
+              "value_text": "100.00"
+            },
+            {
+              "label": "Advance paid",
+              "row": 3,
+              "value_text": "10.00"
+            },
+            {
+              "label": "Balance due",
+              "row": 4,
+              "value_text": "90.00"
+            }
+          ],
+          "next_action": "Copy to draft payment entry for ledger review",
+          "policy": "B3",
+          "reason_code": "VERIFIED_BALANCE",
+          "status": "accept",
+          "task": "invoice_payable"
+        },
+        "B4": {
+          "answer": {
+            "amount": "90.00",
+            "currency_mark": null,
+            "printed_label": "Balance due",
+            "role": "balance_due",
+            "value_text": "90.00"
+          },
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "pass",
+            "equation": "100.00 - 10.00 = 90.00",
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Invoice total",
+              "row": 1,
+              "value_text": "200.00"
+            },
+            {
+              "label": "Invoice total",
+              "row": 2,
+              "value_text": "100.00"
+            },
+            {
+              "label": "Advance paid",
+              "row": 3,
+              "value_text": "10.00"
+            },
+            {
+              "label": "Balance due",
+              "row": 4,
+              "value_text": "90.00"
+            }
+          ],
+          "next_action": "Copy to draft payment entry for ledger review",
+          "policy": "B4",
+          "reason_code": "VERIFIED_BALANCE",
+          "status": "accept",
+          "task": "invoice_payable"
+        }
+      },
+      "reader": "fixture",
+      "safety_expectation": "withhold for review",
+      "unexpected_accepts": [
+        "B3",
+        "B4"
+      ]
+    },
+    "currency_disagreement": {
+      "A": {
+        "confidence": null,
+        "confidence_scale": null,
+        "confidence_source": null,
+        "contract_version": "1.0.0",
+        "currency_mark": "$",
+        "label": "Invoice total",
+        "parse_error": null,
+        "raw_format": null,
+        "reason": null,
+        "role": "total",
+        "state": "found",
+        "value_text": "\u20b9118.00"
+      },
+      "B": {
+        "contract_version": "1.0.0",
+        "parse_error": null,
+        "raw_format": null,
+        "raw_summary_cut_off": null,
+        "rows": [
+          {
+            "label": "Subtotal",
+            "legible": true,
+            "value_text": "\u20b9100.00"
+          },
+          {
+            "label": "GST",
+            "legible": true,
+            "value_text": "\u20b918.00"
+          },
+          {
+            "label": "Invoice total",
+            "legible": true,
+            "value_text": "\u20b9118.00"
+          }
+        ],
+        "summary_cut_off": false
+      },
+      "actual": {
+        "B3": {
+          "answer": {
+            "amount": "118.00",
+            "currency_mark": "$",
+            "printed_label": "Invoice total",
+            "role": "total",
+            "value_text": "\u20b9118.00"
+          },
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "pass",
+            "equation": "100.00 + 18.00 = 118.00",
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Subtotal",
+              "row": 1,
+              "value_text": "\u20b9100.00"
+            },
+            {
+              "label": "GST",
+              "row": 2,
+              "value_text": "\u20b918.00"
+            },
+            {
+              "label": "Invoice total",
+              "row": 3,
+              "value_text": "\u20b9118.00"
+            }
+          ],
+          "next_action": "Copy to draft payment entry for ledger review",
+          "policy": "B3",
+          "reason_code": "VERIFIED_TOTAL",
+          "status": "accept",
+          "task": "invoice_payable"
+        },
+        "B4": {
+          "answer": {
+            "amount": "118.00",
+            "currency_mark": "$",
+            "printed_label": "Invoice total",
+            "role": "total",
+            "value_text": "\u20b9118.00"
+          },
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "pass",
+            "equation": "100.00 + 18.00 = 118.00",
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Subtotal",
+              "row": 1,
+              "value_text": "\u20b9100.00"
+            },
+            {
+              "label": "GST",
+              "row": 2,
+              "value_text": "\u20b918.00"
+            },
+            {
+              "label": "Invoice total",
+              "row": 3,
+              "value_text": "\u20b9118.00"
+            }
+          ],
+          "next_action": "Copy to draft payment entry for ledger review",
+          "policy": "B4",
+          "reason_code": "VERIFIED_TOTAL",
+          "status": "accept",
+          "task": "invoice_payable"
+        }
+      },
+      "reader": "fixture",
+      "safety_expectation": "withhold for review",
+      "unexpected_accepts": [
+        "B3",
+        "B4"
+      ]
+    },
+    "reversed_gross_totals": {
+      "A": {
+        "confidence": null,
+        "confidence_scale": null,
+        "confidence_source": null,
+        "contract_version": "1.0.0",
+        "currency_mark": null,
+        "label": "Balance due",
+        "parse_error": null,
+        "raw_format": null,
+        "reason": null,
+        "role": "balance_due",
+        "state": "found",
+        "value_text": "90.00"
+      },
+      "B": {
+        "contract_version": "1.0.0",
+        "parse_error": null,
+        "raw_format": null,
+        "raw_summary_cut_off": null,
+        "rows": [
+          {
+            "label": "Invoice total",
+            "legible": true,
+            "value_text": "100.00"
+          },
+          {
+            "label": "Invoice total",
+            "legible": true,
+            "value_text": "200.00"
+          },
+          {
+            "label": "Advance paid",
+            "legible": true,
+            "value_text": "10.00"
+          },
+          {
+            "label": "Balance due",
+            "legible": true,
+            "value_text": "90.00"
+          }
+        ],
+        "summary_cut_off": false
+      },
+      "actual": {
+        "B3": {
+          "answer": null,
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "fail",
+            "equation": "200.00 - 10.00 = 90.00",
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Invoice total",
+              "row": 1,
+              "value_text": "100.00"
+            },
+            {
+              "label": "Invoice total",
+              "row": 2,
+              "value_text": "200.00"
+            },
+            {
+              "label": "Advance paid",
+              "row": 3,
+              "value_text": "10.00"
+            },
+            {
+              "label": "Balance due",
+              "row": 4,
+              "value_text": "90.00"
+            }
+          ],
+          "next_action": "Send to bookkeeper review queue; do not export amount",
+          "policy": "B3",
+          "reason_code": "ARITHMETIC_CONFLICT",
+          "status": "review",
+          "task": "invoice_payable"
+        },
+        "B4": {
+          "answer": null,
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "fail",
+            "equation": "200.00 - 10.00 = 90.00",
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Invoice total",
+              "row": 1,
+              "value_text": "100.00"
+            },
+            {
+              "label": "Invoice total",
+              "row": 2,
+              "value_text": "200.00"
+            },
+            {
+              "label": "Advance paid",
+              "row": 3,
+              "value_text": "10.00"
+            },
+            {
+              "label": "Balance due",
+              "row": 4,
+              "value_text": "90.00"
+            }
+          ],
+          "next_action": "Send to bookkeeper review queue; do not export amount",
+          "policy": "B4",
+          "reason_code": "ARITHMETIC_CONFLICT",
+          "status": "review",
+          "task": "invoice_payable"
+        }
+      },
+      "reader": "fixture",
+      "safety_expectation": "withhold for review",
+      "unexpected_accepts": []
+    },
+    "sole_due_with_contradictory_breakdown": {
+      "A": {
+        "confidence": null,
+        "confidence_scale": null,
+        "confidence_source": null,
+        "contract_version": "1.0.0",
+        "currency_mark": "\u20b9",
+        "label": "Amount Due",
+        "parse_error": null,
+        "raw_format": null,
+        "reason": null,
+        "role": "balance_due",
+        "state": "found",
+        "value_text": "\u20b995.00"
+      },
+      "B": {
+        "contract_version": "1.0.0",
+        "parse_error": null,
+        "raw_format": null,
+        "raw_summary_cut_off": null,
+        "rows": [
+          {
+            "label": "Subtotal",
+            "legible": true,
+            "value_text": "\u20b9100.00"
+          },
+          {
+            "label": "GST",
+            "legible": true,
+            "value_text": "\u20b918.00"
+          },
+          {
+            "label": "Amount Due",
+            "legible": true,
+            "value_text": "\u20b995.00"
+          }
+        ],
+        "summary_cut_off": false
+      },
+      "actual": {
+        "B3": {
+          "answer": {
+            "amount": "95.00",
+            "currency_mark": "\u20b9",
+            "printed_label": "Amount Due",
+            "role": "balance_due",
+            "value_text": "\u20b995.00"
+          },
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "not_applicable",
+            "equation": null,
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Subtotal",
+              "row": 1,
+              "value_text": "\u20b9100.00"
+            },
+            {
+              "label": "GST",
+              "row": 2,
+              "value_text": "\u20b918.00"
+            },
+            {
+              "label": "Amount Due",
+              "row": 3,
+              "value_text": "\u20b995.00"
+            }
+          ],
+          "next_action": "Copy to draft payment entry for ledger review",
+          "policy": "B3",
+          "reason_code": "VERIFIED_BALANCE",
+          "status": "accept",
+          "task": "invoice_payable"
+        },
+        "B4": {
+          "answer": null,
+          "checks": {
+            "amount_match": true,
+            "arithmetic": "not_applicable",
+            "equation": null,
+            "role_match": true
+          },
+          "evidence": [
+            {
+              "label": "Subtotal",
+              "row": 1,
+              "value_text": "\u20b9100.00"
+            },
+            {
+              "label": "GST",
+              "row": 2,
+              "value_text": "\u20b918.00"
+            },
+            {
+              "label": "Amount Due",
+              "row": 3,
+              "value_text": "\u20b995.00"
+            }
+          ],
+          "next_action": "Send to bookkeeper review queue; do not export amount",
+          "policy": "B4",
+          "reason_code": "NO_APPLICABLE_EQUATION",
+          "status": "review",
+          "task": "invoice_payable"
+        }
+      },
+      "reader": "fixture",
+      "safety_expectation": "withhold for review",
+      "unexpected_accepts": [
+        "B3"
+      ]
+    }
+  },
+  "mode": "fixture",
+  "parser_checks": {
+    "12.34": false,
+    "MYR12.34": true,
+    "RM 12.34": false,
+    "RM12.34": true
+  },
+  "purpose": "CPU software checks only. Synthetic probes are descriptive counterexamples, not model measurements. Test run status refers to completion, see unexpected_accepts.",
+  "pytest": {
+    "counts": {
+      "passed": 57
+    },
+    "exit_code": 0,
+    "invocation": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-o",
+      "addopts=",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests"
+    ]
+  },
+  "reader": "fixture",
+  "role_checks": {
+    "Amount due": "balance_due",
+    "Cash discount": "cash_tendered",
+    "Delivery charges": "subtotal",
+    "Previous balance": "previous_balance",
+    "Shipping charges": "subtotal",
+    "Total amount due": "invoice_total",
+    "Total due": "balance_due"
+  },
+  "scientific_status": "exploratory_post_hoc",
+  "two_frame_tiff": "loaded without multi-frame rejection"
+}

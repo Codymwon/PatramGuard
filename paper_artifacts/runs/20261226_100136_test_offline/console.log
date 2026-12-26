@@ -1,0 +1,21 @@
+..............F......................................................... [ 67%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_config_digest_includes_effective_inputs _________________
+tests/test_repro_v2.py:54: in test_config_digest_includes_effective_inputs
+    validate_frozen({**profile, "seed": 42})
+patramguard/integrity.py:57: in validate_frozen
+    raise ValueError("A complete frozen config is required")
+E   ValueError: A complete frozen config is required
+
+During handling of the above exception, another exception occurred:
+tests/test_repro_v2.py:53: in test_config_digest_includes_effective_inputs
+    with pytest.raises(ValueError, match="policy hash"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'policy hash'
+E    Input: 'A complete frozen config is required'
+- generated xml file: [HOME]/Hackathon Projects/PatramGuard/local_traces/20261226_100136_test_offline/pytest.xml -
+=========================== short test summary info ============================
+FAILED tests/test_repro_v2.py::test_config_digest_includes_effective_inputs
+1 failed, 106 passed in 21.22s
+

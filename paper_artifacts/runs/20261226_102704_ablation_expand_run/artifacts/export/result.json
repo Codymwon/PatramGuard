@@ -1,0 +1,213 @@
+{
+  "keys": 7922,
+  "policies": {
+    "card_address": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "card_dob": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "card_name": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "certificate_issue": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "document_qa": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "employee_code": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "employee_department": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "form_field": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "invoice_payable": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random",
+      "original",
+      "amount",
+      "no_role",
+      "no_arithmetic",
+      "no_currency",
+      "no_completeness",
+      "no_uniqueness",
+      "B4",
+      "short",
+      "margin",
+      "recovery"
+    ],
+    "invoice_total": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random",
+      "amount",
+      "no_role",
+      "no_arithmetic",
+      "no_currency",
+      "no_completeness",
+      "no_uniqueness",
+      "B4",
+      "short",
+      "margin",
+      "recovery"
+    ],
+    "marked_option": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "marksheet_marks": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "membership_code": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "membership_validity": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "passage_span": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "student_registration": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "student_validity": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "table_cell": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "training_expiry": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ],
+    "training_issue": [
+      "direct",
+      "transcript",
+      "agreement",
+      "B3",
+      "evidence",
+      "quality",
+      "random"
+    ]
+  },
+  "policy_hash": "852744542bc0f407e0f19fcbf3f360e96b07018761ec7dfcde72e2e8b77882a6",
+  "reader": "fixture",
+  "resumed": false,
+  "run_id": "20261226_102704_ablation_expand_run",
+  "seal": "1ae4ef67ecfd4f43288d3b888db43db02f9d48cfeaed723e6734bf90952ce3d7",
+  "stage": "development",
+  "version": "X1.0.0"
+}

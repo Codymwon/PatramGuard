@@ -1,0 +1,281 @@
+{
+  "code_provenance": {
+    "command": "'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/test_repro_v2.py",
+    "config": {
+      "path": "config/dev.json",
+      "policy_hash": null,
+      "sha256": "463b3e6431391039c81ce4920d8f68c87f1a26e65b0ecd122aaaf0846da125bc"
+    },
+    "git_commit": "77303e95a9ea6018bdbeb98444637b7a2ee47a32",
+    "git_dirty": true,
+    "parser_version": "2.0.0",
+    "policies": {
+      "b0c_available": false,
+      "b0c_unavailable_reason": "Verified unavailable during Milestone 2 pilot: pinned bharatgenai/Patram1.5-7B (02bef1fe7f87ee19288aacca852a7314567e3d96) examples/hf_examples.py returns plain text via processor.post_process_image_text_to_text with no documented per-value confidence score interface.",
+      "b3e": {
+        "enabled": false,
+        "method": "none",
+        "pilot_run_id": "20261223_215257_localisation_pilot_boxes_vs_ids",
+        "reason": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly."
+      },
+      "b3r": {
+        "enabled": false,
+        "include_token_features": true,
+        "reason": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)",
+        "token_alignment_pilot_rate": "8/8 found responses (100%)"
+      },
+      "enabled_advanced_policies": [],
+      "enabled_base_policies": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "selected_policy": "B3"
+    },
+    "prompt_hashes": {
+      "crop_transcribe.txt": "30cd20ff722001854ed48ebe9b86f75187b8e7f3eda0158d455cffcfacc30360",
+      "direct_invoice_json.txt": "b584e74c1113280e3c92955f5626571d2f2eb984ffaef1277ead4be1c3e58958",
+      "direct_invoice_plain.txt": "bebde401346d0424ee003b4a8b8338b7f67e3382fb7e879e501551e39fc21ba3",
+      "direct_receipt_json.txt": "a5aea6830159993afc0997ecd6f309b9db78adcc7558e09769156d99a1287eec",
+      "direct_receipt_plain.txt": "3a231b74007550494780da19177d79848c9e9a7b7306df900c86ebc64cdb795b",
+      "locate_boxes.txt": "36a6cdc0133b0fba242dfd5577b581e29afe173b6380bb69163620c841ffd8f9",
+      "locate_ids.txt": "55d834e930255e8c5abdd7d2fe7c71b7e85a6f29133cfdfe5adaa7dfd5cbfaf6",
+      "rows_json.txt": "865d05084cb3a583136de9eef20c83272b9f23b96d55893036a8146aa1dd0b5c",
+      "rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50"
+    },
+    "seed": 24122026,
+    "source_sha256": {
+      "app.py": "23fdc576e8d084777c083babc368c747680c4da1e688b89209bb4131a0ae743b",
+      "evaluate.py": "d121c39565f10948b884ed71cafc2b42a1b6046416259fe3de231dcc1a9c3a03",
+      "patramguard/__init__.py": "9859daa55cef4043647b3a58da4d9b00540276e2615daf84d405fdb8bc268eda",
+      "patramguard/archive.py": "079601fda5aa73f339e8318c3c4fa74ff9e08ba9a198c7c0e17d7d2e359ac26e",
+      "patramguard/assets/fonts/DejaVuSansMono-Bold.ttf": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+      "patramguard/assets/fonts/DejaVuSansMono.ttf": "b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78",
+      "patramguard/assets/fonts/NotoSans-Bold.ttf": "1df075a380fc7cb898acf64c1f7b3b4dd780de3caa860178bf929de35817a913",
+      "patramguard/assets/fonts/NotoSans-Italic.ttf": "467e3f89eeca4108bb8710a2b9e0cf2281ac56d5b0609211a83776d0505eecb5",
+      "patramguard/assets/fonts/NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+      "patramguard/assets/fonts/NotoSerif-Bold.ttf": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce",
+      "patramguard/assets/fonts/NotoSerif-Regular.ttf": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+      "patramguard/audit.py": "c6ba6b54fc570c7329a7c97466b0e5a0ede15283443a1f979325465868778304",
+      "patramguard/challenges.py": "8458363b0a19a62cbe1bc6c4f90ca0726847b33e2594e10e8bc2f5194ae7830f",
+      "patramguard/colab.py": "4a874e095580605658acb1eb5b59cb9f1b6ecfe54dc3aed42efa9f3859b73c3e",
+      "patramguard/contracts.py": "d2d1c6e7bbd471fcf3b2d6ffbd03161f9f78713b2536d9e6cf1bb411af17c23b",
+      "patramguard/data.py": "fe6f4516768162a17dcf957b57c0993c11d38925f21e1063aad3f31f5c0586dd",
+      "patramguard/evidence.py": "e592604984fbb384e3b0b3d7baf117af0f7f4372c201d2a6f1dcf6f5a800af5b",
+      "patramguard/freeze.py": "b6298554f63e68e3fefad35dcbaa7c9cc03d1d516625970012752a6dd4b14de2",
+      "patramguard/geometry.py": "d71a4f72fe34111f8cd266f910faab2c5a488439a0ae50910fa9815d95c7e38a",
+      "patramguard/infer.py": "ef464a151adce5ace7a12d8e5915637173884337a11fd5b95e0702f67ba1750d",
+      "patramguard/integrity.py": "cb3188491b4d525c5ee6e5bdbb2052a5a00220c7c98ad70b9bcfc379c06fe898",
+      "patramguard/metrics.py": "314bae97708d972057c936c21a85495d6e7e9ef01cb9cb83090554c542d5889e",
+      "patramguard/money.py": "7e8c329a1f139f34786a743723a78fa90126222770fa75da19e0f8ab402dfb81",
+      "patramguard/photos.py": "ebba9a2f6ff0858ec8abe70e71457729aa157b437bac69ba19a43f870ecfa37d",
+      "patramguard/pipeline.py": "eb8822867c4dd962192d8fece194f53002eaaf75afe3bff1442fb397039d6b83",
+      "patramguard/prompts.py": "a5742ebb437f7d3e6e7166a094a02f86efa0b77e7ea2323a1fb55c6dc396fa55",
+      "patramguard/readers/__init__.py": "d809e22ec4adfb93cf3616bd3a8f1c2764939f850595d244d98f775228daf705",
+      "patramguard/readers/fixture.py": "7702ce979dcf75135377fc173831cb1534cafb841e829b14542617264af4f4d5",
+      "patramguard/readers/image_io.py": "182a6088283d5ee4c277b09dbad7851dd4abe69c317b5e9e1c89785f8bb8bb6a",
+      "patramguard/readers/patram.py": "43da4340ebc29182e47786f054e508c81757cc548fc9bfd3d4832297cf0a318c",
+      "patramguard/repro.py": "9dd5cfc3b66c296774c19085def8bb7f490cd231edf0c0067efb846e5c0f559e",
+      "patramguard/risk.py": "decd346c60d1839dc1218aec945ce65e0925168c7ca5bde63b093127230fbde4",
+      "patramguard/roles.py": "588ceb76aa77db36e9b9997f59d0ad05fe3797dc7fcd25a771e10bfbef69c5fc",
+      "patramguard/select_policy.py": "f24b9d77af8c6a9f00cf770c3d7ed810f76fd5114bff792474f260394dd82b01",
+      "patramguard/stress.py": "3e21f3062cdfc8257a84dafb4b029b4963ae142fa0c4ccb6f56961664411a853",
+      "patramguard/telemetry.py": "83edf9b60f51c557c6589526c972c5394bbffad6ecce9bb3fecff9af3bf60ca3",
+      "patramguard/verify.py": "68b64af34c71d10ca0af80976b048de86217e0d0362eb07676c7a64a8a2fd0ab",
+      "prompts/crop_transcribe.txt": "30cd20ff722001854ed48ebe9b86f75187b8e7f3eda0158d455cffcfacc30360",
+      "prompts/direct_invoice_json.txt": "b584e74c1113280e3c92955f5626571d2f2eb984ffaef1277ead4be1c3e58958",
+      "prompts/direct_invoice_plain.txt": "bebde401346d0424ee003b4a8b8338b7f67e3382fb7e879e501551e39fc21ba3",
+      "prompts/direct_receipt_json.txt": "a5aea6830159993afc0997ecd6f309b9db78adcc7558e09769156d99a1287eec",
+      "prompts/direct_receipt_plain.txt": "3a231b74007550494780da19177d79848c9e9a7b7306df900c86ebc64cdb795b",
+      "prompts/locate_boxes.txt": "36a6cdc0133b0fba242dfd5577b581e29afe173b6380bb69163620c841ffd8f9",
+      "prompts/locate_ids.txt": "55d834e930255e8c5abdd7d2fe7c71b7e85a6f29133cfdfe5adaa7dfd5cbfaf6",
+      "prompts/rows_json.txt": "865d05084cb3a583136de9eef20c83272b9f23b96d55893036a8146aa1dd0b5c",
+      "prompts/rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50",
+      "pyproject.toml": "2fb584a077633fe88646e625d7a8d86e80cf703c2baf911b946762f5d393f224",
+      "scripts/colab_g4_pipeline.py": "dc1109adaf9e8fa16122c2db649afa5a9a9f2b0fd3dd037e21306ecd7c2139c6",
+      "scripts/colab_milestone2_pilot.py": "f1792625cb3e6d29c659e7014d38b10b8c5e892666be1305c7498ff4d69def75",
+      "scripts/colab_milestone2b_pilots.py": "7cda7c768d34d322ee8613fd375d4e3bb737e2949ee1635c11aed402ead71424",
+      "scripts/process_phone_drive.py": "c0d89cd801fb50fe78dbaa1b36372d99ffcbbe5c08a953ae7a49146b253e6c6b",
+      "scripts/test_offline.py": "86f3fa40892c667e853e6da55f7ec71b7e05798d865a2b40909b1facecdef254",
+      "scripts/verify_batch_parity.py": "1787afdaf9b038684b0917346709ede7bec79520792ff8805ce29208218f9672",
+      "tests/test_batch_inference.py": "8444cb04892989361b80ac64c42ec9c5c93eb85c9d08abc870694def9a9f5aa2",
+      "tests/test_cli_metrics_and_hygiene.py": "6467d6863ed5c4e9b103ab773f9e802ed38222bad4036317c9a7698ffd6c6672",
+      "tests/test_repro_v2.py": "96a17def81a34b9fee0341093cba4df652fb6f682cef2be83e4a36309a047b36",
+      "tests/test_safety_v2.py": "2db96bd4fb4624ac5b8f69aaf2816a73849881bdb3415aeb75676936b17d50bf",
+      "tests/test_t01_t28_core.py": "fb2cdc43e508ac697820d7fe94581a41b3025aa8f39a90c3c95fd6f86c9f4ff1",
+      "tests/test_t29_t44_extensions.py": "7449902bee540158d90464a4ed1d520b814c2118cbbff93012281e436fb7a0b5"
+    },
+    "verifier_version": "2.0.0"
+  },
+  "cost_latency": {
+    "batch_fallback_pages": 0,
+    "batch_fallbacks": 0,
+    "cached_trace_reuses": 0,
+    "generation_attempts": 0,
+    "input_tokens": {
+      "max": null,
+      "min": null,
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "logical_calls": 0,
+    "output_tokens": {
+      "max": null,
+      "min": null,
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "raw_model_calls": 0,
+    "read_diagnostics": {},
+    "retries": 0,
+    "stage_wall_sec": {
+      "Control Mask": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Crop": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Locate": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass A": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass B": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Risk Scorer": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Target Mask": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Verifier": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      }
+    },
+    "technical_failures": 0
+  },
+  "duration_sec": 10.9014,
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-26T09:51:26.214438+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": null,
+    "gpu_name": "CPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.4.0-3-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {
+    "actual_cases": 14,
+    "blur_radius": 1.2,
+    "datasets": {
+      "hyperbots": {
+        "name": "hyperbots-inc/synthetic-invoice-totals",
+        "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc",
+        "split": "test"
+      },
+      "sroie": {
+        "name": "jsdnrs/ICDAR2019-SROIE",
+        "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c",
+        "split": "test"
+      }
+    },
+    "live_inference": false,
+    "manifest_hashes": {},
+    "model": {
+      "do_sample": false,
+      "dtype": "bfloat16",
+      "max_image_side": 1600,
+      "max_new_tokens_direct": 256,
+      "max_new_tokens_rows": 1024,
+      "model_id": "bharatgenai/Patram1.5-7B",
+      "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+    }
+  },
+  "note": "Offline fixture and software tests only. No Patram generation.",
+  "output_manifest": [
+    {
+      "bytes": 104,
+      "path": "command.txt",
+      "sha256": "be95b725074d6aab18f3d53ab2f9b73b7dd24e39fc539da99e3afd99ace762cc"
+    },
+    {
+      "bytes": 1032,
+      "path": "console.log",
+      "sha256": "3cdf0b37e693bc6757ab8041596471b6bb4b2dce40306cf27716fa159e1bb530"
+    },
+    {
+      "bytes": 213192,
+      "path": "git_diff.patch",
+      "sha256": "e6c39760467124106782e77fc82734f2a65e8f4fefbcfc651ddef21f509af45f"
+    },
+    {
+      "bytes": 929,
+      "path": "metrics.json",
+      "sha256": "3d1c662ed89faa28cd85685a8d98197942d7bbf3961c8018a22c5431fd980b81"
+    }
+  ],
+  "reader": "fixture",
+  "run_id": "20261226_095115_test_offline",
+  "run_status": "failed",
+  "scientific_status": "exploratory_post_hoc",
+  "stage": "test",
+  "started_at_utc": "2026-12-26T09:51:15.313024+00:00"
+}

@@ -59,6 +59,7 @@
   "manifests_audited": true,
   "manifests": {
     "roles": "data/manifests/roles.json",
+    "receipt_keys": "data/manifests/receipt_keys.json",
     "photos": "data/manifests/photos.json",
     "fit": "data/manifests/split_fit.json",
     "threshold": "data/manifests/split_threshold.json",

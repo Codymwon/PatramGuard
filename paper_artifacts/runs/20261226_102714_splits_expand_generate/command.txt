@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand generate --dataset study --out work/expansion-development/study01

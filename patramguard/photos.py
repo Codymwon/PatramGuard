@@ -384,6 +384,8 @@ def render_printable_sheet(spec: PrintableSheetSpec) -> Image.Image:
 
 def prepare_phone_pack(out_dir: Path, manifest_path: Path) -> dict[str, Any]:
     """Generate 30 printable sheets, combined PDF, answer key, shot list, and pending manifest."""
+    if manifest_path.exists() or (out_dir.exists() and any(out_dir.iterdir())):
+        raise FileExistsError("Choose new print pack and manifest paths")
     out_dir.mkdir(parents=True, exist_ok=True)
     sheets_dir = out_dir / "sheets"
     sheets_dir.mkdir(parents=True, exist_ok=True)
@@ -493,11 +495,11 @@ def prepare_phone_pack(out_dir: Path, manifest_path: Path) -> dict[str, Any]:
             "2. Fill out `work/phone_pack/collection_log_template.json` (set `human_provenance_confirmed: true` and audit any `_difficult` photo where glare/blur/cropping made the target genuinely unreadable to a human eye, updating `difficult_audited_action` to `abstain` or `review` with `audit_note`).",
             "3. Run EXIF stripping & manifest creation:",
             "   ```bash",
-            "   uv run python -m patramguard.photos ingest --raw-dir work/phone_raw --log work/phone_pack/collection_log_template.json --answer-key work/phone_pack/answer_key.json --out-dir work/phone_sanitised --manifest data/manifests/photos.json",
+            "   uv run python -m patramguard.photos ingest --raw-dir work/phone_raw --log work/phone_pack/collection_log_template.json --answer-key work/phone_pack/answer_key.json --out-dir work/phone_pack/captures --manifest work/phone_pack/audited.json",
             "   ```",
             "4. Validate provenance before freezing:",
             "   ```bash",
-            "   uv run python -m patramguard.photos validate --manifest data/manifests/photos.json",
+            "   uv run python -m patramguard.photos validate --manifest work/phone_pack/audited.json",
             "   ```",
         ]
     )
@@ -535,6 +537,8 @@ def ingest_phone_photos(
     manifest_path: Path,
 ) -> dict[str, Any]:
     """Strip EXIF, preserve resolution, hash sanitised RGB captures, and write audited photos manifest."""
+    if manifest_path.exists() or (out_dir.exists() and any(out_dir.iterdir())):
+        raise FileExistsError("Choose new photo output and manifest paths")
     log = json.loads(log_path.read_text(encoding="utf-8"))
     key_data = json.loads(answer_key_path.read_text(encoding="utf-8"))
     by_sheet = {s["sheet_id"]: s for s in key_data["sheets"]}
@@ -617,6 +621,10 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
         return {"status": "pending", "valid": True, "reason": "Photo suite pending collection"}
 
     errors: list[str] = []
+    if m.get("status") != "audited":
+        errors.append("Expected audited status")
+    if "manifest_hash" in m and m["manifest_hash"] != sha256_json({k: v for k, v in m.items() if k != "manifest_hash"}):
+        errors.append("Photo manifest hash mismatch")
     if not m.get("human_provenance_confirmed", False):
         errors.append("human_provenance_confirmed must be true (EXIF/extension alone cannot certify camera capture)")
     if not m.get("collector_name") or not m.get("phone_model"):
@@ -644,6 +652,11 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
         if not p.exists():
             errors.append(f"Missing image file: {p}")
             continue
+        if c.get("file_sha256") and sha256_file(p) != c["file_sha256"]:
+            errors.append(f"File hash mismatch for {c['case_id']}")
+        with Image.open(p) as src:
+            if src.getexif():
+                errors.append("Photo still contains EXIF metadata")
         img = load_sanitized_image(p)
         actual_hash = image_sha256(img)
         if actual_hash != c.get("image_sha256"):
@@ -666,6 +679,12 @@ def validate_photos_manifest(manifest_path: Path, *, declared: bool = True) -> d
     return {"status": "audited", "valid": True, "n_sheets": expected_sheets, "n_photos": len(captures)}
 
 
+def retake_eligible(status: str, reason: str | None) -> bool:
+    return status != "accept" and reason != "ARITHMETIC_CONFLICT" and (
+        status == "abstain" or reason in {"UNREADABLE_TARGET", "MISSING_TARGET", "INCOMPLETE_EVIDENCE",
+                                         "EVIDENCE_UNLOCALISED", "CROP_CONFLICT"})
+
+
 def score_photo_retake_workflow(
     paired_results: Sequence[dict[str, Any]],
 ) -> dict[str, Any]:
@@ -676,7 +695,6 @@ def score_photo_retake_workflow(
       difficult_status, difficult_correct, difficult_reason,
       guided_status, guided_correct
     """
-    capture_issue_reasons = {"UNREADABLE_TARGET", "MISSING_TARGET", "INCOMPLETE_EVIDENCE", "EVIDENCE_UNLOCALISED", "CROP_CONFLICT"}
     n_sheets = len(paired_results)
     first_pass_accept = sum(1 for r in paired_results if r["difficult_status"] == "accept")
     first_pass_correct = sum(1 for r in paired_results if r["difficult_status"] == "accept" and r["difficult_correct"])
@@ -696,7 +714,7 @@ def score_photo_retake_workflow(
         if r.get("difficult_reason") == "ARITHMETIC_CONFLICT":
             retake_not_requested += 1
             continue
-        if r.get("difficult_reason") in capture_issue_reasons or r["difficult_status"] == "abstain":
+        if retake_eligible(r["difficult_status"], r.get("difficult_reason")):
             eligible_retakes += 1
             if r["guided_status"] == "accept":
                 if r["guided_correct"]:
@@ -729,37 +747,44 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     p_prep = sub.add_parser("prepare", help="Generate 30 printable sheets, PDF, shot list, and answer key")
     p_prep.add_argument("--out", default="work/phone_pack")
-    p_prep.add_argument("--manifest", default="data/manifests/photos.json")
+    p_prep.add_argument("--manifest", default="work/phone_pack/pending.json")
 
     p_ing = sub.add_parser("ingest", help="Sanitise raw phone photos (strip EXIF) and build audited manifest")
     p_ing.add_argument("--raw-dir", required=True)
     p_ing.add_argument("--log", required=True)
     p_ing.add_argument("--answer-key", required=True)
-    p_ing.add_argument("--out-dir", default="work/phone_sanitised")
-    p_ing.add_argument("--manifest", default="data/manifests/photos.json")
+    p_ing.add_argument("--out-dir", default="work/phone_pack/captures")
+    p_ing.add_argument("--manifest", default="work/phone_pack/audited.json")
 
     p_val = sub.add_parser("validate", help="Validate audited phone photo manifest provenance")
     p_val.add_argument("--manifest", default="data/manifests/photos.json")
     p_val.add_argument("--allow-pending", action="store_true")
 
     args = parser.parse_args(argv)
+    with RunArchiver(stage="splits", tag=f"phone_{args.cmd}", reader="fixture") as archiver:
+        return _run(args, archiver)
+
+
+def _run(args, archiver):
     if args.cmd == "prepare":
-        archiver = RunArchiver(stage="splits", tag="phone_pack_prepare", reader="fixture", scientific_status="dev")
         res = prepare_phone_pack(Path(args.out), Path(args.manifest))
         archiver.finalize(exit_code=0, run_status="complete", metrics=res, note="Prepared 30-sheet physical print pack", log_milestone=True)
         print(json.dumps(res, indent=2))
         return 0
     if args.cmd == "ingest":
         res = ingest_phone_photos(Path(args.raw_dir), Path(args.log), Path(args.answer_key), Path(args.out_dir), Path(args.manifest))
-        print(json.dumps({"status": res["status"], "n_photos": res["n_photos"], "manifest_hash": res["manifest_hash"]}, indent=2))
+        summary = validate_photos_manifest(Path(args.manifest))
+        archiver.finalize(metrics=summary, log_milestone=True, note="Validated new private capture pack")
+        print(json.dumps(summary, indent=2))
         return 0
     if args.cmd == "validate":
         try:
             res = validate_photos_manifest(Path(args.manifest), declared=not args.allow_pending)
+            archiver.finalize(metrics=res, log_milestone=True, note="Photo integrity check")
             print(json.dumps(res, indent=2))
             return 0
         except Exception as exc:
-            print(f"Photo validation failed: {exc}", file=sys.stderr)
+            print(f"Photo validation failed ({type(exc).__name__})", file=sys.stderr)
             return 2
     return 2
 

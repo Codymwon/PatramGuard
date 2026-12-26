@@ -1,0 +1,22 @@
+{
+  "pytest": {
+    "cases": [
+      "test_catalogue_and_gates",
+      "test_external_schemas_and_translation",
+      "test_private_local_intake",
+      "test_pack_seal_and_pdf",
+      "test_overlap_and_profile_tampering",
+      "test_resume_immutable_and_corruption",
+      "test_projection_raw_before_parse",
+      "test_capture_gate",
+      "test_cli_end_to_end",
+      "test_reviewer"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "passed": 10,
+    "skipped": 0,
+    "tests": 10
+  },
+  "reader": "fixture"
+}

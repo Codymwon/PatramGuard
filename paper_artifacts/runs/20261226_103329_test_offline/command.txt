@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/expansion/test_workflow.py

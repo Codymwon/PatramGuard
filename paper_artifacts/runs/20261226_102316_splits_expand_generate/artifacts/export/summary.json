@@ -1,0 +1,61 @@
+{
+  "reader": "fixture",
+  "requests": 604,
+  "routes": {
+    "bilingual": {
+      "abstain": 60,
+      "accept": 120,
+      "review": 60
+    },
+    "cards": {
+      "abstain": 2,
+      "accept": 4,
+      "review": 2
+    },
+    "controls": {
+      "abstain": 0,
+      "accept": 0,
+      "review": 8
+    },
+    "documents": {
+      "abstain": 1,
+      "accept": 2,
+      "review": 2
+    },
+    "fields": {
+      "abstain": 11,
+      "accept": 11,
+      "review": 11
+    },
+    "financial": {
+      "abstain": 4,
+      "accept": 66,
+      "review": 22
+    },
+    "forms": {
+      "abstain": 2,
+      "accept": 2,
+      "review": 0
+    },
+    "marks": {
+      "abstain": 48,
+      "accept": 96,
+      "review": 48
+    },
+    "passages": {
+      "abstain": 1,
+      "accept": 1,
+      "review": 0
+    },
+    "tables": {
+      "abstain": 4,
+      "accept": 8,
+      "review": 8
+    }
+  },
+  "shaping": {
+    "freetype2": "2.13.3",
+    "harfbuzz": "11.2.1",
+    "raqm": "0.10.1"
+  }
+}

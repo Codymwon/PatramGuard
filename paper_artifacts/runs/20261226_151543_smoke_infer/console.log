@@ -1,0 +1,2 @@
+WARNING: Running in fixture mode (Simulated readings · software test only).
+[patramguard] reader=fixture policy=B3 status=accept reason=VERIFIED_BALANCE lat_a=0.0166s lat_b=0.016s

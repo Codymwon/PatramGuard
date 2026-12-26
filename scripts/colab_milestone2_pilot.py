@@ -10,32 +10,16 @@ from pathlib import Path
 
 
 def main() -> int:
-    # 1. Resolve HF_TOKEN from env or Colab Secrets (never print it!)
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        try:
-            from google.colab import userdata  # type: ignore
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from patramguard.archive import RunArchiver
+    from patramguard.colab import setup_drive
+    setup_drive()
+    with RunArchiver(stage="pilot", tag="pin_revisions", reader="patram") as run:
+        return _pin(run)
 
-            token = userdata.get("HF_TOKEN")
-            if token:
-                os.environ["HF_TOKEN"] = token
-        except Exception:
-            pass
-    if not token:
-        print("ERROR: Set HF_TOKEN in Colab Secrets (named 'HF_TOKEN') or environment.", file=sys.stderr)
-        return 2
 
-    # 2. Verify Drive mirror & HF cache on Drive if mounted
-    drive_root = Path("/content/drive/MyDrive/PatramGuard_Artifacts")
-    if Path("/content/drive/MyDrive").exists():
-        drive_root.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("PATRAMGUARD_DRIVE_MIRROR", str(drive_root))
-        hf_home = drive_root / "hf_cache"
-        hf_home.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("HF_HOME", str(hf_home))
-        print(f"Google Drive mirror active: {drive_root}")
-        print(f"HF_HOME cache on Drive:     {hf_home}")
-
+def _pin(run):
+    token = os.environ["HF_TOKEN"]
     # 3. Print GPU / CUDA / PyTorch diagnostics and snapshot env
     import torch  # type: ignore
 
@@ -50,10 +34,7 @@ def main() -> int:
         print("ERROR: No CUDA GPU attached in Colab runtime.", file=sys.stderr)
         return 2
 
-    env_dir = Path("paper_artifacts/env")
-    env_dir.mkdir(parents=True, exist_ok=True)
-    freeze_out = subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True)
-    (env_dir / "colab_pip_freeze.txt").write_text(freeze_out, encoding="utf-8")
+    env_dir = run.local_trace_dir
 
     # 4. Resolve exact 40-char commit SHAs for Patram 1.5 and both public datasets
     from huggingface_hub import HfApi, hf_hub_download  # type: ignore
@@ -76,12 +57,12 @@ def main() -> int:
             revision=model_sha,
             token=token,
         )
-        print(f"\nDownloaded examples/hf_examples.py to: {ex_path}")
+        print("Downloaded the pinned example for private inspection.")
         (env_dir / "patram_hf_examples_snapshot.py").write_text(
             Path(ex_path).read_text(encoding="utf-8"), encoding="utf-8"
         )
     except Exception as exc:
-        print(f"Note: Could not fetch examples/hf_examples.py directly ({exc}); inspect repo files via HfApi.")
+        raise RuntimeError("Cannot inspect the pinned model adapter") from exc
 
     # 6. Update config/dev.json with resolved SHAs
     dev_cfg_path = Path("config/dev.json")
@@ -89,10 +70,17 @@ def main() -> int:
     cfg["model"]["revision"] = model_sha
     cfg["datasets"]["hyperbots"]["revision"] = hb_sha
     cfg["datasets"]["sroie"]["revision"] = sroie_sha
+    dev_cfg_path = Path("work") / run.run_id / "candidate.json"
+    dev_cfg_path.parent.mkdir(parents=True)
+    cfg["manifests_audited"] = False
     dev_cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
     os.environ["PATRAM_REVISION"] = model_sha
     print(f"\nUpdated {dev_cfg_path} with pinned SHAs.")
 
+    run.configure(dev_cfg_path, cfg)
+    run.copy_into_artifacts(dev_cfg_path)
+    run.finalize(metrics={"model": model_sha, "hyperbots": hb_sha, "sroie": sroie_sha},
+                 log_milestone=True, note="New development pins. Existing settings preserved.")
     # 7. Run 4-way Format Pilot (10 dev pages x 4 prompts = 40 calls)
     print("\nRunning Milestone 2 Format Pilot (40 calls)...")
     rc = subprocess.call(
@@ -100,13 +88,11 @@ def main() -> int:
             sys.executable,
             "evaluate.py",
             "--config",
-            "config/dev.json",
+            str(dev_cfg_path),
             "--suite",
             "pilot",
             "--reader",
             "patram",
-            "--out",
-            "results/pilot",
         ]
     )
     print(f"Pilot finished with exit code {rc}.")

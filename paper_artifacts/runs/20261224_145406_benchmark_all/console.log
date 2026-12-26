@@ -1,0 +1,2 @@
+[evaluate] run=20261224_145406_benchmark_all out=/tmp/pytest-of-aadith/pytest-12/test_evaluate_rejects_fixture_0/all
+Error: --reader fixture is strictly forbidden for suite 'all'. Use --reader patram with authorized model access.

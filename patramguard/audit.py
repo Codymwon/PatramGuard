@@ -80,6 +80,14 @@ def evaluate_locked_audit(
             f"got {list(requested_policies)!r} (T44)"
         )
 
+    if not audit_case_records or not policy_hash:
+        raise ValueError("Missing audit cases or policy hash")
+    for field in ("case_id", "base_id"):
+        if len({r.get(field) for r in audit_case_records if r.get(field)}) != len(audit_case_records):
+            raise ValueError(f"Missing or duplicate audit {field}")
+    if any(r["status"] not in ("review", "abstain", "accept") or type(r["correct"]) is not bool
+           for r in audit_case_records):
+        raise ValueError("Invalid audit decision")
     # Check split leakage (T39)
     audit_ids = {str(r["case_id"]) for r in audit_case_records} | {
         str(r["base_id"]) for r in audit_case_records if "base_id" in r
@@ -103,6 +111,11 @@ def evaluate_locked_audit(
         "population": population_name,
         "independence_assumption": independence_assumption,
         "N": n,
+        "correct_yield": c / n,
+        "technical_failures": sum(r["status"] == "review" and r.get("reason_code") == "TECHNICAL_FAILURE"
+                                  for r in audit_case_records),
+        "silent_errors_per_100": 100 * w / n,
+        "human_followup": (r_cnt + u_cnt) / n,
         "C": c,
         "W": w,
         "A": a,

@@ -14,7 +14,7 @@ import numpy as np
 
 from patramguard.archive import save_dual_figure
 from patramguard.audit import exact_mcnemar, upper_error_95
-from patramguard.money import parse_money
+from patramguard.money import parse_money, currency_family
 
 
 def compute_counts_and_rates(
@@ -72,7 +72,7 @@ def _decimal_equal(a: str | None, b: str | None) -> bool:
     pb = parse_money(str(b))
     if pa.magnitude is None or pb.magnitude is None:
         return False
-    return pa.magnitude == pb.magnitude
+    return pa.value == pb.value
 
 
 def _roles_equal(pred_role: str | None, gold_role: str | None) -> bool:
@@ -142,6 +142,13 @@ def is_decision_correct(
     amt_ok = _decimal_equal(pred_amt, str(gold_amt) if gold_amt is not None else None)
     if not amt_ok:
         return False, "wrong_amount"
+    if strict_role:
+        mark = reference.get("currency_mark") or reference.get("expected_currency")
+        gold = parse_money(str(gold_amt))
+        expected = currency_family(mark) if mark else gold.currency_family
+        actual = currency_family(ans["currency_mark"]) if ans.get("currency_mark") else None
+        if expected and expected != actual:
+            return False, "wrong_currency"
     if strict_role and gold_role is not None:
         if not _roles_equal(pred_role, str(gold_role)):
             return False, "wrong_role"
@@ -156,6 +163,7 @@ def score_policy_records(
     """Aggregate strict (and amount-only) counts, rates, latency, and call stats."""
     c = w = r = u = tech = 0
     c_amt = w_amt = 0
+    answerable = answerable_accepted = 0
     latencies: list[float] = []
     standalone_calls: list[int] = []
     failures: list[dict[str, Any]] = []
@@ -164,6 +172,11 @@ def score_policy_records(
         dec = rec["decision"]
         ref = rec["reference"]
         status = dec["status"]
+        if status not in ("accept", "review", "abstain"):
+            raise ValueError("Unknown decision status")
+        if ref.get("expected_action", "accept") == "accept":
+            answerable += 1
+            answerable_accepted += int(status == "accept")
         if status == "review":
             r += 1
             if dec.get("reason_code") == "TECHNICAL_FAILURE":
@@ -216,6 +229,11 @@ def score_policy_records(
     out["standalone_calls_per_page"] = (
         round(float(np.mean(standalone_calls)), 4) if standalone_calls else None
     )
+    out["answerable_n"] = answerable
+    out["answerable_accepted"] = answerable_accepted
+    out["answerable_coverage"] = answerable_accepted / answerable if answerable else None
+    out["standalone_calls_total"] = sum(standalone_calls) if standalone_calls else None
+    out["standalone_latency_total_sec"] = sum(latencies) if latencies else None
     out["wrong_approvals_detail"] = failures
     return out
 
@@ -349,13 +367,17 @@ def compute_paired_policy_comparison(
     """Compare two policies (e.g. B0 vs B3) on identical ordered cases with exact McNemar."""
     by_id_a = {r["case_id"]: r for r in records_a}
     by_id_b = {r["case_id"]: r for r in records_b}
-    common = sorted(set(by_id_a.keys()) & set(by_id_b.keys()))
+    if (not by_id_a or by_id_a.keys() != by_id_b.keys()
+            or len(by_id_a) != len(records_a) or len(by_id_b) != len(records_b)):
+        raise ValueError("Paired comparisons require identical unique case IDs")
+    common = sorted(by_id_a)
     b_only_a_wrong = 0
     c_only_b_wrong = 0
     correct_lost = 0
     correct_gained = 0
     transitions: dict[str, int] = {}
 
+    groups = {}
     for cid in common:
         ra, rb = by_id_a[cid], by_id_b[cid]
         da, db = ra["decision"], rb["decision"]
@@ -366,6 +388,10 @@ def compute_paired_policy_comparison(
         ca = da["status"] == "accept" and oka
         cb = db["status"] == "accept" and okb
 
+        if ra.get("base_id") != rb.get("base_id") or ra["reference"] != rb["reference"]:
+            raise ValueError("Paired cases must agree on reference and group")
+        group = ra.get("base_id") or cid
+        groups.setdefault(group, []).append((int(wa), int(wb)))
         if wa and not wb:
             b_only_a_wrong += 1
         elif wb and not wa:
@@ -380,8 +406,12 @@ def compute_paired_policy_comparison(
         tkey = f"{lbl_a}->{lbl_b}"
         transitions[tkey] = transitions.get(tkey, 0) + 1
 
+    grouped = [(any(x[0] for x in cases), any(x[1] for x in cases)) for cases in groups.values()]
     return {
         "n_paired": len(common),
+        "any_wrong_per_group_mcnemar": exact_mcnemar(sum(a and not b for a,b in grouped),
+                                                      sum(b and not a for a,b in grouped)),
+        "wrong_delta_cluster_bootstrap": paired_cluster_bootstrap_ci(groups),
         "wrong_approvals_prevented_b_minus_a": b_only_a_wrong,
         "new_wrong_approvals_in_b": c_only_b_wrong,
         "correct_approvals_lost": correct_lost,
@@ -488,7 +518,7 @@ def score_stress_diagnostics(records: Sequence[dict[str, Any]]) -> dict[str, Any
 
     def _brief(lst: list[dict[str, Any]]) -> dict[str, Any]:
         s = score_policy_records(lst, strict_role=True)
-        return {k: s[k] for k in ("N", "C", "W", "A", "R", "U", "accepted_accuracy", "coverage")}
+        return {k: v for k, v in s.items() if k != "wrong_approvals_detail"}
 
     return {
         "n_bases": len(base_ids),
@@ -512,6 +542,8 @@ def score_stress_diagnostics(records: Sequence[dict[str, Any]]) -> dict[str, Any
         },
         "off_box_advance": {
             "intact": _brief(offbox_orig),
+            "answerable": _brief([r for r in records if r["reference"].get("case_type") == "off_box_advance"
+                                  and r["reference"].get("expected_action") == "accept"]),
             "masked": {
                 "N": len(offbox_miss),
                 "correct_abstain": sum(1 for r in offbox_miss if r["decision"]["status"] == "abstain"),
@@ -562,9 +594,10 @@ def generate_tradeoff_and_risk_plots(
             cov = pt.get("coverage")
             if acc is None or rev is None:
                 continue
-            ax.scatter(rev * 100.0, acc * 100.0, s=70, zorder=4)
             lbl = f"{pt['policy']} (cov {cov*100:.0f}%)" if cov is not None else pt["policy"]
-            ax.annotate(lbl, (rev * 100.0, acc * 100.0), textcoords="offset points", xytext=(5, 4), fontsize=8)
+            ax.scatter(rev * 100.0, acc * 100.0, s=70, zorder=4, label=lbl)
+        if ax.collections:
+            ax.legend(fontsize=8, loc="best")
         ax.set_title(f"{suite}{title_suffix}")
         ax.set_xlabel("Review share (%)")
         ax.set_ylabel("Accepted accuracy (%)")
@@ -587,8 +620,9 @@ def generate_tradeoff_and_risk_plots(
             cov = pt.get("coverage")
             if err is None or cov is None:
                 continue
-            ax.scatter(cov * 100.0, err * 100.0, s=70, zorder=4)
-            ax.annotate(pt["policy"], (cov * 100.0, err * 100.0), textcoords="offset points", xytext=(5, 4), fontsize=8)
+            ax.scatter(cov * 100.0, err * 100.0, s=70, zorder=4, label=pt["policy"])
+        if ax.collections:
+            ax.legend(fontsize=8, loc="best")
         ax.axhline(1.0, color="crimson", linestyle=":", linewidth=1.2, label="1% reference")
         ax.set_title(f"{suite}{title_suffix}")
         ax.set_xlabel("Automatic coverage (%)")

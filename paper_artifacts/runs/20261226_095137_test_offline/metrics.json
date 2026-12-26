@@ -1,0 +1,13 @@
+{
+  "pytest": {
+    "cases": [
+      "test_reviewer_fixture_and_label_pair"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "passed": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "reader": "fixture"
+}

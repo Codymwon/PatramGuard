@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/work/20261226_100410_repro_source_release/reinstalled/PatramGuard/.venv/bin/python' evaluate.py --suite smoke --reader fixture

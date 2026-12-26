@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py tests/test_repro_v2.py -k 'escape_archive or signed_rows or receipt_export or source_release'

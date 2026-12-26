@@ -1,0 +1,238 @@
+{
+  "code_provenance": {
+    "command": "'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image /tmp/pytest-of-aadith/pytest-12/test_cli_infer_fixture_and_no_0/examples/advance.png --task invoice_payable --reader fixture",
+    "config": {},
+    "git_commit": "77303e95a9ea6018bdbeb98444637b7a2ee47a32",
+    "git_dirty": true,
+    "parser_version": "2.0.0",
+    "policies": {},
+    "prompt_hashes": {
+      "crop_transcribe.txt": "30cd20ff722001854ed48ebe9b86f75187b8e7f3eda0158d455cffcfacc30360",
+      "direct_invoice_json.txt": "b584e74c1113280e3c92955f5626571d2f2eb984ffaef1277ead4be1c3e58958",
+      "direct_invoice_plain.txt": "bebde401346d0424ee003b4a8b8338b7f67e3382fb7e879e501551e39fc21ba3",
+      "direct_receipt_json.txt": "a5aea6830159993afc0997ecd6f309b9db78adcc7558e09769156d99a1287eec",
+      "direct_receipt_plain.txt": "3a231b74007550494780da19177d79848c9e9a7b7306df900c86ebc64cdb795b",
+      "locate_boxes.txt": "36a6cdc0133b0fba242dfd5577b581e29afe173b6380bb69163620c841ffd8f9",
+      "locate_ids.txt": "55d834e930255e8c5abdd7d2fe7c71b7e85a6f29133cfdfe5adaa7dfd5cbfaf6",
+      "rows_json.txt": "865d05084cb3a583136de9eef20c83272b9f23b96d55893036a8146aa1dd0b5c",
+      "rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50"
+    },
+    "seed": 24122026,
+    "source_sha256": {
+      "app.py": "c7c8995cd139420ef6da78eac3843b0ae956cc84cddaa87c8a95e5a67ceb3ee0",
+      "evaluate.py": "d121c39565f10948b884ed71cafc2b42a1b6046416259fe3de231dcc1a9c3a03",
+      "patramguard/__init__.py": "9859daa55cef4043647b3a58da4d9b00540276e2615daf84d405fdb8bc268eda",
+      "patramguard/archive.py": "079601fda5aa73f339e8318c3c4fa74ff9e08ba9a198c7c0e17d7d2e359ac26e",
+      "patramguard/assets/fonts/DejaVuSansMono-Bold.ttf": "738db66c1f30008ddc331e46ba373f0b28c9455f54f0174e4aee670d6999193a",
+      "patramguard/assets/fonts/DejaVuSansMono.ttf": "b5babc084554ebdd142fe099d8b7c573ff161738bca913723d3e84f5c3df1c78",
+      "patramguard/assets/fonts/NotoSans-Bold.ttf": "1df075a380fc7cb898acf64c1f7b3b4dd780de3caa860178bf929de35817a913",
+      "patramguard/assets/fonts/NotoSans-Italic.ttf": "467e3f89eeca4108bb8710a2b9e0cf2281ac56d5b0609211a83776d0505eecb5",
+      "patramguard/assets/fonts/NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+      "patramguard/assets/fonts/NotoSerif-Bold.ttf": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce",
+      "patramguard/assets/fonts/NotoSerif-Regular.ttf": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+      "patramguard/audit.py": "c6ba6b54fc570c7329a7c97466b0e5a0ede15283443a1f979325465868778304",
+      "patramguard/challenges.py": "8458363b0a19a62cbe1bc6c4f90ca0726847b33e2594e10e8bc2f5194ae7830f",
+      "patramguard/colab.py": "4a874e095580605658acb1eb5b59cb9f1b6ecfe54dc3aed42efa9f3859b73c3e",
+      "patramguard/contracts.py": "d2d1c6e7bbd471fcf3b2d6ffbd03161f9f78713b2536d9e6cf1bb411af17c23b",
+      "patramguard/data.py": "fe6f4516768162a17dcf957b57c0993c11d38925f21e1063aad3f31f5c0586dd",
+      "patramguard/evidence.py": "e592604984fbb384e3b0b3d7baf117af0f7f4372c201d2a6f1dcf6f5a800af5b",
+      "patramguard/freeze.py": "b6298554f63e68e3fefad35dcbaa7c9cc03d1d516625970012752a6dd4b14de2",
+      "patramguard/geometry.py": "d71a4f72fe34111f8cd266f910faab2c5a488439a0ae50910fa9815d95c7e38a",
+      "patramguard/infer.py": "ef464a151adce5ace7a12d8e5915637173884337a11fd5b95e0702f67ba1750d",
+      "patramguard/integrity.py": "cb3188491b4d525c5ee6e5bdbb2052a5a00220c7c98ad70b9bcfc379c06fe898",
+      "patramguard/metrics.py": "314bae97708d972057c936c21a85495d6e7e9ef01cb9cb83090554c542d5889e",
+      "patramguard/money.py": "7e8c329a1f139f34786a743723a78fa90126222770fa75da19e0f8ab402dfb81",
+      "patramguard/photos.py": "b66389a7273967a44f7c98fa2adc770fab08741f3a618b604b6dc132a651c05c",
+      "patramguard/pipeline.py": "eb8822867c4dd962192d8fece194f53002eaaf75afe3bff1442fb397039d6b83",
+      "patramguard/prompts.py": "a5742ebb437f7d3e6e7166a094a02f86efa0b77e7ea2323a1fb55c6dc396fa55",
+      "patramguard/readers/__init__.py": "d809e22ec4adfb93cf3616bd3a8f1c2764939f850595d244d98f775228daf705",
+      "patramguard/readers/fixture.py": "7702ce979dcf75135377fc173831cb1534cafb841e829b14542617264af4f4d5",
+      "patramguard/readers/image_io.py": "182a6088283d5ee4c277b09dbad7851dd4abe69c317b5e9e1c89785f8bb8bb6a",
+      "patramguard/readers/patram.py": "43da4340ebc29182e47786f054e508c81757cc548fc9bfd3d4832297cf0a318c",
+      "patramguard/repro.py": "9dd5cfc3b66c296774c19085def8bb7f490cd231edf0c0067efb846e5c0f559e",
+      "patramguard/risk.py": "decd346c60d1839dc1218aec945ce65e0925168c7ca5bde63b093127230fbde4",
+      "patramguard/roles.py": "588ceb76aa77db36e9b9997f59d0ad05fe3797dc7fcd25a771e10bfbef69c5fc",
+      "patramguard/select_policy.py": "f24b9d77af8c6a9f00cf770c3d7ed810f76fd5114bff792474f260394dd82b01",
+      "patramguard/stress.py": "3e21f3062cdfc8257a84dafb4b029b4963ae142fa0c4ccb6f56961664411a853",
+      "patramguard/telemetry.py": "83edf9b60f51c557c6589526c972c5394bbffad6ecce9bb3fecff9af3bf60ca3",
+      "patramguard/verify.py": "68b64af34c71d10ca0af80976b048de86217e0d0362eb07676c7a64a8a2fd0ab",
+      "prompts/crop_transcribe.txt": "30cd20ff722001854ed48ebe9b86f75187b8e7f3eda0158d455cffcfacc30360",
+      "prompts/direct_invoice_json.txt": "b584e74c1113280e3c92955f5626571d2f2eb984ffaef1277ead4be1c3e58958",
+      "prompts/direct_invoice_plain.txt": "bebde401346d0424ee003b4a8b8338b7f67e3382fb7e879e501551e39fc21ba3",
+      "prompts/direct_receipt_json.txt": "a5aea6830159993afc0997ecd6f309b9db78adcc7558e09769156d99a1287eec",
+      "prompts/direct_receipt_plain.txt": "3a231b74007550494780da19177d79848c9e9a7b7306df900c86ebc64cdb795b",
+      "prompts/locate_boxes.txt": "36a6cdc0133b0fba242dfd5577b581e29afe173b6380bb69163620c841ffd8f9",
+      "prompts/locate_ids.txt": "55d834e930255e8c5abdd7d2fe7c71b7e85a6f29133cfdfe5adaa7dfd5cbfaf6",
+      "prompts/rows_json.txt": "865d05084cb3a583136de9eef20c83272b9f23b96d55893036a8146aa1dd0b5c",
+      "prompts/rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50",
+      "pyproject.toml": "2fb584a077633fe88646e625d7a8d86e80cf703c2baf911b946762f5d393f224",
+      "scripts/colab_g4_pipeline.py": "dc1109adaf9e8fa16122c2db649afa5a9a9f2b0fd3dd037e21306ecd7c2139c6",
+      "scripts/colab_milestone2_pilot.py": "246af7efb7dc974182cdbc27b21f1202bf25d0b259a8637375f6c777deab036c",
+      "scripts/colab_milestone2b_pilots.py": "89719eeb1a627281abdf829b2f053ec047d81a875825aca4bc652477a3d19aec",
+      "scripts/process_phone_drive.py": "c0d89cd801fb50fe78dbaa1b36372d99ffcbbe5c08a953ae7a49146b253e6c6b",
+      "scripts/test_offline.py": "86f3fa40892c667e853e6da55f7ec71b7e05798d865a2b40909b1facecdef254",
+      "scripts/verify_batch_parity.py": "ba0132a39a542464c99511374228e0feb7788f89d60fd45daba732378d716c94",
+      "tests/test_batch_inference.py": "8444cb04892989361b80ac64c42ec9c5c93eb85c9d08abc870694def9a9f5aa2",
+      "tests/test_cli_metrics_and_hygiene.py": "6467d6863ed5c4e9b103ab773f9e802ed38222bad4036317c9a7698ffd6c6672",
+      "tests/test_repro_v2.py": "cb6a96d4b655d9a369a022483a7dc52ce05f9611a56c1074ea6f05b7411cd344",
+      "tests/test_safety_v2.py": "2db96bd4fb4624ac5b8f69aaf2816a73849881bdb3415aeb75676936b17d50bf",
+      "tests/test_t01_t28_core.py": "fb2cdc43e508ac697820d7fe94581a41b3025aa8f39a90c3c95fd6f86c9f4ff1",
+      "tests/test_t29_t44_extensions.py": "7449902bee540158d90464a4ed1d520b814c2118cbbff93012281e436fb7a0b5"
+    },
+    "verifier_version": "2.0.0"
+  },
+  "cost_latency": {
+    "batch_fallback_pages": 0,
+    "batch_fallbacks": 0,
+    "cached_trace_reuses": 0,
+    "generation_attempts": 0,
+    "input_tokens": {
+      "max": null,
+      "min": null,
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "logical_calls": 2,
+    "output_tokens": {
+      "max": null,
+      "min": null,
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "raw_model_calls": 2,
+    "read_diagnostics": {
+      "direct.ok": 1,
+      "rows.ok": 1
+    },
+    "retries": 0,
+    "stage_wall_sec": {
+      "Control Mask": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Crop": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Locate": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass A": {
+        "mean": 0.014,
+        "n": 1,
+        "p50": 0.014,
+        "p95": 0.014,
+        "total": 0.014
+      },
+      "Pass B": {
+        "mean": 0.0139,
+        "n": 1,
+        "p50": 0.0139,
+        "p95": 0.0139,
+        "total": 0.0139
+      },
+      "Risk Scorer": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Target Mask": {
+        "mean": null,
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Verifier": {
+        "mean": 0.0012384720030240715,
+        "n": 1,
+        "p50": 0.0012384720030240715,
+        "p95": 0.0012384720030240715,
+        "total": 0.0012384720030240715
+      }
+    },
+    "technical_failures": 0
+  },
+  "duration_sec": 0.6632,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-24T14:54:04.894473+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": null,
+    "gpu_name": "CPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {
+    "actual_cases": 1,
+    "expected_cases": 1
+  },
+  "note": "Single-page CLI request",
+  "output_manifest": [
+    {
+      "bytes": 453,
+      "path": "artifacts/progress.jsonl",
+      "sha256": "1806b2b2be5dc2bcef7bbf6739dbd4aa66f4777f5a479a2490be8f2414bae8e0"
+    },
+    {
+      "bytes": 211,
+      "path": "command.txt",
+      "sha256": "c11880226b5283098acdb3f86ca049a631e76bab8db124d47546e406366b9c94"
+    },
+    {
+      "bytes": 181,
+      "path": "console.log",
+      "sha256": "59300c04aceac52358c4a40112cb50cc31408b0053dea93c807a30350d3d9933"
+    },
+    {
+      "bytes": 175988,
+      "path": "git_diff.patch",
+      "sha256": "8ae2b8f4a3e04d3545d389f41738160cb97325745e2366bc59f9bbc3c274229e"
+    },
+    {
+      "bytes": 340,
+      "path": "metrics.json",
+      "sha256": "e9e6a6cae10f4a03c1b0b7b8145c06a5e1ccac89041587b5d7dbf8c148ae7177"
+    }
+  ],
+  "reader": "fixture",
+  "run_id": "20261224_145404_smoke_infer",
+  "run_status": "complete",
+  "scientific_status": "dev",
+  "stage": "smoke",
+  "started_at_utc": "2026-12-24T14:54:04.231220+00:00"
+}

@@ -195,6 +195,8 @@ def generate_role_swap_suite(
     seed: int = DEFAULT_SEED,
 ) -> dict[str, Any]:
     """Generate 40 swapped-label pairs (80 shuffled pages) with pixel-identity verification."""
+    if manifest_path.exists() or (out_dir.exists() and any(out_dir.iterdir())):
+        raise FileExistsError("Choose new role output and manifest paths")
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(seed + 4040)
     pairs: list[dict[str, Any]] = []
@@ -334,6 +336,8 @@ def build_risk_and_audit_split_manifests(
     counts: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Create isolated deterministic split specifications for fit (1200), threshold (400), compare (200), audit (500)."""
+    if manifests_dir.exists() and any(manifests_dir.glob("split_*.json")):
+        raise FileExistsError("Choose a new splits directory")
     manifests_dir.mkdir(parents=True, exist_ok=True)
     target_counts = counts or {
         "fit": 1200,
@@ -347,7 +351,8 @@ def build_risk_and_audit_split_manifests(
         "compare": COMPARE_LAYOUTS,
         "audit": AUDIT_LAYOUTS,
     }
-    split_seed_offsets = {"fit": 100_000, "threshold": 200_000, "compare": 300_000, "audit": 400_000}
+    split_seed_offsets = {"fit": 1_100_000, "threshold": 1_200_000, "compare": 1_300_000, "audit": 1_400_000}
+    effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
     case_types = ["ordinary_advance", "signed_roundoff", "tax_inclusive", "previous_balance", "off_box_advance"]
     # Realistic mixture including valid cases, emphasis distractors, mild blur, and near-miss unsafe cases
     variant_weights = [
@@ -363,7 +368,8 @@ def build_risk_and_audit_split_manifests(
 
     for split_name, n_cases in target_counts.items():
         rng = random.Random(seed + split_seed_offsets[split_name])
-        layouts = split_layouts[split_name]
+        layouts = [f"v2_{split_name}_{i+1:02d}" for i in range(len(split_layouts[split_name]))]
+        capture_rng = random.Random(seed + split_seed_offsets[split_name] + 50000)
         recs: list[dict[str, Any]] = []
         variants_list = [v for v, _ in variant_weights]
         weights_list = [w for _, w in variant_weights]
@@ -371,8 +377,8 @@ def build_risk_and_audit_split_manifests(
             lid = layouts[i % len(layouts)]
             ct = case_types[i % len(case_types)]
             var = rng.choices(variants_list, weights=weights_list, k=1)[0]
-            base_id = f"{split_name}_base_{i + 1:04d}"
-            case_id = f"{split_name}_{i + 1:04d}"
+            base_id = f"v2_{split_name}_base_{i + 1:04d}"
+            case_id = f"v2_{split_name}_{i + 1:04d}"
             recs.append(
                 {
                     "case_id": case_id,
@@ -381,6 +387,7 @@ def build_risk_and_audit_split_manifests(
                     "split": split_name,
                     "case_type": ct,
                     "variant": var,
+                    "capture_effect": capture_rng.choice(effects) if var == "capture_distraction" else "none",
                     "case_seed": seed + split_seed_offsets[split_name] + i,
                 }
             )
@@ -415,21 +422,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     archiver = RunArchiver(stage="splits", tag="challenges", reader="fixture", scientific_status="dev")
+    with archiver:
+        return _generate(args, archiver)
+
+
+def _generate(args, archiver):
+    root = Path("work") / archiver.run_id
+    print(f"New development manifests in {root}")
     summary: dict[str, Any] = {}
     if args.make_splits:
-        summary["splits"] = build_risk_and_audit_split_manifests(Path("data/manifests"), seed=args.seed)
+        summary["splits"] = build_risk_and_audit_split_manifests(root, seed=args.seed)
     if args.make_role_pairs:
         summary["roles"] = generate_role_swap_suite(
-            Path("work/roles"), Path("data/manifests/roles.json"), n_pairs=40, seed=args.seed
+            root / "roles", root / "roles.json", n_pairs=40, seed=args.seed
         )
         # Re-verify zero leakage across role pairs and risk splits
         partitions: dict[str, list[dict[str, Any]]] = {"roles": summary["roles"]["cases"]}
         for sp in ("fit", "threshold", "compare", "audit"):
-            p = Path("data/manifests") / f"split_{sp}.json"
+            p = root / f"split_{sp}.json"
             if p.exists():
                 partitions[sp] = json.loads(p.read_text(encoding="utf-8"))["cases"]
         summary["cross_partition_check"] = verify_no_split_leakage(partitions)
 
+    for manifest in root.glob("*.json"):
+        archiver.copy_into_artifacts(manifest)
     archiver.finalize(
         exit_code=0,
         run_status="complete",

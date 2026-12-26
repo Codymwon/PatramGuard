@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 from typing import Sequence
 
+from patramguard.archive import RunArchiver
+from patramguard.integrity import reader_config, validate_frozen
 from patramguard.contracts import DirectFormat, Policy, RowsFormat, Task
 from patramguard.pipeline import evaluate_policies_for_image
 from patramguard.readers.fixture import FixtureReader, build_default_smoke_fixtures
@@ -27,10 +28,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--rows-format", default="json", choices=["json", "table"])
     args = parser.parse_args(argv)
 
+    with RunArchiver(stage="smoke", tag="infer", reader=args.reader) as run:
+        return _infer(args, run)
+
+
+def _infer(args, run):
     try:
         image = load_sanitized_image(Path(args.image))
     except ImageValidationError as exc:
-        print(f"Image validation error: {exc}", file=sys.stderr)
+        print("Image validation failed", file=sys.stderr)
         return 2
 
     direct_fmt: DirectFormat = args.direct_format
@@ -51,29 +57,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(f"Config not found: {cfg_path}", file=sys.stderr)
                 return 2
             cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
-        revision = os.environ.get("PATRAM_REVISION") or cfg_data.get("model", {}).get("revision", "")
-        if not revision:
-            print(
-                "Missing PATRAM_REVISION (40-char Hugging Face commit SHA). "
-                "Real inference is the default; no automatic fallback to fixtures.",
-                file=sys.stderr,
-            )
-            return 2
-        from patramguard.readers.patram import PatramConfig, PatramReader
-
+            run.configure(cfg_path, cfg_data)
+        from patramguard.readers.patram import PatramReader
         try:
-            reader = PatramReader(
-                PatramConfig(
-                    model_id=cfg_data.get("model", {}).get("model_id", "bharatgenai/Patram1.5-7B"),
-                    revision=revision,
-                    direct_format=cfg_data.get("pilot", {}).get("selected_direct_format", direct_fmt),
-                    rows_format=cfg_data.get("pilot", {}).get("selected_rows_format", rows_fmt),
-                )
-            )
+            if cfg_data.get("frozen"):
+                validate_frozen(cfg_data)
+            config = reader_config(cfg_data, direct_format=direct_fmt, rows_format=rows_fmt)
+            direct_fmt, rows_fmt = config.direct_format, config.rows_format
+            reader = PatramReader(config)
         except Exception as exc:
-            print(f"Failed to initialize PatramReader: {exc}", file=sys.stderr)
+            print(f"Reader unavailable ({type(exc).__name__}). Check config, access and GPU.", file=sys.stderr)
             return 2
 
+    run.accounting.attach(reader)
     try:
         policy: Policy = args.policy  # type: ignore[assignment]
         task: Task = args.task  # type: ignore[assignment]
@@ -87,7 +83,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         dec = decisions[policy]
     except Exception as exc:
-        print(f"Inference error: {exc}", file=sys.stderr)
+        print(f"Inference error ({type(exc).__name__})", file=sys.stderr)
         return 2
 
     print(
@@ -95,6 +91,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"reason={dec.reason_code} lat_a={trace.latency_direct_sec}s lat_b={trace.latency_rows_sec}s",
         file=sys.stderr,
     )
+    run.record_case("infer", "request", trace, decisions)
+    run.model_info.update(expected_cases=1, actual_cases=1)
+    run.finalize(metrics=dec.to_publication_dict(), note="Single-page CLI request")
+    # The caller receives the operational response. Never tee that response into a paper log.
     print(json.dumps(dec.to_public_dict(), ensure_ascii=False, indent=2))
     return 0
 

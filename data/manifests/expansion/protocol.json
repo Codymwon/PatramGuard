@@ -1,0 +1,10 @@
+{
+  "version": "X1.1.0",
+  "seed": 24122026,
+  "development_only": true,
+  "families": {"bilingual":20, "financial":46, "marks":24, "cards":4},
+  "requests": {"bilingual":240,"controls":8,"financial":92,"cards":8,"fields":33,"tables":20,"marks":192,"forms":4,"documents":5,"passages":2,"ocr":3},
+  "reserved": {"study":100,"physical_conditions":6,"enabled":false,"reason":"Pilot photos and fluent review pending"},
+  "native_limits": {"sarvam_per_language":20,"indicgov_pages":30,"bhasha_pairs":24},
+  "promotion": {"status":"deferred","reason":"No independently reviewed holdout","max_unsafe_approvals":0,"min_correct_per_answerable":0.8,"max_review_share_answerable":0.15}
+}

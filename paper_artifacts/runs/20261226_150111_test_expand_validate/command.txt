@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand validate --pack work/x11-development/pack --out work/x11-validation

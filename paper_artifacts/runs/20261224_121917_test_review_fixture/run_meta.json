@@ -1,0 +1,221 @@
+{
+  "code_provenance": {
+    "command": "uv --cache-dir .uv-cache run --no-sync python work/review_checks.py fixture",
+    "config": {
+      "contract_version": "1.0.0",
+      "parser_version": "1.0.0",
+      "path": "config/frozen.json",
+      "policy_hash": "b9a8e78d29acfada0d420b0767e2857a3f2783c5894580da42407595d9675e96",
+      "prompt_sha256": {
+        "prompts/crop_transcribe.txt": "30cd20ff722001854ed48ebe9b86f75187b8e7f3eda0158d455cffcfacc30360",
+        "prompts/direct_invoice_json.txt": "b584e74c1113280e3c92955f5626571d2f2eb984ffaef1277ead4be1c3e58958",
+        "prompts/direct_invoice_plain.txt": "bebde401346d0424ee003b4a8b8338b7f67e3382fb7e879e501551e39fc21ba3",
+        "prompts/direct_receipt_json.txt": "a5aea6830159993afc0997ecd6f309b9db78adcc7558e09769156d99a1287eec",
+        "prompts/direct_receipt_plain.txt": "3a231b74007550494780da19177d79848c9e9a7b7306df900c86ebc64cdb795b",
+        "prompts/locate_boxes.txt": "36a6cdc0133b0fba242dfd5577b581e29afe173b6380bb69163620c841ffd8f9",
+        "prompts/locate_ids.txt": "55d834e930255e8c5abdd7d2fe7c71b7e85a6f29133cfdfe5adaa7dfd5cbfaf6",
+        "prompts/rows_json.txt": "865d05084cb3a583136de9eef20c83272b9f23b96d55893036a8146aa1dd0b5c",
+        "prompts/rows_table.txt": "5094e601247297f321ae90d860659b92148a95072c3b6fbc9adb22840a393f50"
+      },
+      "script_sha256": "db52d7ad8a519cc99bf358dfb34d5add744d066ea6ff556b67c834efde7e6ae0",
+      "sha256": "6f37e147ace138dfde4f575a2d88404d72723ea19aae7af516fde30adde7ec33",
+      "use": "source run reference, no model execution"
+    },
+    "git_commit": "77303e95a9ea6018bdbeb98444637b7a2ee47a32",
+    "git_dirty": true,
+    "policies": {
+      "disabled": {
+        "B0C": "Verified unavailable during Milestone 2 pilot: pinned bharatgenai/Patram1.5-7B (02bef1fe7f87ee19288aacca852a7314567e3d96) examples/hf_examples.py returns plain text via processor.post_process_image_text_to_text with no documented per-value confidence score interface.",
+        "B3E": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly.",
+        "B3ER": "Neither localisation method met >=7/10 reliability threshold on dev_loc_11..20 (boxes=0/10, ids=0/10); disabling B3E and B3ER cleanly. Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)",
+        "B3R": "Insufficient B3-accepted fit classes: wrong=0, correct=667 (required >= 30 each)"
+      },
+      "enabled": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "selected_policy": "B3"
+    },
+    "seed": 24122026
+  },
+  "cost_latency": {
+    "accounting": "No live generation or raw trace reuse. Stage telemetry not applicable to archived decision analysis or instrumented only at suite level for CPU unit tests. CPU tests include mocks.",
+    "cached_trace_reuses": 0,
+    "input_tokens": {
+      "max": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "logical_calls": 0,
+    "output_tokens": {
+      "max": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "total": 0
+    },
+    "raw_model_calls": 0,
+    "retries": 0,
+    "stage_wall_sec": {
+      "Control Mask": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Crop": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Locate": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass A": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Pass B": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Risk Scorer": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Target Mask": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      },
+      "Verifier": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "total": 0
+      }
+    },
+    "technical_failures": 0
+  },
+  "duration_sec": 18.2323,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-24T12:19:35.239590+00:00",
+  "hardware": {
+    "compute_capability": null,
+    "cuda_version": null,
+    "driver_version": null,
+    "gpu_name": "CPU",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pydantic": "2.14.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "streamlit": "1.69.0",
+      "torch": null,
+      "torchvision": null,
+      "transformers": null
+    },
+    "peak_vram_allocated_gb": null,
+    "peak_vram_reserved_gb": null,
+    "platform": "Linux-7.3.7-2-cachyos-x86_64-with-glibc2.44",
+    "python_version": "3.11.15",
+    "runtime_host": "local",
+    "vram_total_gb": null
+  },
+  "model_data_provenance": {
+    "PATRAM_REVISION": "02bef1fe7f87ee19288aacca852a7314567e3d96",
+    "actual_counts": {
+      "additional_fictional_invoices": 4,
+      "pytest": {
+        "passed": 57
+      }
+    },
+    "datasets": {
+      "hyperbots": {
+        "name": "hyperbots-inc/synthetic-invoice-totals",
+        "revision": "bc8c4904063f27b4853d1b72fab98e939760a1cc",
+        "split": "test"
+      },
+      "sroie": {
+        "name": "jsdnrs/ICDAR2019-SROIE",
+        "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c",
+        "split": "test"
+      }
+    },
+    "expected_counts": {
+      "additional_fictional_invoices": 4
+    },
+    "frozen_manifest_hashes": {
+      "audit": "a56f35ffaad6467d1b9b93a90fb7242998a7060b5c7fcd696b0834c5308fa8d8",
+      "compare": "43defe903bc2cffddd7a045da86851f2e83d4bc624662aa9f7e49faa2c3d12e9",
+      "fit": "cf63d534da26d04255b8097ce709430c5c7aa6420702b277a32203a788c67c5e",
+      "photos": "f370dfcca43d479c8563cabacc8e8867a0f3910e8242292a310da38597e52893",
+      "roles": "15f67ea2930c261f9f02a66cc8678de5a539014f069049c984a3035ce2f02bb1",
+      "threshold": "cef8b1d47f46f25a45bcddd1ee1ee386876c5ff64eb8e8199402c4c1057e8207"
+    },
+    "image_preprocessing": {
+      "blur_radius": 1.2,
+      "max_image_side": 1600,
+      "max_pixels": 64000000,
+      "pillow_local": "11.3.0"
+    },
+    "live_inference": false,
+    "model": {
+      "do_sample": false,
+      "dtype": "bfloat16",
+      "max_image_side": 1600,
+      "max_new_tokens_direct": 256,
+      "max_new_tokens_rows": 1024,
+      "model_id": "bharatgenai/Patram1.5-7B",
+      "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+    }
+  },
+  "note": "Offline fixture regression and focused verifier safety probes. See metrics for unexpected accepts. No Patram calls.",
+  "output_manifest": [
+    {
+      "bytes": 7595,
+      "path": "artifacts/review_checks.py",
+      "sha256": "db52d7ad8a519cc99bf358dfb34d5add744d066ea6ff556b67c834efde7e6ae0"
+    },
+    {
+      "bytes": 76,
+      "path": "command.txt",
+      "sha256": "4ea1f2107f58d32bea14c91840e398e2033c058135fcc498446315cd7d75493b"
+    },
+    {
+      "bytes": 774,
+      "path": "console.log",
+      "sha256": "7198e4bd75279f764b19df392088de281f982f45d5998c3df62ec3b4bc590d53"
+    },
+    {
+      "bytes": 14482,
+      "path": "metrics.json",
+      "sha256": "69ecdaab06f98a6d2855b3204fd97c7b62674a75cc5cf6dcbaf924a334403804"
+    }
+  ],
+  "reader": "fixture",
+  "run_id": "20261224_121917_test_review_fixture",
+  "run_status": "complete",
+  "scientific_status": "exploratory_post_hoc",
+  "stage": "test",
+  "started_at_utc": "2026-12-24T12:19:17.007220+00:00"
+}

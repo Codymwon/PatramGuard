@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image '[PRIVATE_INPUT]' --task invoice_payable

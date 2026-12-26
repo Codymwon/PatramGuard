@@ -1,0 +1,4 @@
+20261226_102701_ablation_expand_run fixture
+[HOME]/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-v8zhxv3g because there was an issue with the default path ([HOME]/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Stopped with KeyError. See the private diagnostic for details.

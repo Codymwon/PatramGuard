@@ -1,0 +1,6 @@
+reader=fixture | Offline tests only, zero real Patram calls.
+ '[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m pytest -o addopts= -q -p no:cacheprovider tests
+.........................................................                [100%]
+57 passed in 17.00s
+
+{'currency_disagreement': ['B3', 'B4'], 'sole_due_with_contradictory_breakdown': ['B3'], 'contradictory_gross_totals': ['B3', 'B4'], 'reversed_gross_totals': []} {'Cash discount': 'cash_tendered', 'Delivery charges': 'subtotal', 'Shipping charges': 'subtotal', 'Total amount due': 'invoice_total', 'Amount due': 'balance_due', 'Total due': 'balance_due', 'Previous balance': 'previous_balance'} {'RM12.34': True, 'RM 12.34': False, 'MYR12.34': True, '12.34': False} loaded without multi-frame rejection

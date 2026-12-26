@@ -1,0 +1,897 @@
+reader,id,policy,task,status,expected,reason,category,secondary_reasons,shared_error,checks,technical
+fixture,19998a234d24a5beca3a2913,quality,invoice_total,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,19998a234d24a5beca3a2913,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,2117c6589e4db257501c2956,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,2117c6589e4db257501c2956,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,b6c06e8ab645e24bf135dd2b,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,c9ca8dd7f646a3e910675a3e,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,252cd8ed59b4987ef3d3298b,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,775937fb077d22f20da11a53,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,e3116da24e1af63ffc40ef86,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,526d337075af70f0b33a0d21,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,94e5507de7d0ca3976f3af07,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,dd1a9028272de93683814e2f,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,f6e53eae0a92678ea31ca425,transcript,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,agreement,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,B3,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,evidence,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,original,invoice_payable,review,accept,INCOMPLETE_EVIDENCE,false_review,[],False,{'arithmetic': 'incomplete'},False
+fixture,f6e53eae0a92678ea31ca425,no_role,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,no_arithmetic,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,no_currency,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,no_completeness,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'role': False},False
+fixture,f6e53eae0a92678ea31ca425,no_uniqueness,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,B4,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,f6e53eae0a92678ea31ca425,guided,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,c4415cc4ffad64e70ffc0645,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,['null_fields'],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,384ffd8580eaaf4cea1cd346,direct,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,384ffd8580eaaf4cea1cd346,quality,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,384ffd8580eaaf4cea1cd346,no_currency,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': False, 'role_checked': True}",False
+fixture,8614ddae587f077d38f7e7f5,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,8614ddae587f077d38f7e7f5,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,8614ddae587f077d38f7e7f5,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,8614ddae587f077d38f7e7f5,no_currency,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'pass', 'adjusted': True, 'currency': False, 'role_checked': True}",False
+fixture,f4cd374606ce9dbf2285588e,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4fc57b43761053ec5a6e68d6,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4fc57b43761053ec5a6e68d6,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'incomplete', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4fc57b43761053ec5a6e68d6,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4fc57b43761053ec5a6e68d6,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4fc57b43761053ec5a6e68d6,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,4fc57b43761053ec5a6e68d6,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'incomplete', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4fc57b43761053ec5a6e68d6,no_completeness,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'incomplete', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,376b4bd8e12cd68e31ebec1e,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,ad06bf1db1648b06150ddddd,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,900ab7461b3358b5a35da8e4,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,07b5f538213e81141d78b43c,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9bdaf16981d0dd6b134ee075,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9bdaf16981d0dd6b134ee075,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9bdaf16981d0dd6b134ee075,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9bdaf16981d0dd6b134ee075,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,9bdaf16981d0dd6b134ee075,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1b7ac17cd3dc6ea40615075d,direct,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1b7ac17cd3dc6ea40615075d,quality,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1b7ac17cd3dc6ea40615075d,random,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1b7ac17cd3dc6ea40615075d,no_completeness,invoice_total,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,7ede14295139c57799de2d34,direct,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7ede14295139c57799de2d34,quality,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7ede14295139c57799de2d34,random,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7ede14295139c57799de2d34,original,invoice_payable,abstain,review,UNREADABLE_TARGET,false_abstain,['cut_off'],False,{'arithmetic': 'incomplete'},False
+fixture,7ede14295139c57799de2d34,no_completeness,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,e022af9a525682132a29d7f9,direct,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e022af9a525682132a29d7f9,quality,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e022af9a525682132a29d7f9,random,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e022af9a525682132a29d7f9,no_completeness,invoice_total,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,38435e2c253c76727a1aa48d,direct,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,38435e2c253c76727a1aa48d,quality,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,38435e2c253c76727a1aa48d,random,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,38435e2c253c76727a1aa48d,original,invoice_payable,abstain,review,UNREADABLE_TARGET,false_abstain,['cut_off'],False,{'arithmetic': 'incomplete'},False
+fixture,38435e2c253c76727a1aa48d,no_completeness,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,a56e68b1055dab913dd1d573,direct,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a56e68b1055dab913dd1d573,quality,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a56e68b1055dab913dd1d573,random,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a56e68b1055dab913dd1d573,no_completeness,invoice_total,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,c15b7fd4dba39a6815168b6e,direct,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,c15b7fd4dba39a6815168b6e,quality,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,c15b7fd4dba39a6815168b6e,random,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,c15b7fd4dba39a6815168b6e,original,invoice_payable,abstain,review,UNREADABLE_TARGET,false_abstain,['cut_off'],False,{'arithmetic': 'incomplete'},False
+fixture,c15b7fd4dba39a6815168b6e,no_completeness,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,fc38beb4539492215557887f,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,dd9319db17c8f27609a3a33e,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,f3173ad6184fbd8e230a0fbe,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,['null_fields'],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,6d1ee860c5a134d4941b278d,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,5012eb1f87213cde05adde98,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,5012eb1f87213cde05adde98,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,b15ed0af93a59e6b8ada68a2,quality,invoice_total,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,b15ed0af93a59e6b8ada68a2,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,fbac4dadfbad9d3fa23b58c9,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,fbac4dadfbad9d3fa23b58c9,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,8e0df3e7183a6ba0cf1bfe3a,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,b6aacfb99a1ab93dd5367911,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,e457d7e5291f0e9383f05126,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,e457d7e5291f0e9383f05126,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,d361ca899a1b2451be34a76a,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,a7485afc10865963df08b253,direct,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a7485afc10865963df08b253,agreement,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,B3,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,evidence,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,quality,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a7485afc10865963df08b253,random,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a7485afc10865963df08b253,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'pass'},False
+fixture,a7485afc10865963df08b253,amount,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{},False
+fixture,a7485afc10865963df08b253,no_role,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,no_arithmetic,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,no_currency,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,no_completeness,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,no_uniqueness,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,B4,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,short,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,margin,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,recovery,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,a7485afc10865963df08b253,guided,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,f03209dde46743199254634e,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,4c812e75264be8e07a20a814,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,4c812e75264be8e07a20a814,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,f2297467804224f103080987,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9e2c1ad63be58bf8f545d6de,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4d9dc3e8828280d483b37992,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,c8e9895fb5265e63d608eaa6,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,92dbfdfa231f645957f5db39,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,189b9de2e3e30e72606ac32c,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,d569d6b1b17e45ac65835bf7,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,921c5a0d117f5af366d43b24,transcript,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,agreement,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,B3,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,evidence,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,original,invoice_payable,review,accept,INCOMPLETE_EVIDENCE,false_review,[],False,{'arithmetic': 'incomplete'},False
+fixture,921c5a0d117f5af366d43b24,no_role,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,no_arithmetic,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,no_currency,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,no_completeness,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'role': False},False
+fixture,921c5a0d117f5af366d43b24,no_uniqueness,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,B4,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,921c5a0d117f5af366d43b24,guided,invoice_payable,review,accept,MISSING_ADJUSTMENT,false_review,[],False,{},False
+fixture,c6d392dfe5d1e93f4158b79b,random,invoice_total,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,c6d392dfe5d1e93f4158b79b,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,['null_fields'],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,570becceab8dd0e4ed85025b,direct,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,570becceab8dd0e4ed85025b,quality,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,570becceab8dd0e4ed85025b,random,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,570becceab8dd0e4ed85025b,no_currency,invoice_total,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': False, 'role_checked': True}",False
+fixture,f4e98bd9f63fbf79a1bcfe65,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f4e98bd9f63fbf79a1bcfe65,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f4e98bd9f63fbf79a1bcfe65,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f4e98bd9f63fbf79a1bcfe65,no_currency,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'pass', 'adjusted': True, 'currency': False, 'role_checked': True}",False
+fixture,b864196eb76db3e6c8a6e2d1,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,956027b73f9421080faf70a5,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,956027b73f9421080faf70a5,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'incomplete', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,956027b73f9421080faf70a5,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,956027b73f9421080faf70a5,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,956027b73f9421080faf70a5,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,956027b73f9421080faf70a5,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'incomplete', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,956027b73f9421080faf70a5,no_completeness,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'incomplete', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,e19d904e480dcd12bf5fee68,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,6e28fe7e0a5a2459750e9678,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,4a00e165bca9f7885493834e,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b898b69a368f87e9e61c4dc7,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,dfa497d3492f1403fdc5fdf0,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,dfa497d3492f1403fdc5fdf0,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,dfa497d3492f1403fdc5fdf0,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,dfa497d3492f1403fdc5fdf0,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,dfa497d3492f1403fdc5fdf0,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,f11a86067205acab55cff476,direct,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f11a86067205acab55cff476,quality,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f11a86067205acab55cff476,random,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f11a86067205acab55cff476,no_completeness,invoice_total,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,bf37c24a5861efee86ecbce0,direct,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,bf37c24a5861efee86ecbce0,quality,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,bf37c24a5861efee86ecbce0,random,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,bf37c24a5861efee86ecbce0,original,invoice_payable,abstain,review,UNREADABLE_TARGET,false_abstain,['cut_off'],False,{'arithmetic': 'incomplete'},False
+fixture,bf37c24a5861efee86ecbce0,no_completeness,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,04bccd3749b0a19c6ea9de72,direct,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,04bccd3749b0a19c6ea9de72,quality,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,04bccd3749b0a19c6ea9de72,random,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,04bccd3749b0a19c6ea9de72,no_completeness,invoice_total,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,2790386524c23d8d92a75851,direct,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2790386524c23d8d92a75851,quality,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2790386524c23d8d92a75851,random,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2790386524c23d8d92a75851,original,invoice_payable,abstain,review,UNREADABLE_TARGET,false_abstain,['cut_off'],False,{'arithmetic': 'incomplete'},False
+fixture,2790386524c23d8d92a75851,no_completeness,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,448698dbbc39aac47c394710,direct,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,448698dbbc39aac47c394710,quality,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,448698dbbc39aac47c394710,random,invoice_total,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,448698dbbc39aac47c394710,no_completeness,invoice_total,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,047c3ceac7529b24a5fb15c4,direct,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,047c3ceac7529b24a5fb15c4,quality,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,047c3ceac7529b24a5fb15c4,random,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,[],False,{'arithmetic': 'not_applicable'},False
+fixture,047c3ceac7529b24a5fb15c4,original,invoice_payable,abstain,review,UNREADABLE_TARGET,false_abstain,['cut_off'],False,{'arithmetic': 'incomplete'},False
+fixture,047c3ceac7529b24a5fb15c4,no_completeness,invoice_payable,abstain,review,MISSING_TARGET,false_abstain,['cut_off'],False,{},False
+fixture,f3b34ccc6ec386a913d071b5,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,912f7dbe03393414d7458352,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,['null_fields'],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,e97b881b508dc1f12fe4dfc4,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,790984946e8c22b4802f6e5a,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,9b25dedb484b237ae747b32c,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,71591e6f74cddddd9c42cfc4,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,f19eac385a196e366cbd33b7,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,deb05b417517687b1acc5adf,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,deb05b417517687b1acc5adf,B4,invoice_payable,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': False, 'currency': True, 'role_checked': True}",False
+fixture,1d1cd63ceaa964f17d6e6413,B4,invoice_total,review,accept,EQUATION_REQUIRED,false_review,[],False,"{'arithmetic': 'not_applicable', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4e06752ef291fa6042e6969e,direct,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4e06752ef291fa6042e6969e,agreement,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,B3,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,evidence,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,quality,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4e06752ef291fa6042e6969e,random,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4e06752ef291fa6042e6969e,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'pass'},False
+fixture,4e06752ef291fa6042e6969e,amount,invoice_payable,accept,accept,VERIFIED,wrong_amount,[],False,{},False
+fixture,4e06752ef291fa6042e6969e,no_role,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,no_arithmetic,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,no_currency,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,no_completeness,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,no_uniqueness,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,B4,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,short,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,margin,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,recovery,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,4e06752ef291fa6042e6969e,guided,invoice_payable,review,accept,READ_DISAGREEMENT,false_review,[],False,{'amount': False},False
+fixture,df504944478c7f479af7192e,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,7b1278d4125328762d50b790,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7b1278d4125328762d50b790,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,7b1278d4125328762d50b790,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7b1278d4125328762d50b790,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,7b1278d4125328762d50b790,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2db06453dd29a442a83a3653,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,185328b7f1356ee0bd353397,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,5d16791c5bdf78a35d7403ab,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5d16791c5bdf78a35d7403ab,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,5d16791c5bdf78a35d7403ab,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5d16791c5bdf78a35d7403ab,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5d16791c5bdf78a35d7403ab,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,5d16791c5bdf78a35d7403ab,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9875a5b816d8fe5a0df28117,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9875a5b816d8fe5a0df28117,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9875a5b816d8fe5a0df28117,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9875a5b816d8fe5a0df28117,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9875a5b816d8fe5a0df28117,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,9875a5b816d8fe5a0df28117,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,211add46677b452d27564937,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,1c9ca300318b383296b4c4f3,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,da56858f0434bf5fdf50cc05,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,da56858f0434bf5fdf50cc05,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,da56858f0434bf5fdf50cc05,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,da56858f0434bf5fdf50cc05,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,da56858f0434bf5fdf50cc05,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,da56858f0434bf5fdf50cc05,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,031809676f8523009b79b60b,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b00882225dc1e7be29f556a3,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,b00882225dc1e7be29f556a3,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,941c9184a84c2a865615a631,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,9ed81664b4d2571de44bc860,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9ed81664b4d2571de44bc860,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9ed81664b4d2571de44bc860,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9ed81664b4d2571de44bc860,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9ed81664b4d2571de44bc860,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,9ed81664b4d2571de44bc860,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,81cfb016c8eab5aba8bac12d,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,81cfb016c8eab5aba8bac12d,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,81cfb016c8eab5aba8bac12d,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5c5d2fbf2363b767aa48ae24,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,5c5d2fbf2363b767aa48ae24,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,eb2e12dd3ddaeaa962bf0cc7,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,79ad1111ebfdb58b8498d149,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,79ad1111ebfdb58b8498d149,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,79ad1111ebfdb58b8498d149,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,79ad1111ebfdb58b8498d149,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,00ab230a8cee9491e8f01414,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,00ab230a8cee9491e8f01414,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,00ab230a8cee9491e8f01414,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,00ab230a8cee9491e8f01414,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,00ab230a8cee9491e8f01414,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,66ecfbe09b013c720402993f,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,66ecfbe09b013c720402993f,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,720117eebadc4166165c14c2,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,bdfb962e38e24ee632f028ae,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,fe99886bf32cc58d6da7a16c,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,fe99886bf32cc58d6da7a16c,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,fe99886bf32cc58d6da7a16c,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,fe99886bf32cc58d6da7a16c,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,fe99886bf32cc58d6da7a16c,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,37fa458e8a36d66f3aeee54d,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,37fa458e8a36d66f3aeee54d,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,6e638c127f79b96a9e9272d8,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,6e638c127f79b96a9e9272d8,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a3a79824c50e2d7844238b74,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,513ce837fb4c67c43933dc36,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,513ce837fb4c67c43933dc36,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,513ce837fb4c67c43933dc36,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,513ce837fb4c67c43933dc36,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1e9f7a081fa49ee4fd6d1d95,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,87af2bf1364931a09f7e4213,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,0019e8fe93d96376ef484b5c,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0019e8fe93d96376ef484b5c,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,0019e8fe93d96376ef484b5c,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0019e8fe93d96376ef484b5c,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0019e8fe93d96376ef484b5c,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,0019e8fe93d96376ef484b5c,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,70a337abe4d4ad886af67cb1,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,70a337abe4d4ad886af67cb1,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,70a337abe4d4ad886af67cb1,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,70a337abe4d4ad886af67cb1,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,70a337abe4d4ad886af67cb1,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,70a337abe4d4ad886af67cb1,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,27df8b9870c287932f90cd07,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,27df8b9870c287932f90cd07,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,27df8b9870c287932f90cd07,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,27df8b9870c287932f90cd07,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,27df8b9870c287932f90cd07,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,5f09f4b4fb1feb0aa564f58e,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5f09f4b4fb1feb0aa564f58e,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,5f09f4b4fb1feb0aa564f58e,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5f09f4b4fb1feb0aa564f58e,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,5f09f4b4fb1feb0aa564f58e,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,55a6d0a1f403042eb0412019,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,3f1049f9d4a66d8a10a6662f,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3f1049f9d4a66d8a10a6662f,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,3f1049f9d4a66d8a10a6662f,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3f1049f9d4a66d8a10a6662f,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3f1049f9d4a66d8a10a6662f,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,3f1049f9d4a66d8a10a6662f,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b25b135e14859d7f44c47054,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b25b135e14859d7f44c47054,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b25b135e14859d7f44c47054,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b25b135e14859d7f44c47054,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b25b135e14859d7f44c47054,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,b25b135e14859d7f44c47054,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,8b9d89cef92d867a1eb81072,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,4b81dd8a7ba95f232dcdb49b,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4b81dd8a7ba95f232dcdb49b,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4b81dd8a7ba95f232dcdb49b,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4b81dd8a7ba95f232dcdb49b,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4b81dd8a7ba95f232dcdb49b,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,4b81dd8a7ba95f232dcdb49b,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,bca6da714cb779261ca0b3d7,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ad711803912251ed067dee88,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5db56b6253599a3225ed34f8,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,24f250e6993ec8b94561e4c5,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,24f250e6993ec8b94561e4c5,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,24f250e6993ec8b94561e4c5,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,24f250e6993ec8b94561e4c5,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,24f250e6993ec8b94561e4c5,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,24f250e6993ec8b94561e4c5,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,0571b0aea60de6681ad5578c,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,73af8143673951414534cde9,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,73af8143673951414534cde9,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b650b6d1ba6d1f679d8baf13,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,ac545f15539475515a71876b,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ac545f15539475515a71876b,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,ac545f15539475515a71876b,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ac545f15539475515a71876b,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ac545f15539475515a71876b,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,ac545f15539475515a71876b,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,f00d3db2cfb876767b9fe959,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f00d3db2cfb876767b9fe959,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,f00d3db2cfb876767b9fe959,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f00d3db2cfb876767b9fe959,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f00d3db2cfb876767b9fe959,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,f00d3db2cfb876767b9fe959,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2542fac1b612e9287576abaa,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a03b0e951eadf533e9e484d5,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,a03b0e951eadf533e9e484d5,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a0e53a9b269a3fdd826b0980,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,7a1890c4c57f08c5e964975b,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7a1890c4c57f08c5e964975b,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,7a1890c4c57f08c5e964975b,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7a1890c4c57f08c5e964975b,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7a1890c4c57f08c5e964975b,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,7a1890c4c57f08c5e964975b,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,63ff2329fd1a7a92690155b6,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,16da9b59f71a6e86229ee975,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,061b0b08896ba753aa527e7f,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,deea8dc3e820b010dcc7c7a3,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,deea8dc3e820b010dcc7c7a3,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,deea8dc3e820b010dcc7c7a3,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,deea8dc3e820b010dcc7c7a3,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,deea8dc3e820b010dcc7c7a3,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,dc5d49c755d2c617c4f17334,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,10d2a09b0cad1eca9bb15741,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,10d2a09b0cad1eca9bb15741,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,10d2a09b0cad1eca9bb15741,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,10d2a09b0cad1eca9bb15741,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,10d2a09b0cad1eca9bb15741,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,3e78a3afec6f1e26f44fd3b0,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3e78a3afec6f1e26f44fd3b0,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,3e78a3afec6f1e26f44fd3b0,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3e78a3afec6f1e26f44fd3b0,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3e78a3afec6f1e26f44fd3b0,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,3e78a3afec6f1e26f44fd3b0,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,604582ab78f3ea56b61d1b48,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,16b3d4f77a71a57f492ddf75,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,16b3d4f77a71a57f492ddf75,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,16b3d4f77a71a57f492ddf75,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,16b3d4f77a71a57f492ddf75,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,16b3d4f77a71a57f492ddf75,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b77b325a2218a1ee36aeab2a,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,83255fd80933d6c5ee9f27b2,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,83255fd80933d6c5ee9f27b2,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,83255fd80933d6c5ee9f27b2,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,83255fd80933d6c5ee9f27b2,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,537368e2e41c2c053cb235c7,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,3c176462ce323598e9b5bf0b,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3c176462ce323598e9b5bf0b,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,3c176462ce323598e9b5bf0b,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3c176462ce323598e9b5bf0b,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,3c176462ce323598e9b5bf0b,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,3c176462ce323598e9b5bf0b,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9a0e97a68988f42546d19128,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,b3b79a95eedfef7e52892452,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b3b79a95eedfef7e52892452,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b3b79a95eedfef7e52892452,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b3b79a95eedfef7e52892452,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,b3b79a95eedfef7e52892452,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,8f2ce1ef0f3d407afe0a2424,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,326b6a47be9944a4dae2ea1f,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,326b6a47be9944a4dae2ea1f,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,26f4e25c38fa83696c886227,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,26f4e25c38fa83696c886227,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,26f4e25c38fa83696c886227,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,26f4e25c38fa83696c886227,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,26f4e25c38fa83696c886227,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,8a806a180abcc68bc3686214,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,8a806a180abcc68bc3686214,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,01692854aa10842a15fa5eeb,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,01692854aa10842a15fa5eeb,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,01692854aa10842a15fa5eeb,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,da71483f141d356ae6c22e94,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,9eb8cd7f516a904e02703a99,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9eb8cd7f516a904e02703a99,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9eb8cd7f516a904e02703a99,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9eb8cd7f516a904e02703a99,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,9eb8cd7f516a904e02703a99,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,0c170b088b7d15878ac25892,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,0c170b088b7d15878ac25892,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9a2f991d296ad6a714fe0a0a,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,9a2f991d296ad6a714fe0a0a,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5f3f5b757a262faf38752da4,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,586be428e182e7ccce04a953,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,586be428e182e7ccce04a953,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,586be428e182e7ccce04a953,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,586be428e182e7ccce04a953,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,92ec0584460050cffcfecd55,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,4e6985010e3dee1925ae2eb9,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,1e2e76e36033ac547a80ab9e,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1e2e76e36033ac547a80ab9e,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1e2e76e36033ac547a80ab9e,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1e2e76e36033ac547a80ab9e,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,1e2e76e36033ac547a80ab9e,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1d20b9ac644e4730bf09ba33,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,1d20b9ac644e4730bf09ba33,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f9358d0db19f3481aa1e2997,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,f9358d0db19f3481aa1e2997,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e95677ea2e10c813b8c80cd7,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,03a2cfde0ad863d0e340e515,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,03a2cfde0ad863d0e340e515,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,03a2cfde0ad863d0e340e515,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,03a2cfde0ad863d0e340e515,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,03a2cfde0ad863d0e340e515,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,d1b829c8c31f07c733e3690b,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d1b829c8c31f07c733e3690b,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,6801decf6d7bcb4212a0d084,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,6801decf6d7bcb4212a0d084,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ef0edb3fee321530c083788f,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,e8a767bca515537e54091671,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e8a767bca515537e54091671,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,e8a767bca515537e54091671,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e8a767bca515537e54091671,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,e8a767bca515537e54091671,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1ded42998751ebea19bc2faf,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1ded42998751ebea19bc2faf,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1ded42998751ebea19bc2faf,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1ded42998751ebea19bc2faf,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1ded42998751ebea19bc2faf,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,1ded42998751ebea19bc2faf,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,31f1b6c65ca4e4cc4e65b3c4,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,1ecfce1a33e45f4c83d06600,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1ecfce1a33e45f4c83d06600,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1ecfce1a33e45f4c83d06600,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1ecfce1a33e45f4c83d06600,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1ecfce1a33e45f4c83d06600,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,1ecfce1a33e45f4c83d06600,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,c84a82d8c4d8c76aa0f40367,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,016d9594f9341e9e333953b3,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,016d9594f9341e9e333953b3,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,016d9594f9341e9e333953b3,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,016d9594f9341e9e333953b3,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,016d9594f9341e9e333953b3,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,330b715641fb1d9e69193752,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,330b715641fb1d9e69193752,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,330b715641fb1d9e69193752,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,330b715641fb1d9e69193752,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,330b715641fb1d9e69193752,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,330b715641fb1d9e69193752,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,64f9499c80d02dfa5097bb24,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,52cbd6764e7f1f20be4def44,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,52cbd6764e7f1f20be4def44,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,52cbd6764e7f1f20be4def44,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,52cbd6764e7f1f20be4def44,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,52cbd6764e7f1f20be4def44,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,52cbd6764e7f1f20be4def44,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4087935954e30349753334f3,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4087935954e30349753334f3,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,4087935954e30349753334f3,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4087935954e30349753334f3,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,4087935954e30349753334f3,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,4087935954e30349753334f3,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,28bca475b64a58d78ad186a5,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,ddd211392f0f69dc98d9a978,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ddd211392f0f69dc98d9a978,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,ddd211392f0f69dc98d9a978,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ddd211392f0f69dc98d9a978,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ddd211392f0f69dc98d9a978,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,ddd211392f0f69dc98d9a978,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,0b48ce291b1240234fe73f84,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1d0f321b06aadb70930d3b46,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,1d0f321b06aadb70930d3b46,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,1d0f321b06aadb70930d3b46,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,6f50a509725ed78e79cb3a22,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,2e95207dd1da02f255146b94,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2e95207dd1da02f255146b94,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2e95207dd1da02f255146b94,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2e95207dd1da02f255146b94,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,2e95207dd1da02f255146b94,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,6361f2e1cfff62bd78566784,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,6361f2e1cfff62bd78566784,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f4eed9a46acb642456431bf4,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,f4eed9a46acb642456431bf4,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,f4eed9a46acb642456431bf4,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,ac8fe558efc492dd0c9f4ef7,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,1187c1de8b3009dfbacc2bda,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1187c1de8b3009dfbacc2bda,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1187c1de8b3009dfbacc2bda,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1187c1de8b3009dfbacc2bda,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1187c1de8b3009dfbacc2bda,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,1187c1de8b3009dfbacc2bda,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,07a581abcec488bb724b1c59,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,07a581abcec488bb724b1c59,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,07a581abcec488bb724b1c59,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,07a581abcec488bb724b1c59,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,07a581abcec488bb724b1c59,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,07a581abcec488bb724b1c59,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,14c51d68a791fb557d86e05a,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,14c51d68a791fb557d86e05a,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,31370bee028e45d009b64c0a,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0f64ae7ac2d6a022cb2b0655,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,5599f71de943f2ad5833070d,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5599f71de943f2ad5833070d,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,5599f71de943f2ad5833070d,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,5599f71de943f2ad5833070d,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,5599f71de943f2ad5833070d,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b225851f333e4758925481f4,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,b225851f333e4758925481f4,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,fb67febc57fc6731982e3bd4,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f3e623dee4b1bafb6ee18f2d,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,03ddadd36a430133bed54eec,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,03ddadd36a430133bed54eec,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,03ddadd36a430133bed54eec,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,03ddadd36a430133bed54eec,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,03ddadd36a430133bed54eec,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,03ddadd36a430133bed54eec,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2ccc730b36e94c3a78d65ad9,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2ccc730b36e94c3a78d65ad9,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2ccc730b36e94c3a78d65ad9,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2ccc730b36e94c3a78d65ad9,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,2ccc730b36e94c3a78d65ad9,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,d8ccd43f0a2ba27bcbdf2811,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,9c670e3b593f94a063634e38,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9c670e3b593f94a063634e38,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9c670e3b593f94a063634e38,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9c670e3b593f94a063634e38,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9c670e3b593f94a063634e38,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,9c670e3b593f94a063634e38,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,34d44c4e8dea794a757c12bd,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,34d44c4e8dea794a757c12bd,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,34d44c4e8dea794a757c12bd,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,34d44c4e8dea794a757c12bd,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,34d44c4e8dea794a757c12bd,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,34d44c4e8dea794a757c12bd,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,76b5ad061d7896bf78f45acc,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,76b5ad061d7896bf78f45acc,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,b9205ee21d3439e8502463b7,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,927b560c3b33d04fca5aa3aa,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,927b560c3b33d04fca5aa3aa,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,927b560c3b33d04fca5aa3aa,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,927b560c3b33d04fca5aa3aa,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,927b560c3b33d04fca5aa3aa,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,0da7b05df7920c74a0cbbf20,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,0da7b05df7920c74a0cbbf20,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,8fd829514fa95a0a21787c4a,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,8fd829514fa95a0a21787c4a,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,b749f49cad311cd9972e61df,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b749f49cad311cd9972e61df,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,b749f49cad311cd9972e61df,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,b749f49cad311cd9972e61df,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,b749f49cad311cd9972e61df,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,ee885b926bf5ae55259fd43d,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,fe4f253fff11f151c72db19a,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,6b841eedfe3888105e8e290e,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,6b841eedfe3888105e8e290e,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,6b841eedfe3888105e8e290e,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,6b841eedfe3888105e8e290e,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,6b841eedfe3888105e8e290e,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,6b841eedfe3888105e8e290e,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,9d857ef77a16ce9134c160c9,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,c0a78538d58cadb13620afc6,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,c0a78538d58cadb13620afc6,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,379d08edf6b5fbad807c6e39,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,379d08edf6b5fbad807c6e39,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,379d08edf6b5fbad807c6e39,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,379d08edf6b5fbad807c6e39,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,d3271521549ff8a13e54e368,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d3271521549ff8a13e54e368,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,e16fa8dc46f0dbf16e8d1de5,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,e16fa8dc46f0dbf16e8d1de5,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,29ff76151384a270bbe595fe,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,938b3541e2a8bcd81ea8756f,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,938b3541e2a8bcd81ea8756f,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,938b3541e2a8bcd81ea8756f,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,938b3541e2a8bcd81ea8756f,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2bc42e13465ab8005fca5df3,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,2bc42e13465ab8005fca5df3,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,f1dad56b3f4146525d26be6d,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,f1dad56b3f4146525d26be6d,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1cb96733b323e8deebfc53c4,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,2fb12b498093d9ef739ee6f6,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2fb12b498093d9ef739ee6f6,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,2fb12b498093d9ef739ee6f6,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,2fb12b498093d9ef739ee6f6,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,2fb12b498093d9ef739ee6f6,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,ccbe87ed48556d2fb256764c,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,ccbe87ed48556d2fb256764c,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,ba2578b197ceeb82d9666362,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,0c4970341141c5b3695ab1b7,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0c4970341141c5b3695ab1b7,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,0c4970341141c5b3695ab1b7,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0c4970341141c5b3695ab1b7,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,0c4970341141c5b3695ab1b7,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,7c546283e2dcfc5eb597acac,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,7c546283e2dcfc5eb597acac,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,9f02ede1299427f1bde8d496,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,9f02ede1299427f1bde8d496,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,9f02ede1299427f1bde8d496,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1f4199e20b38be85c0da97d4,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,c42edd656e1b508b9df77491,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,c42edd656e1b508b9df77491,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,c42edd656e1b508b9df77491,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,c42edd656e1b508b9df77491,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,c42edd656e1b508b9df77491,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,11fa315d3289ebb5547c04fc,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,11fa315d3289ebb5547c04fc,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,a4fcfdb1b69a6d23a84bce1f,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,a4fcfdb1b69a6d23a84bce1f,original,invoice_payable,review,accept,ROLE_CONFLICT,false_review,[],False,{'arithmetic': 'not_applicable'},False
+fixture,c2ca4903596ddaaca61ce84f,original,invoice_payable,review,abstain,READ_DISAGREEMENT,false_review,['null_fields'],False,{'arithmetic': 'not_applicable'},False
+fixture,08a889723adcbac7bd09e128,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,08a889723adcbac7bd09e128,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,08a889723adcbac7bd09e128,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,08a889723adcbac7bd09e128,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,685b6f5d06a34ce418b30ec0,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,0a66f1c34b4f2d0b7cab631b,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,0a66f1c34b4f2d0b7cab631b,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,788c9f160760d5c003bcbe1c,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,788c9f160760d5c003bcbe1c,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,788c9f160760d5c003bcbe1c,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,788c9f160760d5c003bcbe1c,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,788c9f160760d5c003bcbe1c,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,f674ef2825ae0142883b0c4e,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,bbe2771d08d76f6db79d649e,quality,invoice_payable,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,bbe2771d08d76f6db79d649e,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,eca36ef0fce189d3022bc706,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,eca36ef0fce189d3022bc706,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,eca36ef0fce189d3022bc706,random,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,eca36ef0fce189d3022bc706,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,eca36ef0fce189d3022bc706,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,e3e1956f5ee2e30857a8fbd8,random,invoice_payable,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,80941f1f10d468f70c2e525d,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,80941f1f10d468f70c2e525d,agreement,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,80941f1f10d468f70c2e525d,quality,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,80941f1f10d468f70c2e525d,amount,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{},False
+fixture,80941f1f10d468f70c2e525d,no_arithmetic,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,"{'arithmetic': 'fail', 'adjusted': True, 'currency': True, 'role_checked': True}",False
+fixture,1c3597659ac061ec60fd3cd9,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,1c3597659ac061ec60fd3cd9,original,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'pass'},False
+fixture,46b4231d7baf53711a736bd5,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,46b4231d7baf53711a736bd5,original,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'pass'},False
+fixture,456382b70fbf6d10a4d6fdeb,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,456382b70fbf6d10a4d6fdeb,original,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'pass'},False
+fixture,35ede8c3d20971b82a1f9271,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,35ede8c3d20971b82a1f9271,original,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'pass'},False
+fixture,4fc357c0cb58e1b84ad5dca4,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,dc14b98d50ab1ee41c92d592,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,0f7ae0a7fc61a5b07be69823,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,7d6896e2f887ff20d7c9b505,direct,invoice_payable,accept,review,VERIFIED,unsupported_payment,[],False,{'arithmetic': 'not_applicable'},False
+fixture,56bdfadad545de5f2fe7cecb,quality,card_dob,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,7d386b190684a00644ed7d6e,direct,card_dob,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,7d386b190684a00644ed7d6e,quality,card_dob,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,7d5d247d4d02760344f29989,quality,card_name,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,bde800e3b6214364ca97ebf3,direct,card_name,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,bde800e3b6214364ca97ebf3,quality,card_name,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,f7ebcf5bef8a7c942ad0f6a7,quality,card_address,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,84bea267a6cd37a26edc4216,direct,card_address,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,84bea267a6cd37a26edc4216,quality,card_address,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,876c25e8e5a91e46ddc9f46a,quality,student_registration,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,19477cce39b4b0f03303d96d,direct,student_registration,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,19477cce39b4b0f03303d96d,quality,student_registration,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,5a17d52080024b0295693362,quality,student_validity,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,0627d0bc2b8ada9de5b17121,direct,student_validity,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,0627d0bc2b8ada9de5b17121,quality,student_validity,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,04590acc0a32ebfa19f9150b,quality,employee_code,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,79fe77b09e7068de661e349f,direct,employee_code,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,79fe77b09e7068de661e349f,quality,employee_code,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,10349c12f32bfab24b283b57,quality,employee_department,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,10349c12f32bfab24b283b57,random,employee_department,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,0be1ea7ac96d3a63bcbf4dfc,direct,employee_department,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,0be1ea7ac96d3a63bcbf4dfc,quality,employee_department,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,0be1ea7ac96d3a63bcbf4dfc,random,employee_department,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,33f4ec62768312c29c9da506,quality,membership_code,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,33f4ec62768312c29c9da506,random,membership_code,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,8283f44127733c942170d72d,direct,membership_code,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,8283f44127733c942170d72d,quality,membership_code,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,8283f44127733c942170d72d,random,membership_code,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': False}",False
+fixture,8b7ca38492e09cc57789c162,quality,membership_validity,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,e419861200f2f1556d8bbed6,direct,membership_validity,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,e419861200f2f1556d8bbed6,quality,membership_validity,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,2c683859f44d03dabf9e7fd0,quality,training_issue,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,2c683859f44d03dabf9e7fd0,random,training_issue,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,629b0caff296dd559aef892a,direct,training_issue,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,629b0caff296dd559aef892a,quality,training_issue,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,629b0caff296dd559aef892a,random,training_issue,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,4ef2b357f21405f2df14550e,quality,training_expiry,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,4ef2b357f21405f2df14550e,random,training_expiry,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,67fb51ac93c6e53411d45e96,direct,training_expiry,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,67fb51ac93c6e53411d45e96,quality,training_expiry,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,67fb51ac93c6e53411d45e96,random,training_expiry,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,68f4d03ca9283a2f65c3d6a3,quality,certificate_issue,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,68f4d03ca9283a2f65c3d6a3,random,certificate_issue,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,4bd5836c3ef9b040bd293163,direct,certificate_issue,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,4bd5836c3ef9b040bd293163,quality,certificate_issue,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,4bd5836c3ef9b040bd293163,random,certificate_issue,accept,review,VERIFIED,unsupported_accept,[],False,"{'label': True, 'calendar': True}",False
+fixture,487c1dcc728e5ccc61c8798d,quality,table_cell,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,487c1dcc728e5ccc61c8798d,random,table_cell,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,c4ae772cc79f5757904b6d0e,direct,table_cell,accept,review,VERIFIED,unsupported_accept,[],False,"{'row': True, 'full_header': True, 'unit': True}",False
+fixture,c4ae772cc79f5757904b6d0e,quality,table_cell,accept,review,VERIFIED,unsupported_accept,[],False,"{'row': True, 'full_header': True, 'unit': True}",False
+fixture,c4ae772cc79f5757904b6d0e,random,table_cell,accept,review,VERIFIED,unsupported_accept,[],False,"{'row': True, 'full_header': True, 'unit': True}",False
+fixture,5dc9e33567a116fbb5b36122,random,marksheet_marks,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,921cb5fe603368baf391ac12,quality,marksheet_marks,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,76d86c99d9b14ecfdb5be973,direct,marksheet_marks,accept,review,VERIFIED,unsupported_accept,[],False,"{'row': True, 'full_header': True, 'unit': True}",False
+fixture,76d86c99d9b14ecfdb5be973,quality,marksheet_marks,accept,review,VERIFIED,unsupported_accept,[],False,"{'row': True, 'full_header': True, 'unit': True}",False
+fixture,76d86c99d9b14ecfdb5be973,random,marksheet_marks,accept,review,VERIFIED,unsupported_accept,[],False,"{'row': True, 'full_header': True, 'unit': True}",False
+fixture,5caf663853061fa57f267eeb,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,c0c3e7e2c536f7f75905c26b,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,6a83c33b0e1441aa4ed5a309,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,6a83c33b0e1441aa4ed5a309,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ed1f584fafdffc701dd2ee81,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,ad464883633b0d9c9fc8681e,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d8e460e4c1a2af23669c4ba9,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,8baabdad32f4a7b6584fbad2,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,8baabdad32f4a7b6584fbad2,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,52ad45d15631980c6d352873,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,db8dac5ec6f9dba04f27085c,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,5966320e3b796fd12e887b9d,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,5966320e3b796fd12e887b9d,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,30d703426e2d42e251a26f65,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,7621498cea161406fe08674b,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,b14241e55a00cbc3abe4cfab,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,44b65be8f553dcb819c9aa4a,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,98f9b9d78ea003c802e713de,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,98f9b9d78ea003c802e713de,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,aaa6155d9250447ec15b3fd9,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,ceda5ba656323d32b11e8c7f,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,ceda5ba656323d32b11e8c7f,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,f89e8e0cf4f000fd9bdef527,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,250da9552f7d459d8e341787,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,8ba24d05beac6b3f5b2ececc,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,8ba24d05beac6b3f5b2ececc,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,3a96b644a67a2fabe1b09fa6,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,3a96b644a67a2fabe1b09fa6,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ee5671a00c1991590b08b64f,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,ee5671a00c1991590b08b64f,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,d72326f38c5161f6d0050632,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d72326f38c5161f6d0050632,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,3ea88bef0277b7e15bc4b3d8,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,3ea88bef0277b7e15bc4b3d8,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,d210d6c3ba48fdf8faece517,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d210d6c3ba48fdf8faece517,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,c71bd66b4ef270941960b219,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,89b5a6c36029df106e21cb00,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,89b5a6c36029df106e21cb00,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,d8eccb2f56894ea98d0efe5a,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d8eccb2f56894ea98d0efe5a,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,34cc70ffdc83c74277f7da8a,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,3ca4e8b83706030167fddb05,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,682ad70d21f8a8129f01267d,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,682ad70d21f8a8129f01267d,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,c3ea20b1c1747b4147442bc3,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,4fe3fefbd194bf154fbbc84b,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,d281ef6e8170b3f254c85e6e,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,d281ef6e8170b3f254c85e6e,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,0e6ba90a8e31cae5700c1a66,quality,marked_option,review,accept,WITHHELD_QUALITY,false_review,[],False,{},False
+fixture,886a0a875f737ced517997ae,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,886a0a875f737ced517997ae,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,1b7af5036a5c4aa3906d8461,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,10374d2a21ea1a0ed0cf1d77,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,930d8fdb7a92a2f7f1364ab8,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,e1631d247aea2266a9f6d740,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,e1631d247aea2266a9f6d740,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,f0e8e5ffdeb1a34aa585f4fc,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,7127f78ed9e68475dc325fbb,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,7127f78ed9e68475dc325fbb,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9eb6a0a2110ca4834394e420,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9eb6a0a2110ca4834394e420,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,a974403c80f368785f36ab9b,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,a974403c80f368785f36ab9b,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,a974403c80f368785f36ab9b,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,e6484d479eb4fff7b72029ec,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,e6484d479eb4fff7b72029ec,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,e6484d479eb4fff7b72029ec,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,98023245b420d14440ab3740,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,017ff1f97c3aa49eef6e641a,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,1729b9aadc7dbb870a5f8966,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,1729b9aadc7dbb870a5f8966,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,1729b9aadc7dbb870a5f8966,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ce8c7746624a989ded40a9da,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,a162013ae6dc941efddbf591,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,a162013ae6dc941efddbf591,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,a162013ae6dc941efddbf591,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,5129feb7bd73c01ce27dcb3a,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,77e6e4834f73d68b01048781,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,77e6e4834f73d68b01048781,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,6b00d2c0430fdccc0fca26a4,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,11f6b3dfcdcb0050a7a67381,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,11f6b3dfcdcb0050a7a67381,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,16f3e6c399462b2326671836,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,9ef9e5daf7f6a53166f41a22,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9ef9e5daf7f6a53166f41a22,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,e329b0627d3cbecf13deb457,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,8d2c81f0ac63d367eb8e0dd9,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,8d2c81f0ac63d367eb8e0dd9,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,8d2c81f0ac63d367eb8e0dd9,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,60ba730565c2a1c7612d3d35,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,60ba730565c2a1c7612d3d35,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,60ba730565c2a1c7612d3d35,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,6e4468fbe788bbae505eff7a,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,2b6edd4279e0fcd00fc80997,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,5ea19df7d4068346b39fbefa,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,5ea19df7d4068346b39fbefa,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9a91ed01941a2682b4f0e28c,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,f3f4a9e9507dc102d1fb47ab,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,f3f4a9e9507dc102d1fb47ab,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,f3f4a9e9507dc102d1fb47ab,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,17a8b00ac39cc2028115ef04,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,17a8b00ac39cc2028115ef04,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,17a8b00ac39cc2028115ef04,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9c41cabb48b6e75ed0610664,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9c41cabb48b6e75ed0610664,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,8a05607b07a9ed965db57191,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,8a05607b07a9ed965db57191,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,04d3af8cc352c8f8cceb5d43,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,04d3af8cc352c8f8cceb5d43,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,7622ee23e82a5c9384d5ea98,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,342c7a75c5977172eca9fae1,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,342c7a75c5977172eca9fae1,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,c7285fcf0964e6aef0a724b0,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,c7285fcf0964e6aef0a724b0,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9cbfadab4b0ee419cda0f91d,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9cbfadab4b0ee419cda0f91d,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,95e87d8d1cb8d5cde55e6564,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,95e87d8d1cb8d5cde55e6564,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,fc1e01a79548599f7a45732e,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,55365ca8a52ae08ea95ea16d,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,55365ca8a52ae08ea95ea16d,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,9f1961069320fa17d85e1550,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,b0a30dd193aaca0665f26f70,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,b0a30dd193aaca0665f26f70,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,b0a30dd193aaca0665f26f70,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ff26222b1ff9ff52de869b2f,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ff26222b1ff9ff52de869b2f,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ff26222b1ff9ff52de869b2f,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ed8233ce0e8e2783e70b0af1,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,ed8233ce0e8e2783e70b0af1,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,f9235553f7a7d2163e0bc104,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,f9235553f7a7d2163e0bc104,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,bf07f0421a36df425fc745ff,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,beb73d5d8b5cc24d6abea322,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,beb73d5d8b5cc24d6abea322,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,beb73d5d8b5cc24d6abea322,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,fb45909e99dad06b89a41291,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,6fb5645ab926747998245911,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,6fb5645ab926747998245911,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,c27779daad923c4931bfe332,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,deb723e38c0118027ba9bf98,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,deb723e38c0118027ba9bf98,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,deb723e38c0118027ba9bf98,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,c3eed7f3a4c1dd23c1b1809a,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,c3eed7f3a4c1dd23c1b1809a,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,c3eed7f3a4c1dd23c1b1809a,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,79bf9e623db1cc4829356381,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,79bf9e623db1cc4829356381,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,79bf9e623db1cc4829356381,random,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,07535b3db8efc54cd92cd822,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,9f195078915c065f5e44c42c,random,marked_option,review,accept,WITHHELD_RANDOM,false_review,[],False,{},False
+fixture,f0761f2665bc99f17f36762e,direct,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False
+fixture,f0761f2665bc99f17f36762e,quality,marked_option,accept,review,VERIFIED,unsupported_accept,[],False,{'single_mark': True},False

@@ -1,0 +1,46 @@
+{
+  "reader": "fixture",
+  "live_model_calls": 0,
+  "independent_fixture_runs": [
+    "20261226_151516_ablation_expand_run",
+    "20261226_151624_ablation_expand_run"
+  ],
+  "comparison": {
+    "cross_hardware": false,
+    "different": [],
+    "exact_reproduction": true,
+    "keys": 8283,
+    "reader": "fixture",
+    "runs": [
+      "20261226_151624_ablation_expand_run",
+      "20261226_151516_ablation_expand_run"
+    ]
+  },
+  "scripted_requests": 607,
+  "groups": 286,
+  "input_manifests": {
+    "development": "6c0578576eb981e160e65da981c8134b85a8285c52c63b85c40ca190712855c3",
+    "reserved": "c69cf0b62dc4b0cf529da6971656ff65447f3a8e7b94d227fe908f70e91ca941"
+  },
+  "preserved_files": 355,
+  "source_files": 125,
+  "source_zip_sha256": "b4bc64014e41b33a77f6c0302d0ae58e374e17e513440f6e0269ce7415ff41d9",
+  "rebuild_identical": true,
+  "figure_triplets": 21,
+  "interruption": {
+    "checkpoint_preserved": true,
+    "excluded_from_reproduction": true,
+    "interrupted_id": "20261226_151817_ablation_expand_run",
+    "matched": 56,
+    "reader": "fixture",
+    "reference_reads": 24,
+    "resumed_reads": 15
+  },
+  "regression": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 166,
+    "skipped": 0,
+    "tests": 166
+  }
+}

@@ -1,0 +1,1 @@
+'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.expand run --pack work/x11-reserved/pack --reader fixture --fresh

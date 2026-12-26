@@ -1,0 +1,17 @@
+{
+  "reader": "fixture",
+  "requests": 100,
+  "routes": {
+    "study": {
+      "abstain": 30,
+      "accept": 50,
+      "review": 20
+    }
+  },
+  "sha256": "c69cf0b62dc4b0cf529da6971656ff65447f3a8e7b94d227fe908f70e91ca941",
+  "shaping": {
+    "freetype2": "2.13.3",
+    "harfbuzz": "11.2.1",
+    "raqm": "0.10.1"
+  }
+}

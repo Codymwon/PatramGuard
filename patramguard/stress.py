@@ -155,6 +155,13 @@ def _theme_for_layout(layout_id: str) -> LayoutTheme:
         "right_card",
     ]
     borders: list[Literal["box", "rules", "double"]] = ["box", "rules", "double"]
+    if layout_id.startswith("v2_"):
+        # New splits hold out the entire summary placement per partition.
+        _, partition, index = layout_id.split("_")
+        n = int(index) - 1
+        return LayoutTheme(layout_id, fonts[n % 3], accents[n], bgs[n],
+                           positions[("fit", "threshold", "compare", "audit").index(partition)],
+                           borders[(n // 3) % 3])
     return LayoutTheme(
         layout_id=layout_id,
         font_family=fonts[idx % len(fonts)],
@@ -280,7 +287,10 @@ def render_invoice(
     sy1 = y
     sy2 = sy1 + box_h
 
-    if theme.border_style == "box":
+    if theme.border_style == "double" and spec.layout_id.startswith("v2_"):
+        for inset in (0, 6):
+            draw.rectangle([sx1+inset, sy1+inset, sx2-inset, sy2-inset], outline=theme.accent_rgb, width=2)
+    elif theme.border_style == "box":
         draw.rectangle([sx1, sy1, sx2, sy2], fill=(250, 251, 253), outline=theme.accent_rgb, width=2)
     else:
         draw.line([(sx1, sy1), (sx2, sy1)], fill=theme.accent_rgb, width=3)

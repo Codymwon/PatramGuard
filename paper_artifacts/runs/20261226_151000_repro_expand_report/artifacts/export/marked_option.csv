@@ -1,0 +1,15 @@
+reader,dataset,task,lang,policy,N,C,W,R,U,accepted_accuracy,coverage,accepted_error,review_share,abstention_share
+fixture,marks,marked_option,hi,direct,96,48,24,0,24,0.6666666666666666,0.75,0.3333333333333333,0.0,0.25
+fixture,marks,marked_option,hi,transcript,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,hi,agreement,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,hi,B3,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,hi,evidence,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,hi,quality,96,36,12,24,24,0.75,0.5,0.25,0.25,0.25
+fixture,marks,marked_option,hi,random,96,34,14,24,24,0.7083333333333334,0.5,0.2916666666666667,0.25,0.25
+fixture,marks,marked_option,ml,direct,96,48,24,0,24,0.6666666666666666,0.75,0.3333333333333333,0.0,0.25
+fixture,marks,marked_option,ml,transcript,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,ml,agreement,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,ml,B3,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,ml,evidence,96,48,0,24,24,1.0,0.5,0.0,0.25,0.25
+fixture,marks,marked_option,ml,quality,96,36,12,24,24,0.75,0.5,0.25,0.25,0.25
+fixture,marks,marked_option,ml,random,96,33,15,24,24,0.6875,0.5,0.3125,0.25,0.25

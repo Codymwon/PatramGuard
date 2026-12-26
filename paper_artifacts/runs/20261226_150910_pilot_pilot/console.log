@@ -1,0 +1,2 @@
+[evaluate] run=20261226_150910_pilot_pilot out=/tmp/pytest-of-aadith/pytest-7/test_evaluate_rejects_fixture_0/pilot
+Error: --reader fixture is strictly forbidden for suite 'pilot'. Use --reader patram with authorized model access.

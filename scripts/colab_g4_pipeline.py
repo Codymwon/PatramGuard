@@ -1,13 +1,4 @@
-"""Colab G4 / L4 resumable pipeline runner for Milestones 4, 5, 6, and 8.
-
-Stages:
-  1. --stage splits : Run fit (1,200) + threshold (400) + compare (200) with Drive per-case
-                      checkpointing, fit B3R (+ non-token ablation), sweep threshold, select policy.
-  2. --stage freeze : Freeze config/dev.json -> config/frozen.json (with photo status declared).
-  3. --stage all    : Run frozen final benchmark (evaluate.py --suite all --fresh --out results/final).
-  4. --stage audit  : Run locked 500-invoice independent audit (--suite audit --fresh --out results/audit).
-  5. --stage repro  : Run clean reproduction (--suite all --fresh --out results/repro) & diff vs final.
-"""
+"""Drive-backed development, freeze, evaluation and independent export comparison."""
 
 from __future__ import annotations
 
@@ -48,29 +39,9 @@ from patramguard.stress import InvoiceSpec, _make_base_invoice_rows, render_invo
 from patramguard.verify import decide
 
 
-def _setup_colab_env() -> Path | None:
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        try:
-            from google.colab import userdata  # type: ignore
-
-            token = userdata.get("HF_TOKEN")
-            if token:
-                os.environ["HF_TOKEN"] = token
-        except Exception:
-            pass
-    if not token:
-        raise RuntimeError("HF_TOKEN missing from env / Colab Secrets.")
-
-    drive_root = Path("/content/drive/MyDrive/PatramGuard_Artifacts")
-    if Path("/content/drive/MyDrive").exists():
-        drive_root.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("PATRAMGUARD_DRIVE_MIRROR", str(drive_root))
-        hf_home = drive_root / "hf_cache"
-        hf_home.mkdir(parents=True, exist_ok=True)
-        os.environ.setdefault("HF_HOME", str(hf_home))
-        return drive_root
-    return None
+from patramguard.colab import setup_drive
+from patramguard.integrity import (checked_split, reader_config, validate_frozen, validate_development,
+                                   validate_split_inputs, put_new, runtime_hashes)
 
 
 def _render_split_case(c: dict[str, Any], idx: int) -> tuple[Any, dict[str, Any]]:
@@ -79,7 +50,7 @@ def _render_split_case(c: dict[str, Any], idx: int) -> tuple[Any, dict[str, Any]
     if c["variant"] == "conflict":
         conflict_kind = "competing" if (idx % 3 == 0) else "arithmetic"
     cap_effects = ("blur", "skew", "photocopy", "handwriting", "prompt_injection")
-    cap_eff = cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none"
+    cap_eff = c.get("capture_effect", cap_effects[idx % 5] if c["variant"] == "capture_distraction" else "none")
 
     items, rows_spec, exp_act, vis, exp_role, amt_null, reason = _make_base_invoice_rows(
         rng,
@@ -124,17 +95,20 @@ def _run_checkpointed_split(
     cfg: dict[str, Any],
     reader: PatramReader,
     ckpt_dir: Path,
+    run: RunArchiver,
     *,
     batch_size: int = 1,
 ) -> list[dict[str, Any]]:
-    manifest_path = Path(cfg["manifests"][split_name])
-    split_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if split_name not in ("fit", "threshold", "compare"):
+        raise ValueError("Audit data is not a development input")
+    split_data = checked_split(cfg, split_name)
     cases = split_data["cases"]
     direct_fmt = cfg["pilot"]["selected_direct_format"]
     rows_fmt = cfg["pilot"]["selected_rows_format"]
     run_sig = sha256_json(
         {
-            "model_rev": cfg["model"]["revision"],
+            "model": cfg["model"], "batch_size": batch_size, "source": runtime_hashes(),
+            "gpu": reader._torch.cuda.get_device_name(0),
             "direct_fmt": direct_fmt,
             "rows_fmt": rows_fmt,
             "prompt_hashes": all_prompt_hashes(),
@@ -143,7 +117,7 @@ def _run_checkpointed_split(
     )
 
     ckpt_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_file = ckpt_dir / f"{split_name}_traces.jsonl"
+    ckpt_file = ckpt_dir / f"{split_name}_{run_sig}.jsonl"
 
     completed: dict[str, dict[str, Any]] = {}
     if ckpt_file.exists():
@@ -152,9 +126,23 @@ def _run_checkpointed_split(
                 continue
             rec = json.loads(ln)
             if rec.get("run_sig") == run_sig:
+                if rec["case_id"] in completed:
+                    raise ValueError("Duplicate checkpoint")
                 completed[rec["case_id"]] = rec
         print(f"[{split_name}] Resumed {len(completed)}/{len(cases)} matching checkpointed cases from {ckpt_file}", flush=True)
 
+    if not completed.keys() <= {c["case_id"] for c in cases}:
+        raise ValueError("Foreign checkpoint")
+    for idx, c in enumerate(cases):
+        previous = completed.get(c["case_id"])
+        if previous:
+            img, ref = _render_split_case(c, idx)
+            pix = project_pixel_only({"image": img}, "invoice_payable")
+            if (previous["image_sha256"] != pix.image_hash or previous["reference"] != ref
+                    or previous["task"] != pix.task or previous["run_sig"] != run_sig):
+                raise ValueError("Cached split input changed")
+            run.accounting.counts["cached_trace_reuses"] += 2
+            run.checkpoint({"case_id": c["case_id"], "cached": True, "source_run": previous["run_id"]})
     pending = [(idx, c) for idx, c in enumerate(cases) if c["case_id"] not in completed]
     eff_batch = max(1, int(batch_size))
     t_start = time.perf_counter()
@@ -174,7 +162,7 @@ def _run_checkpointed_split(
         )
 
         with ckpt_file.open("a", encoding="utf-8") as f:
-            for (idx, c), (_, ref), pix, trace in zip(chunk, rendered, pixes, traces):
+            for (idx, c), (_, ref), pix, trace in zip(chunk, rendered, pixes, traces, strict=True):
                 cid = c["case_id"]
                 b3 = decide("invoice_payable", trace.direct, trace.rows, "B3").model_copy(
                     update={"trace_hash": trace.trace_hash}
@@ -195,7 +183,8 @@ def _run_checkpointed_split(
                 )
                 actual_bs = int(trace.token_stats.get("batch_size", 1))
                 rec = {
-                    "run_sig": run_sig,
+                    "run_sig": run_sig, "run_id": run.run_id, "reader": "patram",
+                    "task": pix.task, "image_sha256": pix.image_hash, "manifest_hash": split_data["manifest_hash"],
                     "split": split_name,
                     "case_id": cid,
                     "base_id": c["base_id"],
@@ -215,7 +204,9 @@ def _run_checkpointed_split(
                     "inference_batch_size": actual_bs,
                     "latency_mode": trace.token_stats.get("latency_mode", "batch_amortized" if actual_bs > 1 else "single_request"),
                 }
+                run.record_case(split_name, cid, trace, {"B3": b3}, reference=ref)
                 f.write(json.dumps(rec, default=str) + "\n")
+                f.flush()
                 completed[cid] = rec
                 new_done += 1
 
@@ -235,22 +226,9 @@ def _run_checkpointed_split(
                 flush=True,
             )
 
-    return [completed[c["case_id"]] for c in cases]
-
-
-def _zip_bundle(zip_path: Path, paths: Sequence[Path], drive_root: Path | None) -> None:
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for p in paths:
-            if p.is_file():
-                zf.write(p, arcname=str(p))
-            elif p.is_dir():
-                for f in sorted(p.rglob("*")):
-                    if f.is_file():
-                        zf.write(f, arcname=str(f))
-    if drive_root is not None:
-        shutil.copy2(zip_path, drive_root / zip_path.name)
-        print(f"Mirrored bundle to Google Drive: {drive_root / zip_path.name}", flush=True)
-    print(f"Bundle ready: {zip_path}", flush=True)
+    rows = [completed[c["case_id"]] for c in cases]
+    validate_split_inputs(cfg, split_name, rows)
+    return rows
 
 
 def _ensure_phone_photos_present(frozen_path: Path, drive_root: Path | None) -> None:
@@ -270,7 +248,22 @@ def _ensure_phone_photos_present(frozen_path: Path, drive_root: Path | None) -> 
             if cand.exists():
                 print(f"[photos] Extracting sanitised phone captures from {cand} ...", flush=True)
                 with zipfile.ZipFile(cand, "r") as zf:
-                    zf.extractall(REPO_ROOT)
+                    for c in m["captures"]:
+                        path = Path(c["image_path"])
+                        if path.exists():
+                            continue
+                        if not path.resolve().is_relative_to((REPO_ROOT / "work").resolve()):
+                            raise ValueError("Invalid photo destination")
+                        info = zf.getinfo(path.as_posix())
+                        if info.file_size > 25 * 1024 * 1024:
+                            raise ValueError("Oversized photo")
+                        data = zf.read(info)
+                        from patramguard.archive import sha256_bytes
+                        if sha256_bytes(data) != c["file_sha256"]:
+                            raise ValueError("Unexpected photo bytes")
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        with path.open("xb") as out:
+                            out.write(data)
                 break
         else:
             folder_cand = drive_root / "phone_sanitised"
@@ -278,7 +271,8 @@ def _ensure_phone_photos_present(frozen_path: Path, drive_root: Path | None) -> 
                 dst = REPO_ROOT / "work" / "phone_sanitised"
                 dst.mkdir(parents=True, exist_ok=True)
                 for p in folder_cand.glob("*.png"):
-                    shutil.copy2(p, dst / p.name)
+                    if not (dst / p.name).exists():
+                        shutil.copy2(p, dst / p.name)
 
     missing_after = [c["image_path"] for c in m.get("captures", []) if not Path(c["image_path"]).exists()]
     if missing_after:
@@ -295,19 +289,18 @@ def run_stage_splits(cfg_path: Path, drive_root: Path | None, *, batch_size: int
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     ckpt_dir = (drive_root / "checkpoints") if drive_root else Path("work/checkpoints")
 
-    reader = PatramReader(
-        PatramConfig(
-            model_id=cfg["model"]["model_id"],
-            revision=cfg["model"]["revision"],
-            direct_format=cfg["pilot"]["selected_direct_format"],
-            rows_format=cfg["pilot"]["selected_rows_format"],
-        )
-    )
-
-    # 1. Run fit (1,200), threshold (400), compare (200)
-    fit_rows = _run_checkpointed_split("fit", cfg, reader, ckpt_dir, batch_size=batch_size)
-    thr_rows = _run_checkpointed_split("threshold", cfg, reader, ckpt_dir, batch_size=batch_size)
-    cmp_rows = _run_checkpointed_split("compare", cfg, reader, ckpt_dir, batch_size=batch_size)
+    with RunArchiver(stage="splits", tag="read_splits", reader="patram") as run:
+        run.configure(cfg_path, cfg)
+        validate_development(cfg)
+        reader = PatramReader(reader_config(cfg))
+        run.accounting.attach(reader)
+        root = Path("work") / run.run_id
+        root.mkdir(parents=True, exist_ok=False)
+        rows = [_run_checkpointed_split(name, cfg, reader, ckpt_dir, run, batch_size=batch_size)
+                for name in ("fit", "threshold", "compare")]
+        fit_rows, thr_rows, cmp_rows = rows
+        run.finalize(metrics={"counts": list(map(len, rows))}, log_milestone=True,
+                     note="Completed development partitions. Cache uses recorded separately.")
 
     # 2. Fit B3R (both with token logprobs and non-token ablation for paper!)
     fit_acc = [r for r in fit_rows if r["b3_status"] == "accept"]
@@ -315,109 +308,116 @@ def run_stage_splits(cfg_path: Path, drive_root: Path | None, *, batch_size: int
     fit_labels = [int(r["is_wrong"]) for r in fit_acc]
     fit_m_hash = json.loads(Path(cfg["manifests"]["fit"]).read_text(encoding="utf-8"))["manifest_hash"]
 
-    arch_fit = RunArchiver(stage="fit", tag="b3r_fit", reader="patram", scientific_status="dev")
-    art_tok = fit_risk_model(fit_feats, fit_labels, fit_manifest_hash=fit_m_hash, include_token_features=True)
-    art_notok = fit_risk_model(fit_feats, fit_labels, fit_manifest_hash=fit_m_hash, include_token_features=False)
-    model_path = Path("config/risk_model.json")
-    art_tok.save(model_path)
-    notok_path = Path("work/risk_model_notoken_ablation.json")
-    art_notok.save(notok_path)
-    arch_fit.copy_into_artifacts(model_path)
-    arch_fit.copy_into_artifacts(notok_path)
-    arch_fit.finalize(
-        exit_code=0,
-        run_status="complete" if art_tok.available else "unavailable",
-        metrics={"with_token": art_tok.to_dict(True), "without_token_ablation": art_notok.to_dict(True)},
-        config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
-        note=art_tok.unavailable_reason or f"Fitted B3R on {art_tok.n_fit_total} B3-accepted fit invoices (W={art_tok.n_fit_wrong}, C={art_tok.n_fit_correct})",
-        log_milestone=True,
-        inspect_torch=True,
-    )
+    with RunArchiver(stage="fit", tag="b3r_fit", reader="patram", scientific_status="dev") as arch_fit:
+        arch_fit.configure(cfg_path, cfg)
+        art_tok = fit_risk_model(fit_feats, fit_labels, fit_manifest_hash=fit_m_hash, include_token_features=True)
+        art_notok = fit_risk_model(fit_feats, fit_labels, fit_manifest_hash=fit_m_hash, include_token_features=False)
+        model_path = root / "risk_model.json"
+        art_tok.save(model_path)
+        notok_path = root / "risk_model_notoken_ablation.json"
+        art_notok.save(notok_path)
+        arch_fit.copy_into_artifacts(model_path)
+        arch_fit.copy_into_artifacts(notok_path)
+        arch_fit.finalize(
+            exit_code=0,
+            run_status="complete" if art_tok.available else "unavailable",
+            metrics={"with_token": art_tok.to_dict(True), "without_token_ablation": art_notok.to_dict(True)},
+            config_info={"path": str(cfg_path), "sha256": sha256_file(cfg_path)},
+            note=art_tok.unavailable_reason or f"Fitted B3R on {art_tok.n_fit_total} B3-accepted fit invoices (W={art_tok.n_fit_wrong}, C={art_tok.n_fit_correct})",
+            log_milestone=True,
+            inspect_torch=True,
+        )
 
     # 3. Threshold sweep on threshold split (400)
-    arch_thr = RunArchiver(stage="threshold", tag="b3r_sweep", reader="patram", scientific_status="dev")
-    thr_acc = [r for r in thr_rows if r["b3_status"] == "accept"]
-    thr_r = sum(1 for r in thr_rows if r["b3_status"] == "review")
-    thr_u = sum(1 for r in thr_rows if r["b3_status"] == "abstain")
-    b3_cov_thr = len(thr_acc) / len(thr_rows) if thr_rows else 0.0
-    selected_thr_pt = None
-    thr_payload: dict[str, Any] = {"available": False, "b3_coverage": b3_cov_thr}
+    with RunArchiver(stage="threshold", tag="b3r_sweep", reader="patram", scientific_status="dev") as arch_thr:
+        arch_thr.configure(cfg_path, cfg)
+        thr_acc = [r for r in thr_rows if r["b3_status"] == "accept"]
+        thr_r = sum(1 for r in thr_rows if r["b3_status"] == "review")
+        thr_u = sum(1 for r in thr_rows if r["b3_status"] == "abstain")
+        b3_cov_thr = len(thr_acc) / len(thr_rows) if thr_rows else 0.0
+        selected_thr_pt = None
+        thr_payload: dict[str, Any] = {"available": False, "b3_coverage": b3_cov_thr}
 
-    if art_tok.available and thr_acc:
-        scores_tok = [float(art_tok.score_features(r["features"]) or 1.0) for r in thr_acc]
-        scores_sharp = [-float(r["sharpness"]) for r in thr_acc]
-        wrongs_thr = [int(r["is_wrong"]) for r in thr_acc]
-        curve_tok = sweep_risk_curve(scores_tok, wrongs_thr, total_n=len(thr_rows), base_r=thr_r, base_u=thr_u)
-        curve_sharp = sweep_risk_curve(scores_sharp, wrongs_thr, total_n=len(thr_rows), base_r=thr_r, base_u=thr_u)
-        selected_thr_pt = select_operating_threshold(curve_tok, b3_coverage=b3_cov_thr)
-        thr_payload = {
-            "available": selected_thr_pt is not None,
-            "b3_coverage": b3_cov_thr,
-            "selected": selected_thr_pt,
-            "curve_b3r": curve_tok,
-            "curve_sharpness_baseline": curve_sharp,
-            "model_hash": art_tok.model_hash,
-        }
-    else:
-        thr_payload["reason"] = art_tok.unavailable_reason or "No B3 acceptances on threshold split"
+        if art_tok.available and thr_acc:
+            scores_tok = [art_tok.required_score(r["features"]) for r in thr_acc]
+            scores_sharp = [-float(r["sharpness"]) for r in thr_acc]
+            wrongs_thr = [int(r["is_wrong"]) for r in thr_acc]
+            curve_tok = sweep_risk_curve(scores_tok, wrongs_thr, total_n=len(thr_rows), base_r=thr_r, base_u=thr_u)
+            curve_sharp = sweep_risk_curve(scores_sharp, wrongs_thr, total_n=len(thr_rows), base_r=thr_r, base_u=thr_u)
+            selected_thr_pt = select_operating_threshold(curve_tok, b3_coverage=b3_cov_thr)
+            thr_payload = {
+                "available": selected_thr_pt is not None,
+                "b3_coverage": b3_cov_thr,
+                "selected": selected_thr_pt,
+                "curve_b3r": curve_tok,
+                "curve_sharpness_baseline": curve_sharp,
+                "model_hash": art_tok.model_hash,
+            }
+        else:
+            thr_payload["reason"] = art_tok.unavailable_reason or "No B3 acceptances on threshold split"
 
-    thr_out_path = Path("results/splits/risk_threshold.json")
-    thr_out_path.parent.mkdir(parents=True, exist_ok=True)
-    thr_out_path.write_text(json.dumps(thr_payload, indent=2) + "\n", encoding="utf-8")
-    arch_thr.copy_into_artifacts(thr_out_path)
-    arch_thr.finalize(
-        exit_code=0,
-        run_status="complete" if selected_thr_pt else "unavailable",
-        metrics={"available": selected_thr_pt is not None, "selected": selected_thr_pt, "b3_coverage": b3_cov_thr},
-        note=(f"Selected B3R threshold={selected_thr_pt['threshold']}" if selected_thr_pt else "No B3R operating threshold qualified; B3R excluded from selection"),
-        log_milestone=True,
-        inspect_torch=True,
-    )
+        thr_out_path = root / "risk_threshold.json"
+        thr_out_path.parent.mkdir(parents=True, exist_ok=True)
+        thr_out_path.write_text(json.dumps(thr_payload, indent=2) + "\n", encoding="utf-8")
+        arch_thr.copy_into_artifacts(thr_out_path)
+        arch_thr.finalize(
+            exit_code=0,
+            run_status="complete" if selected_thr_pt else "unavailable",
+            metrics={"available": selected_thr_pt is not None, "selected": selected_thr_pt, "b3_coverage": b3_cov_thr},
+            note=(f"Selected B3R threshold={selected_thr_pt['threshold']}" if selected_thr_pt else "No B3R operating threshold qualified; B3R excluded from selection"),
+            log_milestone=True,
+            inspect_torch=True,
+        )
 
     # 4. Policy comparison on compare split (200)
-    arch_sel = RunArchiver(stage="select", tag="compare_200", reader="patram", scientific_status="dev")
-    cmp_b3_recs = [{"case_id": r["case_id"], "decision": r["decision_b3"], "reference": r["reference"], "standalone_calls": 2, "standalone_latency_sec": r["standalone_latency_sec"]} for r in cmp_rows]
-    b3_cmp_stats = score_policy_records(cmp_b3_recs, strict_role=True)
-    summaries: dict[str, dict[str, Any]] = {
-        "B3": {"available": True, **{k: v for k, v in b3_cmp_stats.items() if k != "wrong_approvals_detail"}},
-        "B3E": {"available": False, "unavailable_reason": cfg["b3e"]["reason"]},
-        "B3ER": {"available": False, "unavailable_reason": cfg["b3e"]["reason"]},
-    }
+    with RunArchiver(stage="select", tag="compare_200", reader="patram", scientific_status="dev") as arch_sel:
+        arch_sel.configure(cfg_path, cfg)
+        cmp_b3_recs = [{"case_id": r["case_id"], "decision": r["decision_b3"], "reference": r["reference"], "standalone_calls": 2, "standalone_latency_sec": r["standalone_latency_sec"]} for r in cmp_rows]
+        b3_cmp_stats = score_policy_records(cmp_b3_recs, strict_role=True)
+        summaries: dict[str, dict[str, Any]] = {
+            "B3": {"available": True, **{k: v for k, v in b3_cmp_stats.items() if k != "wrong_approvals_detail"}},
+            "B3E": {"available": False, "unavailable_reason": cfg["b3e"]["reason"]},
+            "B3ER": {"available": False, "unavailable_reason": cfg["b3e"]["reason"]},
+        }
 
-    b3r_qualified = bool(art_tok.available and selected_thr_pt is not None)
-    if b3r_qualified and selected_thr_pt is not None:
-        cutoff = float(selected_thr_pt["threshold"])
-        cmp_b3r_recs = []
-        for r in cmp_rows:
-            dec = json.loads(json.dumps(r["decision_b3"]))
-            dec["policy"] = "B3R"
-            if dec["status"] == "accept":
-                sc = float(art_tok.score_features(r["features"]) or 1.0)
-                if sc > cutoff:
-                    dec["status"] = "review"
-                    dec["answer"] = None
-                    dec["reason_code"] = "RISK_THRESHOLD"
-            cmp_b3r_recs.append({"case_id": r["case_id"], "decision": dec, "reference": r["reference"], "standalone_calls": 2, "standalone_latency_sec": r["standalone_latency_sec"]})
-        b3r_cmp_stats = score_policy_records(cmp_b3r_recs, strict_role=True)
-        summaries["B3R"] = {"available": True, **{k: v for k, v in b3r_cmp_stats.items() if k != "wrong_approvals_detail"}}
-    else:
-        summaries["B3R"] = {"available": False, "unavailable_reason": thr_payload.get("reason") or "No threshold met <=1% error and <=5pp coverage loss"}
+        b3r_qualified = bool(art_tok.available and selected_thr_pt is not None)
+        if b3r_qualified and selected_thr_pt is not None:
+            cutoff = float(selected_thr_pt["threshold"])
+            cmp_b3r_recs = []
+            for r in cmp_rows:
+                dec = json.loads(json.dumps(r["decision_b3"]))
+                dec["policy"] = "B3R"
+                if dec["status"] == "accept":
+                    sc = art_tok.required_score(r["features"])
+                    if sc > cutoff:
+                        dec["status"] = "review"
+                        dec["answer"] = None
+                        dec["reason_code"] = "RISK_THRESHOLD"
+                cmp_b3r_recs.append({"case_id": r["case_id"], "decision": dec, "reference": r["reference"], "standalone_calls": 2, "standalone_latency_sec": r["standalone_latency_sec"]})
+            b3r_cmp_stats = score_policy_records(cmp_b3r_recs, strict_role=True)
+            summaries["B3R"] = {"available": True, **{k: v for k, v in b3r_cmp_stats.items() if k != "wrong_approvals_detail"}}
+        else:
+            summaries["B3R"] = {"available": False, "unavailable_reason": thr_payload.get("reason") or "No threshold met <=1% error and <=5pp coverage loss"}
 
-    sel_result = select_preferred_policy(summaries)
-    sel_result["selection_hash"] = sha256_json(sel_result)
-    sel_path = Path("results/splits/selection.json")
-    sel_path.write_text(json.dumps(sel_result, indent=2) + "\n", encoding="utf-8")
-    arch_sel.copy_into_artifacts(sel_path)
-    arch_sel.finalize(
-        exit_code=0,
-        run_status="complete",
-        metrics=sel_result,
-        note=sel_result["reason"],
-        log_milestone=True,
-        inspect_torch=True,
-    )
+        put_new(root / "comparison.json", {
+            "split": "compare", "summaries": summaries,
+            "cases": [{k: r[k] for k in ("case_id", "base_id", "split", "manifest_hash", "reader")} for r in cmp_rows],
+        })
+        sel_result = select_preferred_policy(summaries)
+        sel_result["selection_hash"] = sha256_json(sel_result)
+        sel_path = root / "selection.json"
+        sel_path.write_text(json.dumps(sel_result, indent=2) + "\n", encoding="utf-8")
+        arch_sel.copy_into_artifacts(sel_path)
+        arch_sel.finalize(
+            exit_code=0,
+            run_status="complete",
+            metrics=sel_result,
+            note=sel_result["reason"],
+            log_milestone=True,
+            inspect_torch=True,
+        )
 
-    # Update config/dev.json cleanly
+    # Save a new candidate config without modifying the input.
     cfg["selected_policy"] = sel_result["selected_policy"]
     cfg["b3r"]["enabled"] = b3r_qualified
     cfg["b3r"]["reason"] = (
@@ -428,23 +428,21 @@ def run_stage_splits(cfg_path: Path, drive_root: Path | None, *, batch_size: int
     cfg["risk_model_path"] = str(model_path) if b3r_qualified else None
     cfg["risk_threshold"] = float(selected_thr_pt["threshold"]) if (b3r_qualified and selected_thr_pt) else None
     cfg["enabled_advanced_policies"] = ["B3R"] if b3r_qualified else []
-    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    put_new(root / "candidate.json", cfg)
+    print(f"Candidate config: {root}/candidate.json")
 
     print("\n=== STAGE SPLITS COMPLETE ===")
     print(json.dumps({"selected_policy": sel_result["selected_policy"], "reason": sel_result["reason"], "b3r_enabled": b3r_qualified}, indent=2))
-    _zip_bundle(
-        Path("return_bundle_g4_splits.zip"),
-        [cfg_path, model_path, Path("results/splits"), Path("paper_artifacts")],
-        drive_root,
-    )
     return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PatramGuard Colab G4/L4 execution pipeline")
-    parser.add_argument("--stage", required=True, choices=["splits", "freeze", "all", "audit", "repro"])
+    parser.add_argument("--stage", required=True, choices=["splits", "freeze", "public", "all", "audit", "repro"])
     parser.add_argument("--config", default="config/dev.json")
-    parser.add_argument("--frozen-config", default="config/frozen.json")
+    parser.add_argument("--frozen-config", default="work/v2.json")
+    parser.add_argument("--baseline", type=Path, help="Prior successful v2 output for repro")
+    parser.add_argument("--public", action="store_true", help="Freeze without the private photos")
     parser.add_argument("--mark-audited", action="store_true", help="Confirm manifests audited before freeze")
     parser.add_argument("--photos-status", choices=["pending", "audited"], default=None)
     parser.add_argument(
@@ -457,117 +455,49 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.batch_size < 1:
         raise ValueError("--batch-size must be >= 1")
 
-    drive_root = _setup_colab_env()
+    drive_root = setup_drive()
     cfg_path = Path(args.config)
     frozen_path = Path(args.frozen_config)
-
     if args.stage == "splits":
         return run_stage_splits(cfg_path, drive_root, batch_size=args.batch_size)
-
     if args.stage == "freeze":
-        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        cfg = json.loads(cfg_path.read_text())
         if args.mark_audited:
             cfg["manifests_audited"] = True
         if args.photos_status is not None:
             cfg["photos"]["status"] = args.photos_status
-        cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
-        frozen = freeze_config(cfg_path, frozen_path)
-        print(json.dumps({"frozen": True, "selected_policy": frozen["selected_policy"], "policy_hash": frozen["policy_hash"]}, indent=2))
+        with RunArchiver(stage="select", tag="freeze", reader="patram") as run:
+            candidate = run.local_trace_dir / "candidate.json"
+            put_new(candidate, cfg)
+            frozen = freeze_config(candidate, frozen_path, public=args.public)
+            run.configure(frozen_path, frozen)
+            run.copy_into_artifacts(frozen_path)
+            run.finalize(metrics={"policy_hash": frozen["policy_hash"]}, log_milestone=True)
         return 0
 
-    if args.stage == "all":
+    cfg = json.loads(frozen_path.read_text())
+    validate_frozen(cfg)
+    suite = args.stage
+    if suite == "repro":
+        from patramguard.repro import read_export
+        if not args.baseline:
+            parser.error("--baseline is required to reproduce a completed run")
+        manifest, _, _ = read_export(args.baseline)
+        if manifest["config_sha256"] != sha256_file(frozen_path) or manifest["batch_size"] != args.batch_size:
+            raise ValueError("Baseline config or batch size differs")
+        suite = manifest["suite"]
+    if suite == "all":
         _ensure_phone_photos_present(frozen_path, drive_root)
-        rc = subprocess.call(
-            [
-                sys.executable,
-                "evaluate.py",
-                "--config",
-                str(frozen_path),
-                "--suite",
-                "all",
-                "--fresh",
-                "--batch-size",
-                str(args.batch_size),
-                "--out",
-                "results/final",
-            ]
-        )
-        _zip_bundle(
-            Path("return_bundle_g4_final.zip"),
-            [frozen_path, Path("results/final"), Path("paper_artifacts")],
-            drive_root,
-        )
+    from uuid import uuid4
+    out = Path("work") / f"{args.stage}_{uuid4().hex}"
+    rc = subprocess.call([sys.executable, "evaluate.py", "--config", str(frozen_path),
+                          "--suite", suite, "--fresh", "--batch-size", str(args.batch_size), "--out", str(out)])
+    if rc:
         return rc
-
-    if args.stage == "audit":
-        rc = subprocess.call(
-            [
-                sys.executable,
-                "evaluate.py",
-                "--config",
-                str(frozen_path),
-                "--suite",
-                "audit",
-                "--fresh",
-                "--batch-size",
-                str(args.batch_size),
-                "--out",
-                "results/audit",
-            ]
-        )
-        _zip_bundle(
-            Path("return_bundle_g4_audit.zip"),
-            [frozen_path, Path("results/audit"), Path("paper_artifacts")],
-            drive_root,
-        )
-        return rc
-
+    print(f"Saved {suite} results to {out}")
     if args.stage == "repro":
-        _ensure_phone_photos_present(frozen_path, drive_root)
-        rc = subprocess.call(
-            [
-                sys.executable,
-                "evaluate.py",
-                "--config",
-                str(frozen_path),
-                "--suite",
-                "all",
-                "--fresh",
-                "--batch-size",
-                str(args.batch_size),
-                "--out",
-                "results/repro",
-            ]
-        )
-        # Automatic case-by-case diff between results/final and results/repro
-        final_dec = Path("results/final/decisions.jsonl")
-        repro_dec = Path("results/repro/decisions.jsonl")
-        diff_report: dict[str, Any] = {"compared": False}
-        if final_dec.exists() and repro_dec.exists():
-            f_map = {(d["suite"], d["case_id"], d["policy"]): d for d in (json.loads(ln) for ln in final_dec.read_text().splitlines() if ln.strip())}
-            r_map = {(d["suite"], d["case_id"], d["policy"]): d for d in (json.loads(ln) for ln in repro_dec.read_text().splitlines() if ln.strip())}
-            diffs = []
-            for k in sorted(set(f_map.keys()) | set(r_map.keys())):
-                if f_map.get(k) != r_map.get(k):
-                    diffs.append({"key": list(k), "final": f_map.get(k), "repro": r_map.get(k)})
-            diff_report = {
-                "compared": True,
-                "total_pairs": len(f_map),
-                "n_differences": len(diffs),
-                "exact_reproduction": (len(diffs) == 0),
-                "sample_diffs": diffs[:20],
-            }
-            Path("results/repro/repro_diff_report.json").write_text(json.dumps(diff_report, indent=2) + "\n", encoding="utf-8")
-            print("\n=== REPRODUCTION DIFF REPORT ===")
-            print(json.dumps(diff_report, indent=2))
-        _zip_bundle(
-            Path("return_bundle_g4_repro.zip"),
-            [frozen_path, Path("results/repro"), Path("paper_artifacts")],
-            drive_root,
-        )
-        return rc
-
-    return 2
+        return subprocess.call([sys.executable, "-m", "patramguard.repro", str(args.baseline), str(out)])
+    return 0
 
 
 if __name__ == "__main__":

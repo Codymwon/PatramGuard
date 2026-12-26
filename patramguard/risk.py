@@ -170,7 +170,7 @@ class RiskModelArtifact:
         stored_hash = data.pop("model_hash", "")
         art = cls(**data, model_hash=stored_hash)
         expected = art.compute_hash()
-        if stored_hash and stored_hash != expected:
+        if not stored_hash or stored_hash != expected:
             raise ValueError(f"Corrupt risk model artifact checksum at {path}: {stored_hash} != {expected}")
         art.model_hash = expected
         return art
@@ -199,6 +199,12 @@ class RiskModelArtifact:
         z = float(np.dot(self._vectorize_one(feats), np.asarray(self.coefficients, dtype=np.float64)) + self.intercept)
         z = max(-500.0, min(500.0, z))
         return float(1.0 / (1.0 + math.exp(-z)))
+
+    def required_score(self, features):
+        score = self.score_features(features)
+        if score is None or not math.isfinite(score):
+            raise ValueError("Risk score unavailable")
+        return score
 
     def score_case(
         self,
@@ -459,7 +465,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         p.add_argument("--config", required=True, help="Path to config/dev.json")
         p.add_argument("--split", required=True, help="Split name (fit or threshold)")
         p.add_argument("--traces", required=False, help="Path to saved B3 trace JSONL for the split")
-        p.add_argument("--out", required=False, help="Output artifact path")
+        p.add_argument("--out", required=False, help="New output artifact path")
+        p.add_argument("--model", help="Fitted artifact for threshold selection")
     args = parser.parse_args(argv)
     cfg_path = Path(args.config)
     if not cfg_path.exists():
@@ -480,13 +487,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     archiver = RunArchiver(stage=args.cmd, tag=args.split, reader="patram", scientific_status="dev")
+    with archiver:
+        return _execute(args, cfg_path, archiver)
+
+
+def _execute(args, cfg_path, archiver):
+    from patramguard.integrity import checked_split, validate_split_inputs, validate_development
+    cfg = json.loads(cfg_path.read_text())
+    archiver.configure(cfg_path, cfg)
+    validate_development(cfg)
     rows = [json.loads(ln) for ln in Path(args.traces).read_text(encoding="utf-8").splitlines() if ln.strip()]
+    manifest_hash = validate_split_inputs(cfg, args.split, rows)
+    archiver.accounting.counts["cached_trace_reuses"] = len(rows)
+    out_path = Path(args.out) if args.out else Path("work") / archiver.run_id / f"{args.cmd}.json"
+    if out_path.exists():
+        raise FileExistsError("Choose a fresh output path")
     if args.cmd == "fit":
         accepted = [r for r in rows if r.get("b3_status") == "accept"]
         feats = [r["features"] for r in accepted]
         labels = [int(r["is_wrong"]) for r in accepted]
-        art = fit_risk_model(feats, labels, fit_manifest_hash=sha256_json(cfg_path.read_text()))
-        out_path = Path(args.out or "work/risk_model.json")
+        art = fit_risk_model(feats, labels, fit_manifest_hash=manifest_hash)
         art.save(out_path)
         archiver.copy_into_artifacts(out_path)
         archiver.finalize(
@@ -500,8 +520,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     # threshold selection
-    model_path = Path(args.out or "work/risk_model.json")
+    model_path = Path(args.model or cfg.get("risk_model_path") or "work/risk_model.json")
     art = RiskModelArtifact.load(model_path)
+    if art.fit_manifest_hash != checked_split(cfg, "fit")["manifest_hash"]:
+        raise ValueError("Risk model trained on another split")
     if not art.available:
         res = {"available": False, "reason": art.unavailable_reason, "selected_threshold": None}
         archiver.finalize(exit_code=0, run_status="unavailable", metrics=res, note="B3R unavailable", log_milestone=True)
@@ -510,7 +532,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     accepted = [r for r in rows if r.get("b3_status") == "accept"]
     base_r = sum(1 for r in rows if r.get("b3_status") == "review")
     base_u = sum(1 for r in rows if r.get("b3_status") == "abstain")
-    scores = [float(art.score_features(r["features"]) or 1.0) for r in accepted]
+    scores = [art.required_score(r["features"]) for r in accepted]
     wrongs = [int(r["is_wrong"]) for r in accepted]
     curve = sweep_risk_curve(scores, wrongs, total_n=len(rows), base_r=base_r, base_u=base_u)
     b3_cov = len(accepted) / len(rows) if rows else 0.0
@@ -522,7 +544,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "curve": curve,
         "model_hash": art.model_hash,
     }
-    thr_path = Path("work/risk_threshold.json")
+    thr_path = out_path
     thr_path.parent.mkdir(parents=True, exist_ok=True)
     thr_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     archiver.copy_into_artifacts(thr_path)

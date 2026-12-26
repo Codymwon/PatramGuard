@@ -64,6 +64,8 @@ class PatramReader:
     reader_kind = "patram"
 
     def __init__(self, config: PatramConfig) -> None:
+        self.generation_attempts = 0
+        self.batch_fallbacks = 0
         self.config = config
         if not SHA40_RE.fullmatch(config.revision or ""):
             raise ValueError(
@@ -176,6 +178,7 @@ class PatramReader:
             "return_dict_in_generate": True,
             "output_scores": bool(collect_scores and self.config.collect_token_scores),
         }
+        self.generation_attempts += 1
         with torch.inference_mode():
             outputs = self.model.generate(**inputs, **gen_kwargs)
         elapsed = time.perf_counter() - t0
@@ -183,7 +186,8 @@ class PatramReader:
         sequences = outputs.sequences
         gen_ids = sequences[:, input_len:]
         output_len = int(gen_ids.shape[-1])
-        truncated = output_len >= max_new_tokens
+        truncated = (output_len >= max_new_tokens and
+                     int(gen_ids[0, -1].item()) not in self._eos_and_pad_ids()[0])
 
         # Official examples/hf_examples.py post-processing
         if hasattr(self.processor, "post_process_image_text_to_text"):
@@ -380,6 +384,7 @@ class PatramReader:
                 "return_dict_in_generate": True,
                 "output_scores": want_scores,
             }
+            self.generation_attempts += 1
             with torch.inference_mode():
                 outputs = self.model.generate(**inputs, **gen_kwargs)
             elapsed = time.perf_counter() - t0
@@ -452,10 +457,11 @@ class PatramReader:
             return items
         except Exception as exc:
             print(
-                f"[PatramReader] Batch {stage} (batch_size={batch_n}) failed ({type(exc).__name__}: {exc}); "
+                f"[PatramReader] Batch {stage} (batch_size={batch_n}) failed ({type(exc).__name__}); "
                 "falling back to sequential single-image calls for this chunk.",
                 flush=True,
             )
+            self.batch_fallbacks += 1
             torch.cuda.empty_cache()
             fallback_items: list[BatchCallItem] = []
             for img in clean_imgs:

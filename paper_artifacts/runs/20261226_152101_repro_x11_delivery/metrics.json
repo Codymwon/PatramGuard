@@ -1,0 +1,64 @@
+{
+  "archives": 46,
+  "artifacts": {
+    "DELIVERY.md": "7c812082b16a1bca4d48d5c5b31be6a17a2a3fccff77c8af93eb9af4e87ab670",
+    "Fictional_documents.zip": "7c7806165920bc03a84bdc6a012ad3b10fdd3d792c56e69c58724100d4092554",
+    "Fixture_reports.zip": "a517709e46d84890efc2628984f5b870f1bfff202325deb8c8d250b7d41b343d",
+    "PatramGuard-source.zip": "b4bc64014e41b33a77f6c0302d0ae58e374e17e513440f6e0269ce7415ff41d9",
+    "commands.csv": "8f65daea75e21461411b5a176be6a049fb9e6b2817fb81d1887b161ea7dcdb3f",
+    "offline_tests.json": "db5746ded89df10aa065026a11a1835654b816103507b588762041305eb050b4",
+    "resume_smoke.py": "95100793853b6a28107f03033976901a2e7bed297a2164b1d37d2b0593816bd2",
+    "verification.json": "136cdc608fead702e13ce19107dd96cc723e1d996ef52164f1b6984273f1329f",
+    "workspace_files.csv": "038eb84699171e7d67b3bb24cf44f9643d1735790d8dc6537fe3a8a482ce852b"
+  },
+  "comparison": {
+    "cross_hardware": false,
+    "different": [],
+    "exact_reproduction": true,
+    "keys": 8283,
+    "reader": "fixture",
+    "runs": [
+      "20261226_151624_ablation_expand_run",
+      "20261226_151516_ablation_expand_run"
+    ]
+  },
+  "document_files": 671,
+  "figure_triplets": 21,
+  "files_changed": {
+    "added": 48,
+    "modified": 13
+  },
+  "groups": 286,
+  "independent_fixture_runs": [
+    "20261226_151516_ablation_expand_run",
+    "20261226_151624_ablation_expand_run"
+  ],
+  "input_manifests": {
+    "development": "6c0578576eb981e160e65da981c8134b85a8285c52c63b85c40ca190712855c3",
+    "reserved": "c69cf0b62dc4b0cf529da6971656ff65447f3a8e7b94d227fe908f70e91ca941"
+  },
+  "interruption": {
+    "checkpoint_preserved": true,
+    "excluded_from_reproduction": true,
+    "interrupted_id": "20261226_151817_ablation_expand_run",
+    "matched": 56,
+    "reader": "fixture",
+    "reference_reads": 24,
+    "resumed_reads": 15
+  },
+  "live_model_calls": 0,
+  "preserved_files": 355,
+  "reader": "fixture",
+  "rebuild_identical": true,
+  "regression": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 166,
+    "skipped": 0,
+    "tests": 166
+  },
+  "report_files": 94,
+  "scripted_requests": 607,
+  "source_files": 125,
+  "source_zip_sha256": "b4bc64014e41b33a77f6c0302d0ae58e374e17e513440f6e0269ce7415ff41d9"
+}
