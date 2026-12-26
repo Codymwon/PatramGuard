@@ -651,3 +651,78 @@ Reader = fixture. The final bundle is 20261226_152131_repro_x11_delivery. Source
 
 - 20261226_152052_repro_x11_delivery → 20261226_152131_repro_x11_delivery · Delivery check included its still-open run folder. Exclude it by run ID.
 - 20261226_152101_repro_x11_delivery → 20261226_152131_repro_x11_delivery · Delivery prose overstated withheld answerable requests. The saved recovery counts give 30 answerable minus 28 accepted, so two were withheld. The raw results and source ZIP did not change.
+
+
+## 20261226_171417_smoke_expansion_preflight
+- **Timestamp (UTC):** 2026-12-26T17:14:17.827132+00:00 → 2026-12-26T17:14:18.410110+00:00 (0.583s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab)
+- **Command:** `scripts/colab_expansion.py preflight`
+- **Note:** Colab preflight passed on A100-SXM4-40GB (39.49 GB VRAM, CUDA 13.0, BF16 True, Pillow 11.3.0 RAQM True, exact `constraints-gpu.txt` pins, pinned `bharatgenai/Patram1.5-7B` rev `02bef1fe7f87ee19288aacca852a7314567e3d96`, suggested max batch=4).
+
+## 20261226_171815_test_expand_parity
+- **Timestamp (UTC):** 2026-12-26T17:18:15.051498+00:00 → 2026-12-26T17:23:29.048031+00:00 (313.9965s)
+- **Stage / Reader / Status:** `test` / `patram` / `failed` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab, peak VRAM `17.7792 GB` allocated / `18.2812 GB` reserved)
+- **Command:** `scripts/colab_expansion.py parity --dataset cards --batch-size 2`
+- **Note:** Experiment 1B batch parity FAILED (`parity=false`, `exit=1`, `batch_fallbacks=0`, `36` generation attempts / `48` logical calls). Exact text match between `bs=2` and `bs=1` was `16/24` (`8/8` Pass A, `6/8` Pass B, `2/8` evidence); 8 calls diverged under batching (including `complete` flipping `false`/`true`). Also exposed X1.1.0 `core.py` prompt bug (`16/16 A.schema` failures because prose-only envelope lacked concrete JSON shape example). Locked `bs=1` for primary X1.1.0 runs; deferred `bs=4`.
+
+## 20261226_172444_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T17:24:44.163318+00:00 → 2026-12-26T17:28:07.224033+00:00 (203.0607s)
+- **Stage / Reader / Status:** `ablation` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab)
+- **Command:** `scripts/colab_expansion.py run --dataset cards --batch-size 1 --fresh`
+- **Note:** Experiment 1D unmodified X1.1.0 baseline on 8 fictional reading-club cards (`bs=1`, `24` raw Patram calls; Pass A `p50=1.3044s`, Pass B+evidence `p50=11.5604s`). Result: `0/8` accepted, `0/8` wrong approvals (`W=0`), `8/8` fail-closed `review/READ_FAILURE` (`18/24` technical failures: `8/8 A.schema`, `4/8 B.schema`, `4/8 B.cut_off`, `6/8 evidence.schema`, `1/8 evidence.cut_off`, `1/8 evidence.ok`). Preserved unmodified baseline cleanly; root cause is missing outer JSON template in `patramguard/tasks/core.py`.
+
+## 20261226_172849_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T17:28:49+00:00 → 2026-12-26T17:39:26+00:00 (637.3907s)
+- **Stage / Reader / Status:** `ablation` / `patram` / `complete` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab, peak VRAM `16.2361 GB` allocated / `16.7051 GB` reserved)
+- **Command:** `scripts/colab_expansion.py run --dataset financial --batch-size 1 --fresh`
+- **Note:** Experiment 1C financial development (`92` requests = `46` families × 2 tasks `invoice_payable` + `invoice_total`, `460` live Patram calls, `bs=1`, `0` retries, `0` fallbacks; Pass A `p50=1.5709s`, Pass B/variants `p50=0.5588s`).
+  - **`invoice_payable` (`N=46`, `30` answerable):** `direct` `C=25, W=14, A=39 (64.1% acc)` → `original` `C=23, W=3, A=26 (88.5% acc; 3 currency-unit nulls)` → **`X1 B3` `C=26, W=0, A=26, R=16, U=4 (100.0% acc, 86.7% answerable cov, UB95=10.88%, McNemar vs direct p=0.000122)`** (blocked `14/14` wrong approvals, lost only `2` correct; matched-coverage `quality` `18/26 W=8`, `random` `15/26 W=11`).
+  - **`invoice_total` (`N=46`, `38` answerable, same pixels):** `direct` `C=36, W=7, A=43 (83.7% acc)` → **`X1 B3` `C=36, W=0, A=36, R=10, U=0 (100.0% acc, 94.7% answerable cov, UB95=7.98%, McNemar vs direct p=0.015625)`** (blocked `7/7` wrong approvals, lost `2` correct, net `C` unchanged `36 -> 36`).
+  - **Ablations on `invoice_payable`:** Removing arithmetic (`no_arithmetic`/`agreement`) raises `W` `0 → 3`; removing completeness (`no_completeness`) raises `W` `0 → 2`; removing currency (`no_currency`) raises `W` `0 → 2`; amount-only (`amount`) raises `W` `0 → 6`; `B4` achieves `C=20, W=0` (loses 6 correct approvals vs B3 with no extra error reduction).
+  - **Pass B Reliability (`460` calls):** `A.ok=92/92 (100%)`, `capture.ok=92/92 (100%)`, full `B` parsed cleanly on `84/92 (91.3%)` (`72 ok, 8 null_fields, 4 cut_off, 4 schema, 4 semantic_inconsistency`). Compact single-letter `short` and `margin` collapsed `88/92 (95.7%)` to the 2-token literal `'null'`, rendering unconstrained `short`, `margin`, `evidence`, and `recovery` ineffective (`0` rescued).
+
+## 20261226_174057_ablation_expand_run
+- **Timestamp (UTC):** 2026-12-26T17:40:57+00:00 → 2026-12-26T17:43:55+00:00 (177.9825s)
+- **Stage / Reader / Status:** `ablation` / `patram` / `partial` (`dev`)
+- **Hardware:** NVIDIA A100-SXM4-40GB (colab)
+- **Command:** `scripts/colab_expansion.py run --config config/expansion/short.json --batch-size 1 --fresh`
+- **Note:** Experiment 1E schema-constrained decoding (`lm-format-enforcer==0.11.3` installed with zero dependency drift on `transformers==4.57.6`, `torch==2.14.1+cu130`). **Unavailable due to tokenizer incompatibility:** on `13/13` consecutive invoices (`100%`), constrained decoding escaped the `'null'` collapse to emit `'{"r":[{"l":"Invoice total","v":"₹'` and immediately terminated at token 25 right after the multibyte UTF-8 `₹` character (`13/13 constrained.syntax`, ~5.2s/call overhead). Cleanly interrupted and archived partial evidence to preserve GPU compute; `constrained` marked unavailable.
+
+### 2026-12-26 · Session 1 Summary (Genuine Patram1.5-7B on NVIDIA A100-SXM4-40GB)
+- **1A Preflight (`20261226_171417_smoke_expansion_preflight`):** Passed (`39.49 GB` VRAM, BF16, CUDA 13.0, Pillow 11.3.0 RAQM, exact `constraints-gpu.txt` pins, pinned rev `02bef1fe7f87ee19288aacca852a7314567e3d96`).
+- **1B Batch Parity (`20261226_171815_test_expand_parity`):** FAILED at `bs=2` (`16/24` exact text match vs `bs=1`, `0` fallbacks; `bs=4` deferred, primary X1 evaluation locked to `bs=1`).
+- **1C Financial Dev (`20261226_172849_ablation_expand_run`):** Flagship result — across `92` paired requests (`46` `invoice_payable` + `46` `invoice_total`), `X1 B3` achieved **`62/62` (`100.0%` accepted accuracy, `W=0`)**, blocking all `21/21` `direct` wrong approvals (`p=0.000122` on payable, `p=0.015625` on total) at the cost of only `2` correct approvals lost per task (`86.7%` / `94.7%` answerable coverage), decisively beating matched-coverage `quality` and `random` controls. Every individual B3 check ablation (`no_arithmetic`, `no_completeness`, `no_currency`, `amount`) re-introduced silent errors.
+- **1D Cards Dev Baseline (`20261226_172444_ablation_expand_run`):** `0/8` accepted, `0/8` wrong approvals, `8/8` `READ_FAILURE` caused by genuine X1.1.0 prompt-template bug in `patramguard/tasks/core.py` (missing outer `Reading` JSON example; Patram actually read all 8 cards accurately including Malayalam conflict on C2 and native null on D1).
+- **1E Pass B Reliability & Constrained Decoding (`20261226_174057_ablation_expand_run`):** Full descriptive JSON Pass B achieved `91.3%` valid parse (`84/92`), while compact single-letter `short`/`margin` collapsed `95.7%` (`88/92`) to `'null'`; `lm-format-enforcer==0.11.3` failed `13/13` at multibyte `₹` and is marked unavailable.
+## 20261226_174550_smoke_infer
+- **Timestamp (UTC):** 2026-12-26T17:45:50.339663+00:00 → 2026-12-26T17:45:50.370705+00:00 (0.031s)
+- **Stage / Reader / Status:** `smoke` / `patram` / `failed` (`dev`)
+- **Hardware:** CPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' -m patramguard.infer --image '[PRIVATE_INPUT]' --task invoice_payable`
+- **Note:** command_rejected
+
+## 20261226_174551_pilot_pilot
+- **Timestamp (UTC):** 2026-12-26T17:45:51.156367+00:00 → 2026-12-26T17:45:51.157421+00:00 (0.001s)
+- **Stage / Reader / Status:** `pilot` / `fixture` / `failed` (`dev`)
+- **Hardware:** NVIDIA GeForce RTX 3060 Laptop GPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite pilot --reader fixture --out '[HOME]/Hackathon Projects/PatramGuard/local_traces/20261226_174524_test_offline/pytest-temp/test_evaluate_rejects_fixture_0/pilot'`
+- **Note:** command_rejected
+
+## 20261226_174551_benchmark_all
+- **Timestamp (UTC):** 2026-12-26T17:45:51.988223+00:00 → 2026-12-26T17:45:51.989460+00:00 (0.0012s)
+- **Stage / Reader / Status:** `benchmark` / `fixture` / `failed` (`exploratory_post_hoc`)
+- **Hardware:** NVIDIA GeForce RTX 3060 Laptop GPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' '[HOME]/Hackathon Projects/PatramGuard/evaluate.py' --suite all --reader fixture --out '[HOME]/Hackathon Projects/PatramGuard/local_traces/20261226_174524_test_offline/pytest-temp/test_evaluate_rejects_fixture_0/all'`
+- **Note:** command_rejected
+
+## 20261226_174524_test_offline
+- **Timestamp (UTC):** 2026-12-26T17:45:24.254686+00:00 → 2026-12-26T17:46:01.433537+00:00 (37.1788s)
+- **Stage / Reader / Status:** `test` / `fixture` / `complete` (`exploratory_post_hoc`)
+- **Hardware:** NVIDIA GeForce RTX 3060 Laptop GPU (local)
+- **Command:** `'[HOME]/Hackathon Projects/PatramGuard/.venv/bin/python' scripts/test_offline.py`
+- **Note:** Offline fixture and software tests only. No Patram generation.
+

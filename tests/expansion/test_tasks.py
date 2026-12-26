@@ -246,3 +246,26 @@ def test_cell_annotations():
         pubtables_cells(obj)
     with pytest.raises(ValueError):
         pubtables_xml(b"<annotation/>")
+
+
+def test_nonfinancial_prompt_templates_self_validate():
+    queries = {
+        "form_field": {"field": "Applicant name"},
+        "table_cell": {"row": "Kannur", "column": ["2025-26", "Revised"]},
+        "marksheet_marks": {"row": "Physics", "column": ["Sem 1", "Marks obtained"]},
+        "passage_span": {"question": "What year?"},
+        "document_qa": {"question": "What is the current fee?"},
+    }
+    for name, task in TASKS.items():
+        if task.financial:
+            assert task.version == "1.1.0"
+            continue
+        assert task.version == "1.2.0"
+        q = queries.get(name, {})
+        for stage in ("A", "B"):
+            p = task.prompt(q, stage)
+            assert "Top-level keys must be EXACTLY: state, complete, capture, rows." in p
+            assert "\nSchema example:\n" in p
+            example_json = p.split("\nSchema example:\n", 1)[1]
+            parsed = task.parse(example_json, stage)
+            assert parsed.state == "found" and parsed.complete is True and len(parsed.rows) == 1

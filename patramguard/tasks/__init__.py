@@ -29,6 +29,7 @@ for name in ("invoice_payable", "invoice_total"):
             finance.prompt(name, "A"),
             finance.prompt(name, "B"),
             finance.resolve,
+            version="1.1.0",
             financial=True,
         )
     )
